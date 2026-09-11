@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { loadStripe } from '@stripe/stripe-js'
 import './App.css'
 
 function App() {
@@ -25,6 +26,16 @@ function App() {
     setMessage('')
 
     try {
+      // Supabase Auth からユーザートークンを取得
+      // 注：実装には Supabase useAuth() などが必要
+      const token = localStorage.getItem('supabase_auth_token')
+      
+      if (!token) {
+        setMessage('❌ ユーザーが認証されていません')
+        setLoading(false)
+        return
+      }
+
       // Edge Function を呼び出し
       const response = await fetch(
         'https://mqmftewxndygkvapxrmv.supabase.co/functions/v1/create-checkout-session',
@@ -32,9 +43,9 @@ function App() {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`,
           },
           body: JSON.stringify({
-            user_id: 'test-user-123', // 本番では認証済みユーザーID
             booth_count: boothCount,
           }),
         }
@@ -43,15 +54,17 @@ function App() {
       const data = await response.json()
 
       if (!response.ok) {
-        setMessage(`❌ エラー: ${data.message || 'チェックアウト作成失敗'}`)
+        setMessage(`❌ エラー: ${data.error || 'チェックアウト作成失敗'}`)
         setLoading(false)
         return
       }
 
       // Stripe Checkout にリダイレクト
-      if (window.Stripe) {
-        const stripe = window.Stripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY)
-        stripe.redirectToCheckout({ sessionId: data.session_id })
+      const stripe = await loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY)
+      if (stripe && data.url) {
+        window.location.href = data.url
+      } else {
+        setMessage('❌ Stripe チェックアウト URL の生成に失敗しました')
       }
     } catch (error) {
       console.error('Error:', error)
