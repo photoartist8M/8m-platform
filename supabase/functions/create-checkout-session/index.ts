@@ -48,9 +48,16 @@ Deno.serve(async (req) => {
     const body: CheckoutRequest = await req.json()
     const { booth_count } = body
 
-    // 4. booth_count を検証
-    const MAX_BOOTH_COUNT = parseInt(Deno.env.get('MAX_BOOTH_COUNT') || '100', 10)
+    // 4. MAX_BOOTH_COUNT を環境変数から取得・検証
+    const rawMaxBoothCount = Deno.env.get('MAX_BOOTH_COUNT') || '100'
 
+    if (!/^[1-9]\d*$/.test(rawMaxBoothCount)) {
+      throw new Error('Invalid MAX_BOOTH_COUNT: must be a positive integer')
+    }
+
+    const MAX_BOOTH_COUNT = Number(rawMaxBoothCount)
+
+    // 5. booth_count を検証
     if (!Number.isInteger(booth_count)) {
       return new Response(
         JSON.stringify({ error: 'booth_count must be an integer' }),
@@ -72,9 +79,15 @@ Deno.serve(async (req) => {
       )
     }
 
-    // 5. Stripe Checkout Session を作成
-    const amount = booth_count * 120000 // 1 booth = ¥1,200 = 120,000 cents
+    // 6. 本番環境の URL を環境変数から取得
+    const successUrl = Deno.env.get('SUCCESS_URL')
+    const cancelUrl = Deno.env.get('CANCEL_URL')
 
+    if (!successUrl || !cancelUrl) {
+      throw new Error('Missing SUCCESS_URL or CANCEL_URL')
+    }
+
+    // 7. Stripe Checkout Session を作成
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
       line_items: [
@@ -85,14 +98,14 @@ Deno.serve(async (req) => {
               name: `Additional Booths (${booth_count})`,
               description: `Purchase ${booth_count} additional booth(s) for ¥1,200 each`,
             },
-            unit_amount: 120000,
+            unit_amount: 1200,
           },
           quantity: booth_count,
         },
       ],
       mode: 'payment',
-      success_url: `http://localhost:5173/?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: 'http://localhost:5173/?canceled=true',
+      success_url: successUrl,
+      cancel_url: cancelUrl,
       customer_email: userEmail,
       payment_intent_data: {
         metadata: {
