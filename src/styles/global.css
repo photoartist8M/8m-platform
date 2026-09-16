@@ -1,0 +1,370 @@
+/* ============================================
+   8M Platform - Global Styles
+   ============================================ */
+
+:root {
+  /* カラーパレット */
+  --color-primary: #0066ff;      /* ネオンブルー */
+  --color-secondary: #00ff88;    /* ネオングリーン */
+  --color-accent: #ff00ff;       /* ネオンマゼンタ */
+  --color-accent-2: #00ffff;     /* ネオンシアン */
+  
+  --color-dark-bg: #0a0a1a;      /* ダークバックグラウンド */
+  --color-dark-bg-2: #1a1a2e;    /* ダークバックグラウンド（濃い） */
+  --color-dark-surface: #16213e; /* 暗いサーフェス */
+  
+  --color-text-primary: #ffffff;   /* テキスト：プライマリ */
+  --color-text-secondary: #b0b0c0; /* テキスト：セカンダリ */
+  --color-text-tertiary: #707080;  /* テキスト：ターシャリ */
+  
+  --color-border: #3d3d5c;       /* ボーダーカラー */
+  --color-border-light: #5d5d7c; /* ライトボーダー */
+  
+  /* ニューモーフィズム＆グラスモーフィズム */
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-bg-strong: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  
+  /* タイポグラフィ */
+  --font-family-main: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    'ヒラギノ角ゴ Pro', 'Hiragino Kaku Gothic Pro', 'メイリオ', 'Meiryo',
+    'ＭＳ Ｐゴシック', sans-serif;
+  --font-family-mono: 'Courier New', monospace;
+  
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-size-3xl: 2.5rem;
+  --font-size-4xl: 3.5rem;
+  
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  /* スペーシング */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 4rem;
+  
+  /* シャドウ */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.2);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 0 20px rgba(0, 102, 255, 0.3);
+  --shadow-glow-strong: 0 0 40px rgba(0, 102, 255, 0.5);
+  
+  /* トランジション */
+  --transition-fast: 150ms ease-in-out;
+  --transition-base: 300ms ease-in-out;
+  --transition-slow: 500ms ease-in-out;
+}
+
+/* ============================================
+   リセット & ベーススタイル
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family-main);
+  background-color: var(--color-dark-bg);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  font-size: var(--font-size-base);
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ============================================
+   タイポグラフィ
+   ============================================ */
+
+h1 {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+}
+
+p {
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-base);
+}
+
+a:hover {
+  color: var(--color-accent-2);
+}
+
+/* ============================================
+   ネオン発光エフェクト
+   ============================================ */
+
+.neon-glow {
+  text-shadow: 0 0 10px rgba(0, 102, 255, 0.5),
+    0 0 20px rgba(0, 102, 255, 0.3),
+    0 0 30px rgba(0, 102, 255, 0.2);
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+.neon-glow.intense {
+  text-shadow: 0 0 20px rgba(0, 102, 255, 0.8),
+    0 0 40px rgba(0, 102, 255, 0.6),
+    0 0 60px rgba(0, 102, 255, 0.4);
+  animation: glow-pulse-intense 2s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(0, 102, 255, 0.5),
+      0 0 20px rgba(0, 102, 255, 0.3),
+      0 0 30px rgba(0, 102, 255, 0.2);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(0, 102, 255, 0.8),
+      0 0 40px rgba(0, 102, 255, 0.6),
+      0 0 60px rgba(0, 102, 255, 0.4);
+  }
+}
+
+@keyframes glow-pulse-intense {
+  0%, 100% {
+    text-shadow: 0 0 20px rgba(0, 102, 255, 0.8),
+      0 0 40px rgba(0, 102, 255, 0.6),
+      0 0 60px rgba(0, 102, 255, 0.4);
+  }
+  50% {
+    text-shadow: 0 0 30px rgba(0, 102, 255, 1),
+      0 0 60px rgba(0, 102, 255, 0.8),
+      0 0 90px rgba(0, 102, 255, 0.6);
+  }
+}
+
+/* ============================================
+   グラデーション背景エフェクト
+   ============================================ */
+
+.gradient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  animation: float 10s ease-in-out infinite;
+}
+
+.gradient-orb-1 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, var(--color-primary), transparent);
+  top: -100px;
+  left: -100px;
+  animation-duration: 12s;
+}
+
+.gradient-orb-2 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, var(--color-accent), transparent);
+  bottom: -50px;
+  right: -100px;
+  animation-duration: 14s;
+  animation-delay: 2s;
+}
+
+.gradient-orb-3 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, var(--color-accent-2), transparent);
+  top: 50%;
+  right: 10%;
+  animation-duration: 16s;
+  animation-delay: 4s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(30px, -30px);
+  }
+  50% {
+    transform: translate(0, 30px);
+  }
+  75% {
+    transform: translate(-30px, -20px);
+  }
+}
+
+/* ============================================
+   ボタンスタイル
+   ============================================ */
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  font-family: inherit;
+  transition: all var(--transition-base);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.btn {
+  display: inline-block;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: 8px;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+  transition: all var(--transition-base);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #0052cc;
+  box-shadow: 0 0 20px rgba(0, 102, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background-color: var(--color-dark-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-light);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-dark-bg-2);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+.neon-button {
+  position: relative;
+  padding: var(--spacing-md) var(--spacing-2xl);
+  border: 2px solid var(--color-primary);
+  background: transparent;
+  color: var(--color-primary);
+  border-radius: 8px;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.05em;
+  overflow: hidden;
+}
+
+.neon-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--color-primary);
+  transition: left var(--transition-base);
+  z-index: -1;
+}
+
+.neon-button:hover {
+  color: white;
+  box-shadow: 0 0 20px rgba(0, 102, 255, 0.6);
+  transform: translateY(-2px);
+}
+
+.neon-button:hover::before {
+  left: 0;
+}
+
+/* ============================================
+   カード & コンテナ
+   ============================================ */
+
+.card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: var(--spacing-lg);
+  transition: all var(--transition-base);
+}
+
+.card:hover {
+  background: var(--glass-bg-strong);
+  border-color: var(--color-border-light);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glow);
+}
+
+/* ============================================
+   レスポンシブ
+   ============================================ */
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: var(--font-size-2xl);
+  }
+
+  h2 {
+    font-size: var(--font-size-xl);
+  }
+
+  .gradient-orb {
+    filter: blur(60px);
+    opacity: 0.1;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: var(--font-size-xl);
+  }
+
+  h2 {
+    font-size: var(--font-size-lg);
+  }
+}
