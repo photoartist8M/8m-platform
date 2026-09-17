@@ -1,14 +1,7 @@
-/**
- * 8M Platform Type Definitions
- */
-
-export type Country = 'JAPAN' | 'FRANCE' | 'ITALY' | 'USA' | 'GERMANY' | 'SPAIN' | 'UK' | 'CANADA'
+﻿export type Country = 'JAPAN' | 'FRANCE' | 'ITALY' | 'USA' | 'GERMANY' | 'SPAIN' | 'UK' | 'CANADA'
 export type Category = 'Gallery' | 'Dream'
 export type BoothType = 'gallery' | 'dream'
 
-/**
- * 展示データの型定義
- */
 export interface Exhibition {
   id: string
   title: string
@@ -28,9 +21,6 @@ export interface Exhibition {
   createdAt?: string
 }
 
-/**
- * 国・地域データ
- */
 export interface CountryData {
   id: Country
   name: string
@@ -39,18 +29,12 @@ export interface CountryData {
   description?: string
 }
 
-/**
- * ナビゲーション状態
- */
 export interface NavigationState {
   selectedCountry?: Country
   selectedCategory?: Category
   currentExhibitionId?: string
 }
 
-/**
- * ユーザー履歴・セッション
- */
 export interface UserSession {
   recentCountry?: Country
   recentCategory?: Category

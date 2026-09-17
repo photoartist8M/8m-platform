@@ -30,6 +30,8 @@ export default function TopPage() {
           </div>
           <div className="header-nav">
             <button className="search-btn">🔍</button>
+            <button className="notice-btn">お知らせ</button>
+            <span className="nav-divider" aria-hidden="true"></span>
             <button className="menu-btn">≡ メニュー</button>
           </div>
         </div>
@@ -38,8 +40,9 @@ export default function TopPage() {
       <main className="top-content">
         <section className="hero-section">
           <div className="hero-logo neon-glow">
-            <span>8M</span>
+            <span>8M∞</span>
           </div>
+          <p className="hero-mark">infinity moment</p>
           <h1 className="hero-title">
             写真が、<br />
             空間になる。
@@ -51,6 +54,7 @@ export default function TopPage() {
           <h2 className="section-title">EXPLORE BY COUNTRY / REGION</h2>
           <p className="section-subtitle">国・地域から探す</p>
 
+          <div className="countries-orbit" aria-hidden="true"></div>
           <div className="countries-carousel">
             <button className="carousel-btn prev">‹</button>
             <div className="countries-grid">

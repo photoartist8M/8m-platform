@@ -1,60 +1,54 @@
-import { Exhibition, Country, CountryData } from '../types'
+import type { Exhibition, Country, CountryData } from '../types'
 
-/**
- * モック展示データ
- */
 export const mockExhibitions: Exhibition[] = [
   {
     id: 'jp-gallery-001',
-    title: '桜の詩',
+    title: 'Cherry Blossoms',
     titleEn: 'Poetry of Cherry Blossoms',
     artist: 'Aya Tanaka',
     country: 'JAPAN',
     category: 'Gallery',
-    location: '東京',
+    location: 'Tokyo',
     viewCount: 256,
     viewingTime: 12,
     thumbnailImage: 'https://images.unsplash.com/photo-1522383507105-a5a0e5c1b4b0?w=800',
     images: ['https://images.unsplash.com/photo-1522383507105-a5a0e5c1b4b0?w=1200'],
-    description: '東京の春を描いた写真展。',
+    description: 'Beautiful spring exhibition in Tokyo.',
     boothType: 'gallery',
     featured: true,
   },
   {
     id: 'jp-dream-001',
-    title: '光の向こうへ',
+    title: 'Beyond Light',
     titleEn: 'Beyond the Light',
     artist: 'Mika Watanabe',
     country: 'JAPAN',
     category: 'Dream',
-    location: '北海道',
+    location: 'Hokkaido',
     viewCount: 312,
     viewingTime: 7,
     thumbnailImage: 'https://images.unsplash.com/photo-1500375592092-40eb0a37ed47?w=800',
     images: ['https://images.unsplash.com/photo-1500375592092-40eb0a37ed47?w=1200'],
-    description: '光と色が織りなす幻想的な世界。',
+    description: 'Immersive light exhibition.',
     boothType: 'dream',
     featured: true,
   },
 ]
 
-/**
- * モック国・地域データ
- */
 export const mockCountries: CountryData[] = [
   {
     id: 'JAPAN',
-    name: '日本',
+    name: 'Japan',
     nameEn: 'Japan',
     image: 'https://images.unsplash.com/photo-1522383507105-a5a0e5c1b4b0?w=1200',
-    description: '古来の伝統と現代の融合'
+    description: 'Traditional and modern fusion'
   },
   {
     id: 'FRANCE',
-    name: 'フランス',
+    name: 'France',
     nameEn: 'France',
     image: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1200',
-    description: 'アートと文化の中心'
+    description: 'Art and culture center'
   },
 ]
 
