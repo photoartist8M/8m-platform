@@ -19,8 +19,10 @@ export default function TopPage() {
   const featuredExhibitions = getFeaturedExhibitions()
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
-  const earthRef = useRef<THREE.Mesh | null>(null)
-  const cloudsRef = useRef<THREE.Mesh | null>(null)
+const earthRef = useRef<THREE.Mesh | null>(null)
+const cloudsRef = useRef<THREE.Mesh | null>(null)
+
+const countryOutlineRef = useRef<THREE.Group | null>(null)
 
   // 1. Three.js 3D地球のセットアップ
   useEffect(() => {
@@ -43,26 +45,93 @@ export default function TopPage() {
     const earthMap = textureLoader.load('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
     const bumpMap = textureLoader.load('https://unpkg.com/three-globe/example/img/earth-topology.png')
 
-    const earthMat = new THREE.MeshStandardMaterial({
-      map: earthMap,
-      bumpMap: bumpMap,
-      bumpScale: 0.05,
-      roughness: 0.7,
-      metalness: 0.1,
-    })
+const earthMat = new THREE.MeshStandardMaterial({
+  map: earthMap,
+  bumpMap: bumpMap,
+  bumpScale: 0.05,
+
+  roughness: 0.65,
+  metalness: 0.05,
+
+  // 地球そのものにごく薄い青い発光を加える
+  emissive: new THREE.Color(0x123b68),
+  emissiveIntensity: 0.22,
+})
     const earth = new THREE.Mesh(earthGeo, earthMat)
     earthRef.current = earth
     scene.add(earth)
+    
+// ======================================================
+// 地球の周囲に広がる「大気の光」
+// 輪郭線ではなく、柔らかな光の霞をCanvasで生成
+// ======================================================
 
+const glowCanvas = document.createElement('canvas')
+glowCanvas.width = 512
+glowCanvas.height = 512
+
+const glowContext = glowCanvas.getContext('2d')
+
+if (glowContext) {
+  const centerX = 256
+  const centerY = 256
+
+  const gradient = glowContext.createRadialGradient(
+    centerX,
+    centerY,
+    120,
+    centerX,
+    centerY,
+    256
+  )
+
+  // 中心は強くしすぎない
+  gradient.addColorStop(0.0, 'rgba(80, 180, 255, 0.00)')
+  gradient.addColorStop(0.42, 'rgba(70, 170, 255, 0.08)')
+  gradient.addColorStop(0.62, 'rgba(50, 150, 255, 0.22)')
+  gradient.addColorStop(0.78, 'rgba(30, 110, 255, 0.18)')
+  gradient.addColorStop(1.0, 'rgba(0, 60, 180, 0.00)')
+
+  glowContext.fillStyle = gradient
+  glowContext.fillRect(0, 0, 512, 512)
+}
+
+const glowTexture = new THREE.CanvasTexture(glowCanvas)
+glowTexture.needsUpdate = true
+
+const glowMaterial = new THREE.SpriteMaterial({
+  map: glowTexture,
+  transparent: true,
+  opacity: 1.0,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false,
+})
+
+const atmosphereGlow = new THREE.Sprite(glowMaterial)
+
+// 地球より少し大きくする
+atmosphereGlow.scale.set(2.75, 2.75, 1)
+
+// カメラから見て地球の後ろに置く
+atmosphereGlow.position.set(0, 0, -0.08)
+
+scene.add(atmosphereGlow)
     // --- ② 雲の層 ---
     const cloudGeo = new THREE.SphereGeometry(1.015, 64, 64)
     const cloudMap = textureLoader.load('https://unpkg.com/three-globe/example/img/earth-clouds.png')
-    const cloudMat = new THREE.MeshStandardMaterial({
-      map: cloudMap,
-      transparent: true,
-      opacity: 0.4,
-      blending: THREE.AdditiveBlending
-    })
+const cloudMat = new THREE.MeshStandardMaterial({
+  map: cloudMap,
+  transparent: true,
+  opacity: 0.32,
+  blending: THREE.AdditiveBlending,
+
+  // 雲を少し青白く発光させる
+  emissive: new THREE.Color(0x4fa9ff),
+  emissiveIntensity: 0.35,
+
+  roughness: 0.8,
+  metalness: 0.0,
+})
     const clouds = new THREE.Mesh(cloudGeo, cloudMat)
     cloudsRef.current = clouds
     scene.add(clouds)
@@ -130,7 +199,111 @@ export default function TopPage() {
       renderer.dispose()
     }
   }, [])
+const COUNTRY_GEOJSON_NAMES: Record<string, string> = {
+  JAPAN: 'Japan',
+  USA: 'United States of America',
+  FRANCE: 'France',
+  UK: 'United Kingdom',
+}
 
+const latLngToVector3 = (
+  lat: number,
+  lng: number,
+  radius = 1.025
+) => {
+  const phi = (90 - lat) * Math.PI / 180
+  const theta = (lng + 180) * Math.PI / 180
+
+  return new THREE.Vector3(
+    -radius * Math.sin(phi) * Math.cos(theta),
+    radius * Math.cos(phi),
+    radius * Math.sin(phi) * Math.sin(theta)
+  )
+}
+
+const loadCountryOutline = async (countryId: string) => {
+  if (!countryOutlineRef.current) return
+
+  // 以前の国境線を削除
+  while (countryOutlineRef.current.children.length > 0) {
+    const child = countryOutlineRef.current.children[0]
+
+    if (child instanceof THREE.Line) {
+      child.geometry.dispose()
+
+      if (Array.isArray(child.material)) {
+        child.material.forEach((material) => material.dispose())
+      } else {
+        child.material.dispose()
+      }
+    }
+
+    countryOutlineRef.current.remove(child)
+  }
+
+  const geoJsonName = COUNTRY_GEOJSON_NAMES[countryId]
+
+  if (!geoJsonName) return
+
+  const response = await fetch(
+    'https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson'
+  )
+
+  if (!response.ok) {
+    console.error('国境データを取得できませんでした')
+    return
+  }
+
+  const geojson = await response.json()
+
+  const feature = geojson.features.find(
+    (item: any) =>
+      item.properties.ADMIN === geoJsonName
+  )
+
+  if (!feature) {
+    console.warn(`国境データが見つかりません: ${countryId}`)
+    return
+  }
+
+  const geometry = feature.geometry
+
+  const polygons =
+    geometry.type === 'Polygon'
+      ? [geometry.coordinates]
+      : geometry.coordinates
+
+  polygons.forEach((polygon: any) => {
+    polygon.forEach((ring: any) => {
+      const points: THREE.Vector3[] = []
+
+      ring.forEach(([lng, lat]: [number, number]) => {
+        points.push(
+          latLngToVector3(lat, lng)
+        )
+      })
+
+      if (points.length < 2) return
+
+      const geometry =
+        new THREE.BufferGeometry().setFromPoints(points)
+
+      const material =
+        new THREE.LineBasicMaterial({
+          color: 0xffd27d,
+          transparent: true,
+          opacity: 0.9,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        })
+
+      const line =
+        new THREE.Line(geometry, material)
+
+      countryOutlineRef.current?.add(line)
+    })
+  })
+}
   // 2. 緯度経度から地球の3D回転角を計算＆GSAPで滑らかに回転
   const rotateEarthTo = (lat: number, lng: number, duration = 1.8) => {
     if (!earthRef.current) return
