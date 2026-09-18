@@ -1,22 +1,182 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
+import * as THREE from 'three'
+import { gsap } from 'gsap'
 import { mockCountries, getFeaturedExhibitions } from '../data/mockData'
 import '../styles/pages/topPage.css'
+
+// 国ごとの緯度・経度データ（画像・モックデータの国に合わせて調整）
+const COUNTRY_COORDS: Record<string, { lat: number; lng: number }> = {
+  JAPAN: { lat: 35.6762, lng: 139.6503 },
+  USA: { lat: 37.0902, lng: -95.7129 },
+  FRANCE: { lat: 46.2276, lng: 2.2137 },
+  UK: { lat: 55.3781, lng: -3.436 },
+}
 
 export default function TopPage() {
   const navigate = useNavigate()
   const [activeCountry, setActiveCountry] = useState('JAPAN')
   const featuredExhibitions = getFeaturedExhibitions()
 
-  const handleCountrySelect = () => navigate('/country')
+  const canvasRef = useRef<HTMLCanvasElement | null>(null)
+  const earthRef = useRef<THREE.Mesh | null>(null)
+  const cloudsRef = useRef<THREE.Mesh | null>(null)
+
+  // 1. Three.js 3D地球のセットアップ
+  useEffect(() => {
+    if (!canvasRef.current) return
+
+    const canvas = canvasRef.current
+    const scene = new THREE.Scene()
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000)
+    camera.position.z = 2.8
+
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true })
+    renderer.setSize(window.innerWidth, window.innerHeight)
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+
+    const textureLoader = new THREE.TextureLoader()
+
+    // --- ① 地球本体（夜景・地表） ---
+    const earthGeo = new THREE.SphereGeometry(1, 64, 64)
+    // 高精細テクスチャ（NASA公開画像等）
+    const earthMap = textureLoader.load('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
+    const bumpMap = textureLoader.load('https://unpkg.com/three-globe/example/img/earth-topology.png')
+
+    const earthMat = new THREE.MeshStandardMaterial({
+      map: earthMap,
+      bumpMap: bumpMap,
+      bumpScale: 0.05,
+      roughness: 0.7,
+      metalness: 0.1,
+    })
+    const earth = new THREE.Mesh(earthGeo, earthMat)
+    earthRef.current = earth
+    scene.add(earth)
+
+    // --- ② 雲の層 ---
+    const cloudGeo = new THREE.SphereGeometry(1.015, 64, 64)
+    const cloudMap = textureLoader.load('https://unpkg.com/three-globe/example/img/earth-clouds.png')
+    const cloudMat = new THREE.MeshStandardMaterial({
+      map: cloudMap,
+      transparent: true,
+      opacity: 0.4,
+      blending: THREE.AdditiveBlending
+    })
+    const clouds = new THREE.Mesh(cloudGeo, cloudMat)
+    cloudsRef.current = clouds
+    scene.add(clouds)
+
+    // --- ③ 大気のエフェクト（フレネルシェーダー） ---
+    const atmosphereGeo = new THREE.SphereGeometry(1.15, 64, 64)
+    const atmosphereMat = new THREE.ShaderMaterial({
+      vertexShader: `
+        varying vec3 vNormal;
+        void main() {
+          vNormal = normalize(normalMatrix * normal);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        varying vec3 vNormal;
+        void main() {
+          float intensity = pow(0.6 - dot(vNormal, vec3(0, 0, 1.0)), 2.0);
+          gl_FragColor = vec4(0.0, 0.4, 1.0, 1.0) * intensity;
+        }
+      `,
+      blending: THREE.AdditiveBlending,
+      side: THREE.BackSide,
+      transparent: true
+    })
+    const atmosphere = new THREE.Mesh(atmosphereGeo, atmosphereMat)
+    scene.add(atmosphere)
+
+    // --- ④ ライティング ---
+    const ambientLight = new THREE.AmbientLight(0x333355, 1.2)
+    scene.add(ambientLight)
+
+    const sunLight = new THREE.DirectionalLight(0xffffff, 2.5)
+    sunLight.position.set(5, 3, 5)
+    scene.add(sunLight)
+
+    // 初期位置（日本）へ回転設定
+    rotateEarthTo(35.6762, 139.6503, 0)
+
+    // レンダリングループ
+    let animationFrameId: number
+    const animate = () => {
+      animationFrameId = requestAnimationFrame(animate)
+
+      // 雲を地球より少し早く自転させる
+      if (cloudsRef.current) {
+        cloudsRef.current.rotation.y += 0.0003
+      }
+
+      renderer.render(scene, camera)
+    }
+    animate()
+
+    // 画面リサイズ対応
+    const handleResize = () => {
+      camera.aspect = window.innerWidth / window.innerHeight
+      camera.updateProjectionMatrix()
+      renderer.setSize(window.innerWidth, window.innerHeight)
+    }
+    window.addEventListener('resize', handleResize)
+
+    return () => {
+      cancelAnimationFrame(animationFrameId)
+      window.removeEventListener('resize', handleResize)
+      renderer.dispose()
+    }
+  }, [])
+
+  // 2. 緯度経度から地球の3D回転角を計算＆GSAPで滑らかに回転
+  const rotateEarthTo = (lat: number, lng: number, duration = 1.8) => {
+    if (!earthRef.current) return
+
+    // 緯度・経度をThree.jsの回転角(ラジアン)に変換
+    const phi = (90 - lat) * (Math.PI / 180)
+    const theta = (lng + 180) * (Math.PI / 180)
+
+    const targetX = phi - Math.PI / 2
+    const targetY = -theta
+
+    // GSAPで滑らかにアニメーション
+    gsap.to(earthRef.current.rotation, {
+      x: targetX,
+      y: targetY,
+      duration: duration,
+      ease: 'power2.inOut',
+    })
+
+    if (cloudsRef.current) {
+      gsap.to(cloudsRef.current.rotation, {
+        x: targetX,
+        y: targetY,
+        duration: duration,
+        ease: 'power2.inOut',
+      })
+    }
+  }
+
+  // 国選択ハンドラー（選択＋回転移動）
   const handleCountryCardSelect = (countryId: string) => {
     setActiveCountry(countryId)
-    navigate(`/country/${countryId}/category`)
+    const coords = COUNTRY_COORDS[countryId]
+    if (coords) {
+      rotateEarthTo(coords.lat, coords.lng)
+    }
   }
+
+  const handleCountrySelect = () => navigate('/country')
   const handleExhibitionClick = (exhibitionId: string) => navigate(`/exhibition/${exhibitionId}`)
 
   return (
     <div className="top-page">
+      {/* 3D地球用 Canvas */}
+      <canvas ref={canvasRef} className="earth-canvas" />
+
       <div className="top-background" aria-hidden="true">
         <div className="ambient ambient-one"></div>
         <div className="ambient ambient-two"></div>
@@ -26,7 +186,7 @@ export default function TopPage() {
       <header className="top-header">
         <div className="top-header-content">
           <div className="logo">
-            <span className="logo-text">8M∞</span>
+            <span className="logo-text">8M</span>
             <span className="logo-sub">infinity moment</span>
           </div>
           <nav className="header-nav" aria-label="メインナビゲーション">
@@ -41,16 +201,11 @@ export default function TopPage() {
       <main className="top-content">
         <section className="hero-section">
           <div className="hero-copy">
-            <div className="hero-logo"><span>8M∞</span></div>
+            <div className="hero-logo"><span>8M</span></div>
             <p className="hero-mark">infinity moment</p>
-            <h1 className="hero-title">写真が、<em>空間</em>になる。</h1>
+            <h1 className="hero-title">写真が<em>空間</em>になる。</h1>
             <p className="hero-subtitle">世界の写真展を、体験しよう。</p>
           </div>
-          <div className="hero-figure" aria-hidden="true">
-            <span className="hero-figure-light"></span>
-            <span className="hero-figure-frame"></span>
-          </div>
-          <div className="hero-orbit" aria-hidden="true"></div>
         </section>
 
         <section className="region-section content-width">
