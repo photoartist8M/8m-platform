@@ -5,7 +5,7 @@ import { gsap } from 'gsap'
 import { mockCountries, getFeaturedExhibitions } from '../data/mockData'
 import '../styles/pages/topPage.css'
 
-// 国ごとの緯度・経度データ（画像・モックデータの国に合わせて調整）
+// 国ごとの緯度・経度データ
 const COUNTRY_COORDS: Record<string, { lat: number; lng: number }> = {
   JAPAN: { lat: 35.6762, lng: 139.6503 },
   USA: { lat: 37.0902, lng: -95.7129 },
@@ -13,16 +13,189 @@ const COUNTRY_COORDS: Record<string, { lat: number; lng: number }> = {
   UK: { lat: 55.3781, lng: -3.436 },
 }
 
+// GeoJSONの国名へのマッピング
+const COUNTRY_GEOJSON_NAMES: Record<string, string> = {
+  JAPAN: 'Japan',
+  USA: 'United States of America',
+  FRANCE: 'France',
+  UK: 'United Kingdom',
+}
+
+// GeoJSONデータキャッシュ
+let geojsonCache: Record<string, any> = {}
+
 export default function TopPage() {
   const navigate = useNavigate()
   const [activeCountry, setActiveCountry] = useState('JAPAN')
   const featuredExhibitions = getFeaturedExhibitions()
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
-const earthRef = useRef<THREE.Mesh | null>(null)
-const cloudsRef = useRef<THREE.Mesh | null>(null)
+  const earthRef = useRef<THREE.Mesh | null>(null)
+  const cloudsRef = useRef<THREE.Mesh | null>(null)
+  const countryOutlineGroupRef = useRef<THREE.Group | null>(null)
+  const sceneRef = useRef<THREE.Scene | null>(null)
 
-const countryOutlineRef = useRef<THREE.Group | null>(null)
+  // ========================
+  // 国の輪郭線を描画（ラインのみ）
+  // ========================
+  const createCountryOutline = (geojsonFeature: any): THREE.Group => {
+    const group = new THREE.Group()
+
+    if (!geojsonFeature || !geojsonFeature.geometry) return group
+
+    const geometry = geojsonFeature.geometry
+    const radius = 1.02
+
+    // Glow マテリアル（外側の薄い光）
+    const glowMaterial = new THREE.LineBasicMaterial({
+      color: 0xffd27d,
+      opacity: 0.28,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      depthTest: true,
+      linewidth: 2,
+    })
+
+    // Core マテリアル（内側の金色ライン）
+    const coreMaterial = new THREE.LineBasicMaterial({
+      color: 0xffd27d,
+      opacity: 0.95,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      depthTest: true,
+      linewidth: 1,
+    })
+
+    let lineCount = 0
+
+    const processPolygon = (coordinates: any[][], depth: number = 0) => {
+      if (!Array.isArray(coordinates) || coordinates.length === 0) return
+
+      if (depth === 0 && geometry.type === 'MultiPolygon') {
+        for (const polygon of coordinates) {
+          processPolygon(polygon, depth + 1)
+        }
+        return
+      }
+
+      for (const ring of coordinates) {
+        if (!Array.isArray(ring) || ring.length < 2) continue
+
+        const points: THREE.Vector3[] = []
+        
+        // GeoJSONの座標をそのまま使う（補間なし）
+        for (const coord of ring) {
+          if (!Array.isArray(coord) || coord.length < 2) continue
+
+          const lng = coord[0]
+          const lat = coord[1]
+
+          const phi = (90 - lat) * (Math.PI / 180)
+          const theta = (lng + 180) * (Math.PI / 180)
+
+          const x = -radius * Math.sin(phi) * Math.cos(theta)
+          const y = radius * Math.cos(phi)
+          const z = radius * Math.sin(phi) * Math.sin(theta)
+
+          points.push(new THREE.Vector3(x, y, z))
+        }
+
+        if (points.length > 1) {
+          // Glow レイヤー
+          const glowGeo = new THREE.BufferGeometry().setFromPoints(points)
+          const glowLine = new THREE.Line(glowGeo, glowMaterial.clone())
+          group.add(glowLine)
+
+          // Core レイヤー
+          const coreGeo = new THREE.BufferGeometry().setFromPoints(points)
+          const coreLine = new THREE.Line(coreGeo, coreMaterial.clone())
+          group.add(coreLine)
+
+          lineCount++
+        }
+      }
+    }
+
+    if (geometry.type === 'Polygon') {
+      processPolygon(geometry.coordinates, 0)
+    } else if (geometry.type === 'MultiPolygon') {
+      processPolygon(geometry.coordinates, 0)
+    }
+
+    console.log(`✓ Created outline with ${lineCount} line pairs`)
+
+    // フェードインアニメーション
+    group.children.forEach((line, idx) => {
+      const mat = (line as THREE.Line).material as THREE.LineBasicMaterial
+      const isGlow = idx % 2 === 0  // Glowは偶数インデックス
+      const targetOpacity = isGlow ? 0.28 : 0.95
+      
+      mat.opacity = 0
+      gsap.to(mat, {
+        opacity: targetOpacity,
+        duration: 1.0,
+        ease: 'power2.out',
+      })
+    })
+
+    return group
+  }
+
+  // ========================
+  // 国の輪郭線を更新
+  // ========================
+  const updateCountryOutline = async (countryId: string) => {
+    if (!sceneRef.current || !countryOutlineGroupRef.current) return
+
+    // 前のアウトラインを削除
+    countryOutlineGroupRef.current.clear()
+
+    const geojsonCountryName = COUNTRY_GEOJSON_NAMES[countryId]
+    if (!geojsonCountryName) {
+      console.error(`No GeoJSON name for ${countryId}`)
+      return
+    }
+
+    try {
+      let countryFeature = geojsonCache[geojsonCountryName]
+      
+      if (!countryFeature) {
+        console.log(`Fetching GeoJSON for ${geojsonCountryName}...`)
+        
+        const response = await fetch(
+          'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson'
+        )
+        
+        if (!response.ok) {
+          console.error('Failed to fetch GeoJSON')
+          return
+        }
+
+        const data = await response.json()
+        
+        countryFeature = data.features.find((f: any) => 
+          f.properties.ADMIN === geojsonCountryName || 
+          f.properties.NAME === geojsonCountryName
+        )
+
+        if (!countryFeature) {
+          console.error(`Country not found: ${geojsonCountryName}`)
+          return
+        }
+
+        geojsonCache[geojsonCountryName] = countryFeature
+        console.log(`✓ Cached ${geojsonCountryName}`)
+      }
+
+      // ラインを生成
+      const outlineGroup = createCountryOutline(countryFeature)
+      countryOutlineGroupRef.current.add(outlineGroup)
+    } catch (error) {
+      console.error('Error updating country outline:', error)
+    }
+  }
 
   // 1. Three.js 3D地球のセットアップ
   useEffect(() => {
@@ -30,6 +203,8 @@ const countryOutlineRef = useRef<THREE.Group | null>(null)
 
     const canvas = canvasRef.current
     const scene = new THREE.Scene()
+    sceneRef.current = scene
+    
     const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000)
     camera.position.z = 2.8
 
@@ -39,104 +214,84 @@ const countryOutlineRef = useRef<THREE.Group | null>(null)
 
     const textureLoader = new THREE.TextureLoader()
 
-    // --- ① 地球本体（夜景・地表） ---
+    // --- ① 地球本体 ---
     const earthGeo = new THREE.SphereGeometry(1, 64, 64)
-    // 高精細テクスチャ（NASA公開画像等）
     const earthMap = textureLoader.load('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
     const bumpMap = textureLoader.load('https://unpkg.com/three-globe/example/img/earth-topology.png')
 
-const earthMat = new THREE.MeshStandardMaterial({
-  map: earthMap,
-  bumpMap: bumpMap,
-  bumpScale: 0.05,
-
-  roughness: 0.65,
-  metalness: 0.05,
-
-  // 地球そのものにごく薄い青い発光を加える
-  emissive: new THREE.Color(0x123b68),
-  emissiveIntensity: 0.22,
-})
+    const earthMat = new THREE.MeshStandardMaterial({
+      map: earthMap,
+      bumpMap: bumpMap,
+      bumpScale: 0.05,
+      roughness: 0.65,
+      metalness: 0.05,
+      emissive: new THREE.Color(0x123b68),
+      emissiveIntensity: 0.22,
+    })
     const earth = new THREE.Mesh(earthGeo, earthMat)
     earthRef.current = earth
     scene.add(earth)
     
-// ======================================================
-// 地球の周囲に広がる「大気の光」
-// 輪郭線ではなく、柔らかな光の霞をCanvasで生成
-// ======================================================
+    // --- ② 大気 Glow ---
+    const glowCanvas = document.createElement('canvas')
+    glowCanvas.width = 512
+    glowCanvas.height = 512
 
-const glowCanvas = document.createElement('canvas')
-glowCanvas.width = 512
-glowCanvas.height = 512
+    const glowContext = glowCanvas.getContext('2d')
 
-const glowContext = glowCanvas.getContext('2d')
+    if (glowContext) {
+      const centerX = 256
+      const centerY = 256
 
-if (glowContext) {
-  const centerX = 256
-  const centerY = 256
+      const gradient = glowContext.createRadialGradient(
+        centerX, centerY, 120,
+        centerX, centerY, 256
+      )
 
-  const gradient = glowContext.createRadialGradient(
-    centerX,
-    centerY,
-    120,
-    centerX,
-    centerY,
-    256
-  )
+      gradient.addColorStop(0.0, 'rgba(80, 180, 255, 0.00)')
+      gradient.addColorStop(0.42, 'rgba(70, 170, 255, 0.08)')
+      gradient.addColorStop(0.62, 'rgba(50, 150, 255, 0.22)')
+      gradient.addColorStop(0.78, 'rgba(30, 110, 255, 0.18)')
+      gradient.addColorStop(1.0, 'rgba(0, 60, 180, 0.00)')
 
-  // 中心は強くしすぎない
-  gradient.addColorStop(0.0, 'rgba(80, 180, 255, 0.00)')
-  gradient.addColorStop(0.42, 'rgba(70, 170, 255, 0.08)')
-  gradient.addColorStop(0.62, 'rgba(50, 150, 255, 0.22)')
-  gradient.addColorStop(0.78, 'rgba(30, 110, 255, 0.18)')
-  gradient.addColorStop(1.0, 'rgba(0, 60, 180, 0.00)')
+      glowContext.fillStyle = gradient
+      glowContext.fillRect(0, 0, 512, 512)
+    }
 
-  glowContext.fillStyle = gradient
-  glowContext.fillRect(0, 0, 512, 512)
-}
+    const glowTexture = new THREE.CanvasTexture(glowCanvas)
+    glowTexture.needsUpdate = true
 
-const glowTexture = new THREE.CanvasTexture(glowCanvas)
-glowTexture.needsUpdate = true
+    const glowMaterial = new THREE.SpriteMaterial({
+      map: glowTexture,
+      transparent: true,
+      opacity: 1.0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    })
 
-const glowMaterial = new THREE.SpriteMaterial({
-  map: glowTexture,
-  transparent: true,
-  opacity: 1.0,
-  blending: THREE.AdditiveBlending,
-  depthWrite: false,
-})
-
-const atmosphereGlow = new THREE.Sprite(glowMaterial)
-
-// 地球より少し大きくする
-atmosphereGlow.scale.set(2.75, 2.75, 1)
-
-// カメラから見て地球の後ろに置く
-atmosphereGlow.position.set(0, 0, -0.08)
-
-scene.add(atmosphereGlow)
-    // --- ② 雲の層 ---
+    const atmosphereGlow = new THREE.Sprite(glowMaterial)
+    atmosphereGlow.scale.set(2.75, 2.75, 1)
+    atmosphereGlow.position.set(0, 0, -0.08)
+    scene.add(atmosphereGlow)
+    
+    // --- ③ 雲の層 ---
     const cloudGeo = new THREE.SphereGeometry(1.015, 64, 64)
     const cloudMap = textureLoader.load('https://unpkg.com/three-globe/example/img/earth-clouds.png')
-const cloudMat = new THREE.MeshStandardMaterial({
-  map: cloudMap,
-  transparent: true,
-  opacity: 0.32,
-  blending: THREE.AdditiveBlending,
-
-  // 雲を少し青白く発光させる
-  emissive: new THREE.Color(0x4fa9ff),
-  emissiveIntensity: 0.35,
-
-  roughness: 0.8,
-  metalness: 0.0,
-})
+    const cloudMat = new THREE.MeshStandardMaterial({
+      map: cloudMap,
+      transparent: true,
+      opacity: 0.32,
+      blending: THREE.AdditiveBlending,
+      emissive: new THREE.Color(0x4fa9ff),
+      emissiveIntensity: 0.35,
+      roughness: 0.8,
+      metalness: 0.0,
+    })
     const clouds = new THREE.Mesh(cloudGeo, cloudMat)
     cloudsRef.current = clouds
     scene.add(clouds)
 
-    // --- ③ 大気のエフェクト（フレネルシェーダー） ---
+    // --- ④ 大気エフェクト ---
     const atmosphereGeo = new THREE.SphereGeometry(1.15, 64, 64)
     const atmosphereMat = new THREE.ShaderMaterial({
       vertexShader: `
@@ -160,7 +315,7 @@ const cloudMat = new THREE.MeshStandardMaterial({
     const atmosphere = new THREE.Mesh(atmosphereGeo, atmosphereMat)
     scene.add(atmosphere)
 
-    // --- ④ ライティング ---
+    // --- ⑤ ライティング ---
     const ambientLight = new THREE.AmbientLight(0x333355, 1.2)
     scene.add(ambientLight)
 
@@ -168,15 +323,20 @@ const cloudMat = new THREE.MeshStandardMaterial({
     sunLight.position.set(5, 3, 5)
     scene.add(sunLight)
 
-    // 初期位置（日本）へ回転設定
+    // --- ⑥ 国の輪郭線グループを作成 ---
+    const countryOutlineGroup = new THREE.Group()
+    countryOutlineGroupRef.current = countryOutlineGroup
+    scene.add(countryOutlineGroup)
+
+    // 初期化（日本）
     rotateEarthTo(35.6762, 139.6503, 0)
+    updateCountryOutline('JAPAN')
 
     // レンダリングループ
     let animationFrameId: number
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate)
 
-      // 雲を地球より少し早く自転させる
       if (cloudsRef.current) {
         cloudsRef.current.rotation.y += 0.0003
       }
@@ -185,7 +345,7 @@ const cloudMat = new THREE.MeshStandardMaterial({
     }
     animate()
 
-    // 画面リサイズ対応
+    // リサイズ対応
     const handleResize = () => {
       camera.aspect = window.innerWidth / window.innerHeight
       camera.updateProjectionMatrix()
@@ -199,146 +359,54 @@ const cloudMat = new THREE.MeshStandardMaterial({
       renderer.dispose()
     }
   }, [])
-const COUNTRY_GEOJSON_NAMES: Record<string, string> = {
-  JAPAN: 'Japan',
-  USA: 'United States of America',
-  FRANCE: 'France',
-  UK: 'United Kingdom',
-}
 
-const latLngToVector3 = (
-  lat: number,
-  lng: number,
-  radius = 1.025
-) => {
-  const phi = (90 - lat) * Math.PI / 180
-  const theta = (lng + 180) * Math.PI / 180
-
-  return new THREE.Vector3(
-    -radius * Math.sin(phi) * Math.cos(theta),
-    radius * Math.cos(phi),
-    radius * Math.sin(phi) * Math.sin(theta)
-  )
-}
-
-const loadCountryOutline = async (countryId: string) => {
-  if (!countryOutlineRef.current) return
-
-  // 以前の国境線を削除
-  while (countryOutlineRef.current.children.length > 0) {
-    const child = countryOutlineRef.current.children[0]
-
-    if (child instanceof THREE.Line) {
-      child.geometry.dispose()
-
-      if (Array.isArray(child.material)) {
-        child.material.forEach((material) => material.dispose())
-      } else {
-        child.material.dispose()
-      }
-    }
-
-    countryOutlineRef.current.remove(child)
-  }
-
-  const geoJsonName = COUNTRY_GEOJSON_NAMES[countryId]
-
-  if (!geoJsonName) return
-
-  const response = await fetch(
-    'https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson'
-  )
-
-  if (!response.ok) {
-    console.error('国境データを取得できませんでした')
-    return
-  }
-
-  const geojson = await response.json()
-
-  const feature = geojson.features.find(
-    (item: any) =>
-      item.properties.ADMIN === geoJsonName
-  )
-
-  if (!feature) {
-    console.warn(`国境データが見つかりません: ${countryId}`)
-    return
-  }
-
-  const geometry = feature.geometry
-
-  const polygons =
-    geometry.type === 'Polygon'
-      ? [geometry.coordinates]
-      : geometry.coordinates
-
-  polygons.forEach((polygon: any) => {
-    polygon.forEach((ring: any) => {
-      const points: THREE.Vector3[] = []
-
-      ring.forEach(([lng, lat]: [number, number]) => {
-        points.push(
-          latLngToVector3(lat, lng)
-        )
-      })
-
-      if (points.length < 2) return
-
-      const geometry =
-        new THREE.BufferGeometry().setFromPoints(points)
-
-      const material =
-        new THREE.LineBasicMaterial({
-          color: 0xffd27d,
-          transparent: true,
-          opacity: 0.9,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false,
-        })
-
-      const line =
-        new THREE.Line(geometry, material)
-
-      countryOutlineRef.current?.add(line)
-    })
-  })
-}
-  // 2. 緯度経度から地球の3D回転角を計算＆GSAPで滑らかに回転
+  // 2. 国の中心方向への回転（指定座標を正面中央に向ける）
   const rotateEarthTo = (lat: number, lng: number, duration = 1.8) => {
     if (!earthRef.current) return
 
-    // 緯度・経度をThree.jsの回転角(ラジアン)に変換
-    const phi = (90 - lat) * (Math.PI / 180)
-    const theta = (lng + 180) * (Math.PI / 180)
+    // 緯度(lat)をX軸回転、経度(lng)をY軸回転に対応させて正面中央に配置
+    const targetY = -(lng + 90) * (Math.PI / 180)
+    const targetX = lat * (Math.PI / 180)
 
-    const targetX = phi - Math.PI / 2
-    const targetY = -theta
-
-    // GSAPで滑らかにアニメーション
+    // Earth の回転
     gsap.to(earthRef.current.rotation, {
       x: targetX,
       y: targetY,
+      z: 0,
       duration: duration,
       ease: 'power2.inOut',
     })
 
+    // Clouds の回転
     if (cloudsRef.current) {
       gsap.to(cloudsRef.current.rotation, {
         x: targetX,
         y: targetY,
+        z: 0,
+        duration: duration,
+        ease: 'power2.inOut',
+      })
+    }
+
+    // Country Outline の回転
+    if (countryOutlineGroupRef.current) {
+      gsap.to(countryOutlineGroupRef.current.rotation, {
+        x: targetX,
+        y: targetY,
+        z: 0,
         duration: duration,
         ease: 'power2.inOut',
       })
     }
   }
 
-  // 国選択ハンドラー（選択＋回転移動）
+  // 国選択ハンドラー
   const handleCountryCardSelect = (countryId: string) => {
     setActiveCountry(countryId)
     const coords = COUNTRY_COORDS[countryId]
     if (coords) {
       rotateEarthTo(coords.lat, coords.lng)
+      updateCountryOutline(countryId)
     }
   }
 
@@ -347,7 +415,6 @@ const loadCountryOutline = async (countryId: string) => {
 
   return (
     <div className="top-page">
-      {/* 3D地球用 Canvas */}
       <canvas ref={canvasRef} className="earth-canvas" />
 
       <div className="top-background" aria-hidden="true">
