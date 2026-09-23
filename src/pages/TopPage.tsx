@@ -127,21 +127,32 @@ export default function TopPage() {
     const geometry = geojsonFeature.geometry
     const radius = 1.02
 
-    // Glow マテリアル（外側の薄い光）
-    const glowMaterial = new THREE.LineBasicMaterial({
-      color: 0xffd27d,
-      opacity: 0.28,
+    // Super Glow マテリアル（最外層の超強光）
+    const superGlowMaterial = new THREE.LineBasicMaterial({
+      color: 0xffff88,
+      opacity: 0.7,
       transparent: true,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
       depthTest: true,
-      linewidth: 2,
+      linewidth: 4,
+    })
+
+    // Glow マテリアル（中層の光）
+    const glowMaterial = new THREE.LineBasicMaterial({
+      color: 0xffff44,
+      opacity: 0.6,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      depthTest: true,
+      linewidth: 2.5,
     })
 
     // Core マテリアル（内側の金色ライン）
     const coreMaterial = new THREE.LineBasicMaterial({
-      color: 0xffd27d,
-      opacity: 0.95,
+      color: 0xffff00,
+      opacity: 1.0,
       transparent: true,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
@@ -184,6 +195,11 @@ export default function TopPage() {
         }
 
         if (points.length > 1) {
+          // Super Glow レイヤー
+          const superGlowGeo = new THREE.BufferGeometry().setFromPoints(points)
+          const superGlowLine = new THREE.Line(superGlowGeo, superGlowMaterial.clone())
+          group.add(superGlowLine)
+
           // Glow レイヤー
           const glowGeo = new THREE.BufferGeometry().setFromPoints(points)
           const glowLine = new THREE.Line(glowGeo, glowMaterial.clone())
@@ -205,13 +221,16 @@ export default function TopPage() {
       processPolygon(geometry.coordinates, 0)
     }
 
-    console.log(`✓ Created outline with ${lineCount} line pairs`)
+    console.log(`✓ Created outline with ${lineCount} line triplets (neon gold)`)
 
     // フェードインアニメーション
     group.children.forEach((line, idx) => {
       const mat = (line as THREE.Line).material as THREE.LineBasicMaterial
-      const isGlow = idx % 2 === 0  // Glowは偶数インデックス
-      const targetOpacity = isGlow ? 0.28 : 0.95
+      const layerType = idx % 3  // 0=SuperGlow, 1=Glow, 2=Core
+      let targetOpacity = 0.7
+      
+      if (layerType === 1) targetOpacity = 0.6
+      if (layerType === 2) targetOpacity = 1.0
       
       mat.opacity = 0
       gsap.to(mat, {
@@ -349,8 +368,55 @@ export default function TopPage() {
     const stars = new THREE.Points(starsGeo, starsMat)
     scene.add(stars)
 
-    // --- ④ 大気層 ---
-    const atmosphereGeo = new THREE.SphereGeometry(1.04, 64, 64)
+    // --- グロー用テクスチャ生成 ---
+    const glowCanvas = document.createElement('canvas')
+    glowCanvas.width = 256
+    glowCanvas.height = 256
+    const glowCtx = glowCanvas.getContext('2d')
+    if (glowCtx) {
+      const gradient = glowCtx.createRadialGradient(128, 128, 0, 128, 128, 128)
+      gradient.addColorStop(0, 'rgba(100, 200, 255, 0.8)')
+      gradient.addColorStop(0.5, 'rgba(0, 150, 255, 0.3)')
+      gradient.addColorStop(1, 'rgba(0, 100, 200, 0)')
+      glowCtx.fillStyle = gradient
+      glowCtx.fillRect(0, 0, 256, 256)
+    }
+
+    const glowTexture = new THREE.CanvasTexture(glowCanvas)
+    glowTexture.needsUpdate = true
+
+    const glowMaterial = new THREE.SpriteMaterial({
+      map: glowTexture,
+      transparent: true,
+      opacity: 1.0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    })
+
+    const atmosphereGlow = new THREE.Sprite(glowMaterial)
+    atmosphereGlow.scale.set(2.75, 2.75, 1)
+    atmosphereGlow.position.set(0, 0, -0.08)
+    scene.add(atmosphereGlow)
+    
+    // --- ③ 雲の層 ---
+    const cloudGeo = new THREE.SphereGeometry(1.015, 64, 64)
+    const cloudMap = textureLoader.load('https://unpkg.com/three-globe/example/img/earth-clouds.png')
+    const cloudMat = new THREE.MeshStandardMaterial({
+      map: cloudMap,
+      transparent: true,
+      opacity: 0.32,
+      blending: THREE.AdditiveBlending,
+      emissive: new THREE.Color(0x4fa9ff),
+      emissiveIntensity: 0.35,
+      roughness: 0.8,
+      metalness: 0.0,
+    })
+    const clouds = new THREE.Mesh(cloudGeo, cloudMat)
+    cloudsRef.current = clouds
+    scene.add(clouds)
+
+    // --- ④ 大気エフェクト ---
+    const atmosphereGeo = new THREE.SphereGeometry(1.15, 64, 64)
     const atmosphereMat = new THREE.ShaderMaterial({
       vertexShader: `
         varying vec3 vNormal;
