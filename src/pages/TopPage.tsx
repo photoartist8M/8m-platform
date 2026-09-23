@@ -35,13 +35,17 @@ let geojsonCache: Record<string, any> = {}
 // ネオン発光スタイル定義
 const neonStyles = {
   logoText: {
-    textShadow: '0 0 10px #fff, 0 0 20px #00f0ff, 0 0 30px #00f0ff, 0 0 50px #00aaff, 0 0 100px #0055ff',
+    fontFamily: "'Playfair Display', serif",
+    textShadow: '0 0 8px #ffffff, 0 0 20px #c0c0ff, 0 0 40px #0099ff, 0 0 80px #0055ff, 0 0 120px #0033cc',
+    color: '#e8e8ff',
   },
   logoSub: {
     textShadow: '0 0 8px #00ffff, 0 0 16px #00c8ff, 0 0 30px #0066ff',
   },
   heroLogo: {
-    textShadow: '0 0 20px #fff, 0 0 40px #00f0ff, 0 0 80px #00aaff, 0 0 120px #0055ff',
+    fontFamily: "'Playfair Display', serif",
+    textShadow: '0 0 10px #ffffff, 0 0 25px #c0c0ff, 0 0 50px #0099ff, 0 0 100px #0055ff',
+    color: '#e8e8ff',
   },
   heroMark: {
     textShadow: '0 0 8px #00ffff, 0 0 16px #00c8ff, 0 0 30px #0066ff, 0 0 50px #0055ff',
@@ -95,7 +99,9 @@ const neonStyles = {
     textShadow: '0 0 8px #00ffff, 0 0 16px #00c8ff',
   },
   ctaTitle: {
-    textShadow: '0 0 10px #fff, 0 0 20px #00f0ff, 0 0 40px #00f0ff, 0 0 60px #00aaff',
+    fontFamily: "'Playfair Display', serif",
+    textShadow: '0 0 10px #ffffff, 0 0 25px #c0c0ff, 0 0 50px #0099ff, 0 0 100px #0055ff',
+    color: '#e8e8ff',
   },
   ctaText: {
     textShadow: '0 0 8px #00ffff, 0 0 16px #00c8ff',
@@ -572,32 +578,71 @@ export default function TopPage() {
           </div>
         </section>
 
-        <section className="region-section content-width">
-          <div className="section-heading center-heading">
-            <span style={neonStyles.sectionTitle}>EXPLORE BY COUNTRY / REGION</span>
-            <h2 style={neonStyles.sectionSubtitle}>国・地域から探す</h2>
-          </div>
-          <div className="region-carousel">
-            <button className="circle-control" aria-label="前の地域" style={neonStyles.button}>‹</button>
-            <div className="region-list">
-              {mockCountries.map((country) => (
-                <button
-                  className={`region-card ${activeCountry === country.id ? 'selected' : ''}`}
-                  key={country.id}
-                  onClick={() => handleCountryCardSelect(country.id)}
-                >
-                  <img src={country.image} alt={country.name} />
-                  <span className="image-shade"></span>
-                  <span className="region-name">
-                    <div style={neonStyles.countryCard}>{country.name}</div>
-                    <small style={neonStyles.countryCardSmall}>{country.nameEn}</small>
-                  </span>
-                </button>
-              ))}
-            </div>
-            <button className="circle-control" aria-label="次の地域" style={neonStyles.button}>›</button>
-          </div>
-        </section>
+<section className="region-section content-width">
+  <div className="section-heading center-heading">
+    <span style={neonStyles.sectionTitle}>
+      EXPLORE BY COUNTRY / REGION
+    </span>
+
+    <h2 style={neonStyles.sectionSubtitle}>
+      国・地域から探す
+    </h2>
+  </div>
+
+  {/* 8か国：4列 × 2段 */}
+  <div className="region-list">
+    {mockCountries.map((country) => (
+      <button
+        className={`region-card ${
+          activeCountry === country.id ? 'selected' : ''
+        }`}
+        key={country.id}
+        onClick={() => handleCountryCardSelect(country.id)}
+      >
+        <img
+          src={country.image}
+          alt={country.name}
+        />
+
+        <span className="image-shade"></span>
+
+        <span className="region-name">
+          <span style={neonStyles.countryCard}>
+            {country.name}
+          </span>
+
+          <small style={neonStyles.countryCardSmall}>
+            {country.nameEn}
+          </small>
+        </span>
+      </button>
+    ))}
+  </div>
+
+  {/* WORLD / INTERNATIONAL */}
+  <button
+    className="world-region-card"
+    onClick={() => navigate('/country?region=WORLD')}
+  >
+    <span className="world-region-symbol">
+      ◎
+    </span>
+
+    <span className="world-region-text">
+      <strong>
+        WORLD / INTERNATIONAL
+      </strong>
+
+      <small>
+        世界の展示を探す
+      </small>
+    </span>
+
+    <span className="world-region-arrow">
+      →
+    </span>
+  </button>
+</section>
 
         <section className="discover-section content-width">
           <div className="section-heading center-heading">
