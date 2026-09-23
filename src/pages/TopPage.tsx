@@ -9,20 +9,101 @@ import '../styles/pages/topPage.css'
 const COUNTRY_COORDS: Record<string, { lat: number; lng: number }> = {
   JAPAN: { lat: 35.6762, lng: 139.6503 },
   USA: { lat: 37.0902, lng: -95.7129 },
-  FRANCE: { lat: 46.2276, lng: 2.2137 },
   UK: { lat: 55.3781, lng: -3.436 },
+  GERMANY: { lat: 51.1657, lng: 10.4515 },
+  AUSTRALIA: { lat: -25.2744, lng: 133.7751 },
+  FRANCE: { lat: 46.2276, lng: 2.2137 },
+  ITALY: { lat: 41.8719, lng: 12.5674 },
+  NETHERLANDS: { lat: 52.1326, lng: 5.2913 },
 }
 
 // GeoJSONの国名へのマッピング
 const COUNTRY_GEOJSON_NAMES: Record<string, string> = {
   JAPAN: 'Japan',
   USA: 'United States of America',
-  FRANCE: 'France',
   UK: 'United Kingdom',
+  GERMANY: 'Germany',
+  AUSTRALIA: 'Australia',
+  FRANCE: 'France',
+  ITALY: 'Italy',
+  NETHERLANDS: 'Netherlands',
 }
 
 // GeoJSONデータキャッシュ
 let geojsonCache: Record<string, any> = {}
+
+// ネオン発光スタイル定義
+const neonStyles = {
+  logoText: {
+    textShadow: '0 0 10px #fff, 0 0 20px #00f0ff, 0 0 30px #00f0ff, 0 0 50px #00aaff, 0 0 100px #0055ff',
+  },
+  logoSub: {
+    textShadow: '0 0 8px #00ffff, 0 0 16px #00c8ff, 0 0 30px #0066ff',
+  },
+  heroLogo: {
+    textShadow: '0 0 20px #fff, 0 0 40px #00f0ff, 0 0 80px #00aaff, 0 0 120px #0055ff',
+  },
+  heroMark: {
+    textShadow: '0 0 8px #00ffff, 0 0 16px #00c8ff, 0 0 30px #0066ff, 0 0 50px #0055ff',
+  },
+  heroTitle: {
+    textShadow: '0 0 10px #fff, 0 0 20px #00f0ff, 0 0 40px #00f0ff, 0 0 60px #00aaff, 0 0 100px #0055ff',
+  },
+  heroTitleEm: {
+    textShadow: '0 0 10px #fff, 0 0 20px #00ffcc, 0 0 40px #00ffcc, 0 0 60px #00ffaa',
+  },
+  heroSubtitle: {
+    textShadow: '0 0 8px #00ffff, 0 0 16px #00c8ff, 0 0 30px #0066ff, 0 0 50px #0055ff',
+  },
+  sectionTitle: {
+    textShadow: '0 0 8px #00ffff, 0 0 16px #00c8ff, 0 0 30px #0066ff',
+  },
+  sectionSubtitle: {
+    textShadow: '0 0 10px #fff, 0 0 20px #00f0ff, 0 0 40px #00f0ff',
+  },
+  button: {
+    textShadow: '0 0 8px #00ffff, 0 0 16px #00c8ff',
+  },
+  buttonHover: {
+    textShadow: '0 0 15px #fff, 0 0 25px #00ffff, 0 0 40px #00c8ff',
+  },
+  countryCard: {
+    textShadow: '0 0 8px #fff, 0 0 16px #00e1ff, 0 0 30px #0088ff',
+  },
+  countryCardSmall: {
+    textShadow: '0 0 8px #00ffff, 0 0 16px #00c8ff',
+  },
+  categoryTitle: {
+    textShadow: '0 0 10px #fff, 0 0 20px #ff00ff, 0 0 40px #ff00aa, 0 0 60px #ff0088',
+  },
+  categoryLabel: {
+    textShadow: '0 0 8px #00ffff, 0 0 16px #00c8ff',
+  },
+  arrow: {
+    textShadow: '0 0 8px #00ffff, 0 0 16px #00c8ff',
+  },
+  arrowHover: {
+    textShadow: '0 0 15px #fff, 0 0 25px #00ffff, 0 0 40px #00c8ff',
+  },
+  featuredTitle: {
+    textShadow: '0 0 10px #fff, 0 0 20px #00f0ff, 0 0 40px #00f0ff',
+  },
+  featuredArtist: {
+    textShadow: '0 0 8px #00ffff, 0 0 16px #00c8ff',
+  },
+  meta: {
+    textShadow: '0 0 8px #00ffff, 0 0 16px #00c8ff',
+  },
+  ctaTitle: {
+    textShadow: '0 0 10px #fff, 0 0 20px #00f0ff, 0 0 40px #00f0ff, 0 0 60px #00aaff',
+  },
+  ctaText: {
+    textShadow: '0 0 8px #00ffff, 0 0 16px #00c8ff',
+  },
+  footer: {
+    textShadow: '0 0 8px #00ffff, 0 0 16px #00c8ff',
+  },
+}
 
 export default function TopPage() {
   const navigate = useNavigate()
@@ -228,71 +309,48 @@ export default function TopPage() {
       emissive: new THREE.Color(0x123b68),
       emissiveIntensity: 0.22,
     })
-    const earth = new THREE.Mesh(earthGeo, earthMat)
-    earthRef.current = earth
-    scene.add(earth)
+
+    earthRef.current = new THREE.Mesh(earthGeo, earthMat)
+    scene.add(earthRef.current)
+
+    // --- ② 雲のレイヤー ---
+    const cloudsGeo = new THREE.SphereGeometry(1.008, 64, 64)
+    const cloudsMap = textureLoader.load('https://unpkg.com/three-globe/example/img/earth-clouds.png')
     
-    // --- ② 大気 Glow ---
-    const glowCanvas = document.createElement('canvas')
-    glowCanvas.width = 512
-    glowCanvas.height = 512
+    const cloudsMat = new THREE.MeshStandardMaterial({
+      map: cloudsMap,
+      transparent: true,
+      opacity: 0.4,
+      roughness: 0.8,
+      metalness: 0,
+    })
 
-    const glowContext = glowCanvas.getContext('2d')
+    cloudsRef.current = new THREE.Mesh(cloudsGeo, cloudsMat)
+    earthRef.current.add(cloudsRef.current)
 
-    if (glowContext) {
-      const centerX = 256
-      const centerY = 256
+    // --- ③ スターフィールド（背景） ---
+    const starsGeo = new THREE.BufferGeometry()
+    const starsMat = new THREE.PointsMaterial({
+      color: 0xffffff,
+      size: 0.02,
+      transparent: true,
+      opacity: 0.6,
+    })
 
-      const gradient = glowContext.createRadialGradient(
-        centerX, centerY, 120,
-        centerX, centerY, 256
-      )
-
-      gradient.addColorStop(0.0, 'rgba(80, 180, 255, 0.00)')
-      gradient.addColorStop(0.42, 'rgba(70, 170, 255, 0.08)')
-      gradient.addColorStop(0.62, 'rgba(50, 150, 255, 0.22)')
-      gradient.addColorStop(0.78, 'rgba(30, 110, 255, 0.18)')
-      gradient.addColorStop(1.0, 'rgba(0, 60, 180, 0.00)')
-
-      glowContext.fillStyle = gradient
-      glowContext.fillRect(0, 0, 512, 512)
+    const starsVertices = []
+    for (let i = 0; i < 10000; i++) {
+      const x = (Math.random() - 0.5) * 100
+      const y = (Math.random() - 0.5) * 100
+      const z = (Math.random() - 0.5) * 100
+      starsVertices.push(x, y, z)
     }
 
-    const glowTexture = new THREE.CanvasTexture(glowCanvas)
-    glowTexture.needsUpdate = true
+    starsGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(starsVertices), 3))
+    const stars = new THREE.Points(starsGeo, starsMat)
+    scene.add(stars)
 
-    const glowMaterial = new THREE.SpriteMaterial({
-      map: glowTexture,
-      transparent: true,
-      opacity: 1.0,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    })
-
-    const atmosphereGlow = new THREE.Sprite(glowMaterial)
-    atmosphereGlow.scale.set(2.75, 2.75, 1)
-    atmosphereGlow.position.set(0, 0, -0.08)
-    scene.add(atmosphereGlow)
-    
-    // --- ③ 雲の層 ---
-    const cloudGeo = new THREE.SphereGeometry(1.015, 64, 64)
-    const cloudMap = textureLoader.load('https://unpkg.com/three-globe/example/img/earth-clouds.png')
-    const cloudMat = new THREE.MeshStandardMaterial({
-      map: cloudMap,
-      transparent: true,
-      opacity: 0.32,
-      blending: THREE.AdditiveBlending,
-      emissive: new THREE.Color(0x4fa9ff),
-      emissiveIntensity: 0.35,
-      roughness: 0.8,
-      metalness: 0.0,
-    })
-    const clouds = new THREE.Mesh(cloudGeo, cloudMat)
-    cloudsRef.current = clouds
-    scene.add(clouds)
-
-    // --- ④ 大気エフェクト ---
-    const atmosphereGeo = new THREE.SphereGeometry(1.15, 64, 64)
+    // --- ④ 大気層 ---
+    const atmosphereGeo = new THREE.SphereGeometry(1.04, 64, 64)
     const atmosphereMat = new THREE.ShaderMaterial({
       vertexShader: `
         varying vec3 vNormal;
@@ -426,14 +484,14 @@ export default function TopPage() {
       <header className="top-header">
         <div className="top-header-content">
           <div className="logo">
-            <span className="logo-text">8M</span>
-            <span className="logo-sub">infinity moment</span>
+            <span className="logo-text" style={neonStyles.logoText}>8M</span>
+            <span className="logo-sub" style={neonStyles.logoSub}>infinity moment</span>
           </div>
           <nav className="header-nav" aria-label="メインナビゲーション">
-            <button className="search-btn" aria-label="展示を探す">⌕ <span>展示を探す</span></button>
-            <button className="notice-btn">お知らせ</button>
+            <button className="search-btn" aria-label="展示を探す" style={neonStyles.button}>⌕ <span>展示を探す</span></button>
+            <button className="notice-btn" style={neonStyles.button}>お知らせ</button>
             <span className="nav-divider" aria-hidden="true"></span>
-            <button className="menu-btn">≡ メニュー</button>
+            <button className="menu-btn" style={neonStyles.button}>≡ メニュー</button>
           </nav>
         </div>
       </header>
@@ -441,20 +499,20 @@ export default function TopPage() {
       <main className="top-content">
         <section className="hero-section">
           <div className="hero-copy">
-            <div className="hero-logo"><span>8M</span></div>
-            <p className="hero-mark">infinity moment</p>
-            <h1 className="hero-title">写真が<em>空間</em>になる。</h1>
-            <p className="hero-subtitle">世界の写真展を、体験しよう。</p>
+            <div className="hero-logo" style={neonStyles.heroLogo}><span>8M</span></div>
+            <p className="hero-mark" style={neonStyles.heroMark}>infinity moment</p>
+            <h1 className="hero-title" style={neonStyles.heroTitle}>写真が<em style={neonStyles.heroTitleEm}>空間</em>になる。</h1>
+            <p className="hero-subtitle" style={neonStyles.heroSubtitle}>世界の写真展を、体験しよう。</p>
           </div>
         </section>
 
         <section className="region-section content-width">
           <div className="section-heading center-heading">
-            <span>EXPLORE BY COUNTRY / REGION</span>
-            <h2>国・地域から探す</h2>
+            <span style={neonStyles.sectionTitle}>EXPLORE BY COUNTRY / REGION</span>
+            <h2 style={neonStyles.sectionSubtitle}>国・地域から探す</h2>
           </div>
           <div className="region-carousel">
-            <button className="circle-control" aria-label="前の地域">‹</button>
+            <button className="circle-control" aria-label="前の地域" style={neonStyles.button}>‹</button>
             <div className="region-list">
               {mockCountries.map((country) => (
                 <button
@@ -464,46 +522,71 @@ export default function TopPage() {
                 >
                   <img src={country.image} alt={country.name} />
                   <span className="image-shade"></span>
-                  <span className="region-name">{country.name}<small>{country.nameEn}</small></span>
+                  <span className="region-name">
+                    <div style={neonStyles.countryCard}>{country.name}</div>
+                    <small style={neonStyles.countryCardSmall}>{country.nameEn}</small>
+                  </span>
                 </button>
               ))}
             </div>
-            <button className="circle-control" aria-label="次の地域">›</button>
+            <button className="circle-control" aria-label="次の地域" style={neonStyles.button}>›</button>
           </div>
         </section>
 
         <section className="discover-section content-width">
           <div className="section-heading center-heading">
-            <span>EXPLORE EXHIBITIONS</span>
-            <h2>展示を探す</h2>
+            <span style={neonStyles.sectionTitle}>EXPLORE EXHIBITIONS</span>
+            <h2 style={neonStyles.sectionSubtitle}>展示を探す</h2>
           </div>
           <div className="feature-grid">
             <button className="feature-card gallery" onClick={handleCountrySelect}>
               <img src="https://images.unsplash.com/photo-1578321272176-a70b6a4e7e0c?w=1000" alt="暗いギャラリーの展示" />
               <span className="feature-overlay"></span>
-              <span className="feature-text"><strong>Gallery</strong><small>現実型</small><em>美術館・ギャラリーのような<br />主流の写真展示</em></span>
-              <span className="feature-arrow">↗</span>
+              <span className="feature-text">
+                <strong style={neonStyles.categoryTitle}>Gallery</strong>
+                <small style={neonStyles.categoryLabel}>現実型</small>
+                <em style={neonStyles.categoryLabel}>美術館・ギャラリーのような<br />主流の写真展示</em>
+              </span>
+              <span className="feature-arrow" style={neonStyles.arrow}>↗</span>
             </button>
             <button className="feature-card dream" onClick={handleCountrySelect}>
               <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1000" alt="幻想的な没入型展示" />
               <span className="feature-overlay"></span>
-              <span className="feature-text"><strong>Dream</strong><small>幻想型</small><em>光・空間・音が織りなす<br />幻想的な没入型展示</em></span>
-              <span className="feature-arrow">↗</span>
+              <span className="feature-text">
+                <strong style={neonStyles.categoryTitle}>Dream</strong>
+                <small style={neonStyles.categoryLabel}>幻想型</small>
+                <em style={neonStyles.categoryLabel}>光・空間・音が織りなす<br />幻想的な没入型展示</em>
+              </span>
+              <span className="feature-arrow" style={neonStyles.arrow}>↗</span>
             </button>
           </div>
         </section>
 
         <section className="featured-section content-width">
           <div className="featured-header">
-            <div className="section-heading"><span>FEATURED EXHIBITIONS</span><h2>注目の展示</h2></div>
-            <a className="view-all" href="#featured-exhibitions">すべて見る →</a>
+            <div className="section-heading">
+              <span style={neonStyles.sectionTitle}>FEATURED EXHIBITIONS</span>
+              <h2 style={neonStyles.sectionSubtitle}>注目の展示</h2>
+            </div>
+            <a className="view-all" href="#featured-exhibitions" style={neonStyles.sectionTitle}>すべて見る →</a>
           </div>
           <div className="exhibition-grid" id="featured-exhibitions">
             {featuredExhibitions.map((exhibition) => (
               <button className="exhibition-card" key={exhibition.id} onClick={() => handleExhibitionClick(exhibition.id)}>
-                <div className="exhibition-image"><img src={exhibition.thumbnailImage} alt={exhibition.title} /><span></span></div>
-                <div className="exhibition-copy"><h3>{exhibition.title}</h3><p>{exhibition.titleEn}</p><b>{exhibition.artist}</b></div>
-                <div className="card-meta"><span>⌖ {exhibition.location}</span><span>◉ {exhibition.viewCount}</span><span>◷ {exhibition.viewingTime} min</span></div>
+                <div className="exhibition-image">
+                  <img src={exhibition.thumbnailImage} alt={exhibition.title} />
+                  <span></span>
+                </div>
+                <div className="exhibition-copy">
+                  <h3 style={neonStyles.featuredTitle}>{exhibition.title}</h3>
+                  <p style={neonStyles.featuredArtist}>{exhibition.titleEn}</p>
+                  <b style={neonStyles.featuredArtist}>{exhibition.artist}</b>
+                </div>
+                <div className="card-meta" style={neonStyles.meta}>
+                  <span>⌖ {exhibition.location}</span>
+                  <span>◉ {exhibition.viewCount}</span>
+                  <span>◷ {exhibition.viewingTime} min</span>
+                </div>
               </button>
             ))}
           </div>
@@ -512,13 +595,16 @@ export default function TopPage() {
         <section className="create-section">
           <div className="create-orbit" aria-hidden="true"></div>
           <span className="create-symbol">✦</span>
-          <h2>あなたの写真展を、世界に。</h2>
-          <p>8Mで、あなたの3D写真展をつくりましょう。</p>
-          <button className="primary-button" onClick={handleCountrySelect}>写真展をつくる <span>→</span></button>
+          <h2 style={neonStyles.ctaTitle}>あなたの写真展を、世界に。</h2>
+          <p style={neonStyles.ctaText}>8Mで、あなたの3D写真展をつくりましょう。</p>
+          <button className="primary-button" onClick={handleCountrySelect} style={{...neonStyles.button, padding: '1rem 2rem', fontSize: '1rem'}}>写真展をつくる <span>→</span></button>
         </section>
       </main>
 
-      <footer className="top-footer"><span>© 2026 8M / infinity moment</span><span>写真は、無限の瞬間。</span></footer>
+      <footer className="top-footer" style={neonStyles.footer}>
+        <span>© 2026 8M / infinity moment</span>
+        <span>写真は、無限の瞬間。</span>
+      </footer>
     </div>
   )
 }

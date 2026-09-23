@@ -35,20 +35,54 @@ export const mockExhibitions: Exhibition[] = [
   },
 ]
 
-export const mockCountries: CountryData[] = [
+export const mockCountries = [
   {
     id: 'JAPAN',
-    name: 'Japan',
+    name: '日本',
     nameEn: 'Japan',
-    image: 'https://images.unsplash.com/photo-1522383507105-a5a0e5c1b4b0?w=1200',
-    description: 'Traditional and modern fusion'
+    image: '/country-images/japan.webp',
+  },
+  {
+    id: 'USA',
+    name: 'アメリカ',
+    nameEn: 'USA',
+    image: '/country-images/usa.webp',
+  },
+  {
+    id: 'UK',
+    name: 'イギリス',
+    nameEn: 'United Kingdom',
+    image: '/country-images/uk.webp',
+  },
+  {
+    id: 'GERMANY',
+    name: 'ドイツ',
+    nameEn: 'Germany',
+    image: '/country-images/germany.webp',
+  },
+  {
+    id: 'AUSTRALIA',
+    name: 'オーストラリア',
+    nameEn: 'Australia',
+    image: '/country-images/australia.webp',
   },
   {
     id: 'FRANCE',
-    name: 'France',
+    name: 'フランス',
     nameEn: 'France',
-    image: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1200',
-    description: 'Art and culture center'
+    image: '/country-images/france.webp',
+  },
+  {
+    id: 'ITALY',
+    name: 'イタリア',
+    nameEn: 'Italy',
+    image: '/country-images/italy.webp',
+  },
+  {
+    id: 'NETHERLANDS',
+    name: 'オランダ',
+    nameEn: 'Netherlands',
+    image: '/country-images/netherlands.webp',
   },
 ]
 
