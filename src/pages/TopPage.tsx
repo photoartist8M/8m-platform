@@ -78,10 +78,10 @@ const neonStyles = {
     textShadow: '0 0 8px #00ffff, 0 0 16px #00c8ff',
   },
   categoryTitle: {
-    textShadow: '0 0 10px #fff, 0 0 20px #ff00ff, 0 0 40px #ff00aa, 0 0 60px #ff0088',
+    textShadow: '0 0 10px #fff, 0 0 20px #ae00ff, 0 0 40px #c300ff, 0 0 60px #cc00ff',
   },
   categoryLabel: {
-    textShadow: '0 0 8px #00ffff, 0 0 16px #00c8ff',
+    textShadow: '0 0 8px #00b7ff, 0 0 16px #00c8ff',
   },
   arrow: {
     textShadow: '0 0 8px #00ffff, 0 0 16px #00c8ff',
@@ -107,7 +107,7 @@ const neonStyles = {
     textShadow: '0 0 8px #00ffff, 0 0 16px #00c8ff',
   },
   footer: {
-    textShadow: '0 0 8px #00ffff, 0 0 16px #00c8ff',
+    textShadow: '0 0 8px #006eff, 0 0 16px #00c8ff',
   },
 }
 

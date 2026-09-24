@@ -1,0 +1,32 @@
+{
+  "header": {
+    "logo": "8M",
+    "login": "ログイン",
+    "register": "登録"
+  },
+  "hero": {
+    "title": "写真が空間になる。",
+    "subtitle": "世界の写真展を、体験しよう。",
+    "exploreButton": "探索する"
+  },
+  "countries": {
+    "japan": "日本",
+    "usa": "アメリカ",
+    "uk": "イギリス",
+    "germany": "ドイツ",
+    "australia": "オーストラリア",
+    "france": "フランス",
+    "italy": "イタリア",
+    "netherlands": "オランダ"
+  },
+  "sections": {
+    "featured": "企画展示",
+    "artists": "アーティスト",
+    "viewGallery": "ギャラリーを見る",
+    "exploreMore": "もっと探す"
+  },
+  "language": {
+    "ja": "日本語",
+    "en": "English"
+  }
+}
