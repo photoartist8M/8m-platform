@@ -1,6 +1,7 @@
 /* ============================================
    Top Page Styles - STRONG Neon Glow Edition
    ============================================ */
+
 .top-page {
   position: relative;
   width: 100%;
@@ -18,7 +19,11 @@
   width: 100%;
   height: 100%;
   z-index: -1;
-  background: linear-gradient(135deg, var(--color-dark-bg) 0%, var(--color-dark-bg-2) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--color-dark-bg) 0%,
+    var(--color-dark-bg-2) 100%
+  );
 }
 
 /* ============================================
@@ -56,7 +61,7 @@
   font-weight: var(--font-weight-bold);
   letter-spacing: 0.1em;
   color: #ffffff;
-  text-shadow: 
+  text-shadow:
     0 0 10px #fff,
     0 0 20px #00f0ff,
     0 0 30px #00f0ff,
@@ -69,7 +74,7 @@
   color: #88f7ff;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  text-shadow: 
+  text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff,
     0 0 30px #0066ff;
@@ -88,7 +93,7 @@
   cursor: pointer;
   font-size: 1.1rem;
   transition: all var(--transition-base);
-  text-shadow: 
+  text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff;
   background: transparent;
@@ -100,7 +105,7 @@
 .notice-btn:hover,
 .menu-btn:hover {
   color: #ffffff;
-  text-shadow: 
+  text-shadow:
     0 0 15px #fff,
     0 0 25px #00ffff,
     0 0 40px #00c8ff;
@@ -136,7 +141,7 @@
   font-weight: var(--font-weight-bold);
   color: #ffffff;
   margin-bottom: var(--spacing-xl);
-  text-shadow: 
+  text-shadow:
     0 0 20px #fff,
     0 0 40px #00f0ff,
     0 0 80px #00aaff,
@@ -146,7 +151,7 @@
 .hero-mark {
   font-size: var(--font-size-lg);
   color: #88f7ff;
-  text-shadow: 
+  text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff,
     0 0 30px #0066ff,
@@ -159,7 +164,7 @@
   line-height: 1.2;
   margin-bottom: var(--spacing-lg);
   color: #ffffff;
-  text-shadow: 
+  text-shadow:
     0 0 10px #fff,
     0 0 20px #00f0ff,
     0 0 40px #00f0ff,
@@ -169,7 +174,7 @@
 
 .hero-title em {
   color: #ffffff;
-  text-shadow: 
+  text-shadow:
     0 0 10px #fff,
     0 0 20px #00ffcc,
     0 0 40px #00ffcc,
@@ -180,7 +185,7 @@
 .hero-subtitle {
   font-size: var(--font-size-lg);
   color: #88f7ff;
-  text-shadow: 
+  text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff,
     0 0 30px #0066ff,
@@ -202,7 +207,7 @@
   color: #88f7ff;
   margin-bottom: var(--spacing-sm);
   text-transform: uppercase;
-  text-shadow: 
+  text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff,
     0 0 30px #0066ff;
@@ -213,7 +218,7 @@
   font-size: var(--font-size-lg);
   color: #ffffff;
   margin-bottom: var(--spacing-2xl);
-  text-shadow: 
+  text-shadow:
     0 0 10px #fff,
     0 0 20px #00f0ff,
     0 0 40px #00f0ff;
@@ -242,7 +247,7 @@
   justify-content: center;
   z-index: 10;
   transition: all var(--transition-base);
-  text-shadow: 
+  text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff;
   cursor: pointer;
@@ -253,7 +258,7 @@
   color: #ffffff;
   box-shadow: 0 0 30px rgba(0, 240, 255, 0.6);
   border-color: rgba(0, 240, 255, 0.9);
-  text-shadow: 
+  text-shadow:
     0 0 15px #fff,
     0 0 25px #00ffff,
     0 0 40px #00c8ff;
@@ -300,7 +305,11 @@
   bottom: 0;
   left: 0;
   width: 100%;
-  background: linear-gradient(to top, rgba(10, 10, 26, 0.95), transparent);
+  background: linear-gradient(
+    to top,
+    rgba(10, 10, 26, 0.95),
+    transparent
+  );
   padding: var(--spacing-lg) var(--spacing-md);
   color: #ffffff;
 }
@@ -309,7 +318,7 @@
   font-size: var(--font-size-base);
   margin-bottom: var(--spacing-xs);
   color: #ffffff;
-  text-shadow: 
+  text-shadow:
     0 0 8px #fff,
     0 0 16px #00e1ff,
     0 0 30px #0088ff;
@@ -318,7 +327,7 @@
 .country-info p {
   font-size: var(--font-size-sm);
   color: #88f7ff;
-  text-shadow: 
+  text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff;
 }
@@ -326,6 +335,94 @@
 .country-card:hover {
   box-shadow: 0 0 40px rgba(0, 240, 255, 0.6);
   border-color: rgba(0, 240, 255, 0.9);
+}
+
+/* ============================================
+   TopPage 現行国カード
+   ============================================ */
+
+.region-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-md);
+}
+
+.region-card {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border: 2px solid rgba(0, 240, 255, 0.4);
+  border-radius: 8px;
+  cursor: pointer;
+  background: transparent;
+  min-width: 0;
+}
+
+.region-card img {
+  display: block;
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+}
+
+.image-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.region-name {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 100%;
+  padding: 0.7rem;
+  box-sizing: border-box;
+}
+
+/* ============================================
+   COMING SOON
+   展示がまだ存在しない国に表示
+   ============================================ */
+
+.coming-soon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  z-index: 3;
+  display: block;
+
+  padding: 6px 22px;
+
+  color: rgba(225, 228, 232, 0.55);
+  background: rgba(160, 165, 170, 0.10);
+
+  border: 1px solid rgba(220, 225, 230, 0.18);
+  border-radius: 3px;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  white-space: nowrap;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.08);
+
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+
+  pointer-events: none;
+}
+
+.region-name small {
+  display: block;
 }
 
 /* ============================================
@@ -379,7 +476,11 @@
   bottom: 0;
   left: 0;
   width: 100%;
-  background: linear-gradient(to top, rgba(10, 10, 26, 0.98), rgba(10, 10, 26, 0.5));
+  background: linear-gradient(
+    to top,
+    rgba(10, 10, 26, 0.98),
+    rgba(10, 10, 26, 0.5)
+  );
   padding: var(--spacing-2xl) var(--spacing-lg) var(--spacing-lg);
   z-index: 2;
 }
@@ -388,7 +489,7 @@
   font-size: var(--font-size-2xl);
   margin-bottom: var(--spacing-sm);
   color: #ffffff;
-  text-shadow: 
+  text-shadow:
     0 0 10px #fff,
     0 0 20px #ff00ff,
     0 0 40px #ff00aa,
@@ -401,7 +502,7 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: var(--spacing-md);
-  text-shadow: 
+  text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff;
 }
@@ -411,7 +512,7 @@
   line-height: 1.6;
   color: #88f7ff;
   margin-bottom: var(--spacing-md);
-  text-shadow: 
+  text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff;
 }
@@ -421,7 +522,7 @@
   font-size: 1.5rem;
   color: #88f7ff;
   transition: transform var(--transition-base);
-  text-shadow: 
+  text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff;
 }
@@ -429,7 +530,7 @@
 .category-card:hover .arrow {
   transform: translateX(4px);
   color: #ffffff;
-  text-shadow: 
+  text-shadow:
     0 0 15px #fff,
     0 0 25px #00ffff,
     0 0 40px #00c8ff;
@@ -463,7 +564,7 @@
   color: #88f7ff;
   font-size: var(--font-size-sm);
   transition: all var(--transition-base);
-  text-shadow: 
+  text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff;
   text-decoration: none;
@@ -472,7 +573,7 @@
 .view-all:hover {
   gap: var(--spacing-sm);
   color: #ffffff;
-  text-shadow: 
+  text-shadow:
     0 0 15px #fff,
     0 0 25px #00ffff,
     0 0 40px #00c8ff;
@@ -510,7 +611,11 @@
   bottom: 0;
   left: 0;
   width: 100%;
-  background: linear-gradient(to top, rgba(10, 10, 26, 0.98), transparent);
+  background: linear-gradient(
+    to top,
+    rgba(10, 10, 26, 0.98),
+    transparent
+  );
   padding: var(--spacing-xl) var(--spacing-md) var(--spacing-md);
   z-index: 2;
 }
@@ -519,7 +624,7 @@
   font-size: var(--font-size-base);
   margin-bottom: var(--spacing-xs);
   color: #ffffff;
-  text-shadow: 
+  text-shadow:
     0 0 10px #fff,
     0 0 20px #00f0ff,
     0 0 40px #00f0ff;
@@ -529,7 +634,7 @@
   font-size: var(--font-size-sm);
   color: #88f7ff;
   margin-bottom: var(--spacing-md);
-  text-shadow: 
+  text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff;
 }
@@ -539,7 +644,7 @@
   gap: var(--spacing-md);
   font-size: var(--font-size-xs);
   color: #88f7ff;
-  text-shadow: 
+  text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff;
 }
@@ -557,7 +662,11 @@
 .cta-section {
   text-align: center;
   padding: var(--spacing-3xl);
-  background: linear-gradient(135deg, rgba(0, 102, 255, 0.1), rgba(0, 255, 136, 0.1));
+  background: linear-gradient(
+    135deg,
+    rgba(0, 102, 255, 0.1),
+    rgba(0, 255, 136, 0.1)
+  );
   border: 2px solid rgba(0, 240, 255, 0.4);
   border-radius: 12px;
   margin-bottom: var(--spacing-3xl);
@@ -566,7 +675,7 @@
 .cta-section h2 {
   margin-bottom: var(--spacing-md);
   color: #ffffff;
-  text-shadow: 
+  text-shadow:
     0 0 10px #fff,
     0 0 20px #00f0ff,
     0 0 40px #00f0ff,
@@ -576,7 +685,7 @@
 .cta-section p {
   margin-bottom: var(--spacing-lg);
   color: #88f7ff;
-  text-shadow: 
+  text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff;
 }
@@ -584,11 +693,15 @@
 .cta-button {
   padding: var(--spacing-md) var(--spacing-2xl);
   color: #ffffff;
-  text-shadow: 
+  text-shadow:
     0 0 10px #fff,
     0 0 20px #00f0ff;
   transition: all var(--transition-base);
-  background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(0, 170, 255, 0.1));
+  background: linear-gradient(
+    135deg,
+    rgba(0, 240, 255, 0.2),
+    rgba(0, 170, 255, 0.1)
+  );
   border: 2px solid rgba(0, 240, 255, 0.5);
   border-radius: 30px;
   cursor: pointer;
@@ -597,7 +710,7 @@
 
 .cta-button:hover {
   color: #ffffff;
-  text-shadow: 
+  text-shadow:
     0 0 15px #fff,
     0 0 30px #00f0ff;
   border-color: rgba(0, 240, 255, 0.9);
@@ -615,7 +728,7 @@
   font-size: var(--font-size-sm);
   border-top: 1px solid rgba(0, 240, 255, 0.3);
   background: rgba(10, 10, 26, 0.5);
-  text-shadow: 
+  text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff;
 }
@@ -652,6 +765,20 @@
   .top-header-content {
     flex-direction: column;
     gap: var(--spacing-md);
+  }
+
+  .region-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .region-card img {
+    height: 140px;
+  }
+
+  .coming-soon {
+    font-size: 0.65rem;
+    padding: 0.4rem 0.7rem;
+    letter-spacing: 0.14em;
   }
 
   .hero-logo {
@@ -716,4 +843,17 @@
   .search-btn span {
     display: none;
   }
+
+  .coming-soon {
+    font-size: 0.6rem;
+    padding: 0.35rem 0.6rem;
+    letter-spacing: 0.12em;
+  }
+}
+.region-card .coming-soon {
+  background: red !important;
+  color: yellow !important;
+  border: 10px solid blue !important;
+  font-size: 40px !important;
+  padding: 30px !important;
 }

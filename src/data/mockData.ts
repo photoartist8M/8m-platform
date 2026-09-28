@@ -98,5 +98,7 @@ export const getExhibitionsByCountryAndCategory = (
   country: Country,
   category: 'Gallery' | 'Dream'
 ): Exhibition[] => {
-  return mockExhibitions.filter((ex) => ex.country === country && ex.category === category)
+  return mockExhibitions.filter(
+    (ex) => ex.country === country && ex.category === category
+  )
 }

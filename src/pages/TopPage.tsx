@@ -2,7 +2,11 @@ import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import * as THREE from 'three'
 import { gsap } from 'gsap'
-import { mockCountries, getFeaturedExhibitions } from '../data/mockData'
+import {
+  mockCountries,
+  mockExhibitions,
+  getFeaturedExhibitions,
+} from '../data/mockData'
 import '../styles/pages/topPage.css'
 
 // 国ごとの緯度・経度データ
@@ -78,7 +82,7 @@ const neonStyles = {
     textShadow: '0 0 8px #00ffff, 0 0 16px #00c8ff',
   },
   categoryTitle: {
-    textShadow: '0 0 10px #fff, 0 0 20px #ae00ff, 0 0 40px #c300ff, 0 0 60px #cc00ff',
+    textShadow: '0 0 10px #fff, 0 0 20px #8400ff, 0 0 40px #c300ff, 0 0 60px #cc00ff',
   },
   categoryLabel: {
     textShadow: '0 0 8px #00b7ff, 0 0 16px #00c8ff',
@@ -590,8 +594,13 @@ export default function TopPage() {
   </div>
 
   {/* 8か国：4列 × 2段 */}
-  <div className="region-list">
-    {mockCountries.map((country) => (
+<div className="region-list">
+  {mockCountries.map((country) => {
+    const hasExhibitions = mockExhibitions.some(
+      (exhibition) => exhibition.country === country.id
+    )
+
+    return (
       <button
         className={`region-card ${
           activeCountry === country.id ? 'selected' : ''
@@ -606,6 +615,29 @@ export default function TopPage() {
 
         <span className="image-shade"></span>
 
+{!hasExhibitions && (
+  <span
+    style={{
+      position: 'absolute',
+      top: '50%',
+      left: '50%',
+      transform: 'translate(-50%, -50%)',
+      zIndex: 9999,
+      display: 'block',
+      color: '#ffffff',
+      background: 'rgba(0, 0, 0, 0.8)',
+      border: '2px solid #ffffff',
+      padding: '10px 16px',
+      fontSize: '16px',
+      fontWeight: 'bold',
+      whiteSpace: 'nowrap',
+      pointerEvents: 'none',
+    }}
+  >
+    COMING SOON
+  </span>
+)}
+
         <span className="region-name">
           <span style={neonStyles.countryCard}>
             {country.name}
@@ -616,8 +648,9 @@ export default function TopPage() {
           </small>
         </span>
       </button>
-    ))}
-  </div>
+    )
+  })}
+</div>
 
   {/* WORLD / INTERNATIONAL */}
   <button
