@@ -1,9 +1,11 @@
 import { useNavigate, useParams } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { getExhibitionById } from '../data/mockData'
 import '../styles/pages/boothPage.css'
 
 export default function BoothPage() {
   const navigate = useNavigate()
+  const { t } = useTranslation()
   const { exhibitionId } = useParams<{ exhibitionId: string }>()
 
   const exhibition = getExhibitionById(exhibitionId!)
@@ -12,8 +14,8 @@ export default function BoothPage() {
     return (
       <div className="booth-page">
         <div className="booth-not-found">
-          <p>3Dブースが見つかりません</p>
-          <button onClick={() => navigate('/')}>TOPに戻る</button>
+          <p>{t('booth.notFound')}</p>
+          <button onClick={() => navigate('/')}>{t('booth.top')}</button>
         </div>
       </div>
     )
@@ -43,7 +45,7 @@ export default function BoothPage() {
       <div className="booth-container">
         <header className="booth-header">
           <button className="exit-btn" onClick={handleExitBooth}>
-            ← 退出
+            ← {t('booth.exit')}
           </button>
           <h1>{exhibition.title}</h1>
           <div className="booth-artist">{exhibition.artist}</div>
@@ -65,8 +67,8 @@ export default function BoothPage() {
                 <p className="artist-name">{exhibition.artist}</p>
                 <p className="exhibition-description">{exhibition.description}</p>
                 <div className="gallery-meta">
-                  <span>📍 {exhibition.location}</span>
-                  <span>⏱️ {exhibition.viewingTime}分</span>
+                  <span>📍 {t('booth.location')}: {exhibition.location}</span>
+                  <span>⏱️ {exhibition.viewingTime} {t('booth.viewingTime')}</span>
                 </div>
               </div>
             </div>
@@ -84,7 +86,7 @@ export default function BoothPage() {
                   <div className="dream-gallery">
                     {exhibition.images.map((image, index) => (
                       <div key={index} className="dream-thumbnail">
-                        <img src={image} alt={`Moment ${index + 1}`} />
+                        <img src={image} alt={t('booth.imageAlt', { index: index + 1 })} />
                       </div>
                     ))}
                   </div>
@@ -96,7 +98,7 @@ export default function BoothPage() {
 
         <footer className="booth-footer">
           <button className="back-btn-footer" onClick={handleExitBooth}>
-            ← 詳細に戻る
+            ← {t('booth.detailBack')}
           </button>
           <p>© 2026 8M infinity moment</p>
         </footer>

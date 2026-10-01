@@ -1,0 +1,169 @@
+{
+  "header": {
+    "navigation": "Hauptnavigation",
+    "explore": "Ausstellungen entdecken",
+    "notice": "Mitteilungen",
+    "menu": "Menü",
+    "login": "Anmelden",
+    "register": "Registrieren",
+    "logout": "Abmelden",
+    "noNotices": "Es gibt keine neuen Mitteilungen.",
+    "menuExplore": "Nach Land oder Region entdecken",
+    "menuFeatured": "Ausgewählte Ausstellungen",
+    "language": "Sprache"
+  },
+  "hero": {
+    "titleBefore": "Fotografie wird zu ",
+    "titleEmphasis": "Raum",
+    "titleAfter": ".",
+    "subtitle": "Erlebe Fotoausstellungen aus aller Welt."
+  },
+  "countries": {
+    "japan": "Japan",
+    "usa": "Vereinigte Staaten",
+    "uk": "Vereinigtes Königreich",
+    "germany": "Deutschland",
+    "australia": "Australien",
+    "france": "Frankreich",
+    "italy": "Italien",
+    "netherlands": "Niederlande"
+  },
+  "countryPage": {
+    "title": "Nach Land oder Region entdecken",
+    "descriptions": {
+      "japan": "Vier Jahreszeiten und eine vielfältige Fotokultur",
+      "usa": "Weite Landschaften und vielfältige Stadtkulturen",
+      "uk": "Historische Straßen und zeitgenössische Fotokultur",
+      "germany": "Landschaften voller Architektur und Kultur",
+      "australia": "Beeindruckende Natur und Küstenlandschaften",
+      "france": "Landschaften, in denen Kunst auf Alltag trifft",
+      "italy": "Historische Architektur und warmes Licht",
+      "netherlands": "Kanäle und unverwechselbare Stadtlandschaften"
+    }
+  },
+  "regions": {
+    "kicker": "NACH LAND / REGION ENTDECKEN",
+    "title": "Nach Land oder Region entdecken",
+    "worldTitle": "WELT / INTERNATIONAL",
+    "worldExplore": "Ausstellungen weltweit entdecken"
+  },
+  "discover": {
+    "kicker": "AUSSTELLUNGEN ENTDECKEN",
+    "title": "Ausstellungen entdecken",
+    "galleryType": "Vor Ort",
+    "galleryDescription": "Klassische Fotoausstellungen\nin Museen und Galerien",
+    "dreamType": "Immersiv",
+    "dreamDescription": "Immersive Ausstellungen aus\nLicht, Raum und Klang"
+  },
+  "categories": {
+    "gallery": "Galerie",
+    "dream": "Traum",
+    "reality": "Vor Ort",
+    "immersive": "Immersiv",
+    "pageTitle": "Ausstellungstyp auswählen",
+    "galleryDescription": "Klassische Fotoausstellungen wie in Museen und Galerien. Entdecke jedes Detail in ruhiger Atmosphäre.",
+    "dreamDescription": "Traumhafte immersive Ausstellungen, in denen Licht, Raum und Klang dich mitten ins Werk führen.",
+    "select": "Auswählen"
+  },
+  "featured": {
+    "kicker": "AUSGEWÄHLTE AUSSTELLUNGEN",
+    "title": "Ausgewählte Ausstellungen",
+    "viewAll": "Alle ansehen →"
+  },
+  "exhibitions": {
+    "location": "Ort",
+    "views": "Aufrufe",
+    "minutes": "Min."
+  },
+  "create": {
+    "title": "Bringe deine Fotoausstellung in die Welt.",
+    "description": "Erstelle mit 8M deine eigene 3D-Fotoausstellung.",
+    "button": "Ausstellung erstellen"
+  },
+  "footer": {
+    "tagline": "Ein Foto, ein unendlicher Moment."
+  },
+  "common": {
+    "back": "Zurück",
+    "top": "Startseite",
+    "close": "Schließen",
+    "open": "Öffnen",
+    "loading": "Wird geladen…",
+    "comingSoon": "DEMNÄCHST",
+    "exhibitionNotFound": "Ausstellung nicht gefunden",
+    "boothNotFound": "3D-Raum nicht gefunden",
+    "location": "Ort",
+    "views": "Aufrufe",
+    "minutes": "Min.",
+    "country": "Land",
+    "artist": "Künstler/in",
+    "category": "Typ",
+    "viewingTime": "Besuchszeit"
+  },
+  "exhibitionList": {
+    "title": "{{category}}-Ausstellungen · {{country}}",
+    "empty": "Für diese Auswahl gibt es noch keine Ausstellungen.",
+    "back": "Zurück"
+  },
+  "detail": {
+    "title": "Ausstellungsdetails",
+    "notFound": "Ausstellung nicht gefunden",
+    "top": "Zur Startseite",
+    "back": "Zurück",
+    "artist": "Künstler/in",
+    "location": "Ort",
+    "category": "Typ",
+    "country": "Land",
+    "viewingTime": "Besuchszeit",
+    "views": "Aufrufe",
+    "about": "Über diese Ausstellung",
+    "aboutEnglish": "Über diese Ausstellung (Englisch)",
+    "enterBooth": "3D-Ausstellung besuchen →"
+  },
+  "booth": {
+    "notFound": "3D-Raum nicht gefunden",
+    "top": "Zur Startseite",
+    "exit": "Verlassen",
+    "detailBack": "Zurück zu den Details",
+    "location": "Ort",
+    "viewingTime": "Besuchszeit",
+    "imageAlt": "Moment {{index}}"
+  },
+  "auth": {
+    "registerTitle": "Bei 8M anmelden",
+    "registerSubtitle": "Erstelle ein Konto und entdecke die Ausstellungen",
+    "email": "E-Mail-Adresse",
+    "emailPlaceholder": "du@beispiel.de",
+    "username": "Benutzername",
+    "usernamePlaceholder": "Dein Anzeigename",
+    "password": "Passwort",
+    "confirmPassword": "Passwort bestätigen",
+    "createAccount": "Konto erstellen",
+    "creatingAccount": "Konto wird erstellt…",
+    "alreadyAccount": "Du hast bereits ein Konto?",
+    "logIn": "Anmelden",
+    "welcomeBack": "Willkommen zurück",
+    "signInSubtitle": "Melde dich bei deinem Konto an",
+    "signIn": "Anmelden",
+    "signingIn": "Anmeldung läuft…",
+    "noAccount": "Du hast noch kein Konto?",
+    "createOne": "Konto erstellen",
+    "backHome": "Zur Startseite",
+    "registrationSuccess": "Registrierung erfolgreich! Melde dich mit deinen Zugangsdaten an.",
+    "emailRequired": "E-Mail-Adresse ist erforderlich",
+    "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse ein",
+    "usernameRequired": "Benutzername ist erforderlich",
+    "usernameMin": "Der Benutzername muss mindestens 3 Zeichen lang sein",
+    "passwordRequired": "Passwort ist erforderlich",
+    "passwordMin": "Das Passwort muss mindestens 6 Zeichen lang sein",
+    "passwordMismatch": "Die Passwörter stimmen nicht überein"
+  },
+  "language": {
+    "ja": "日本語",
+    "en": "English",
+    "fr": "Français",
+    "de": "Deutsch",
+    "it": "Italiano",
+    "nl": "Nederlands"
+  }
+}

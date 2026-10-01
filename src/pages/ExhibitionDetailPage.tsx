@@ -1,9 +1,11 @@
 import { useNavigate, useParams } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { getExhibitionById } from '../data/mockData'
 import '../styles/pages/exhibitionDetailPage.css'
 
 export default function ExhibitionDetailPage() {
   const navigate = useNavigate()
+  const { t } = useTranslation()
   const { exhibitionId } = useParams<{ exhibitionId: string }>()
 
   const exhibition = getExhibitionById(exhibitionId!)
@@ -12,8 +14,8 @@ export default function ExhibitionDetailPage() {
     return (
       <div className="exhibition-detail-page">
         <div className="not-found">
-          <p>展示が見つかりません</p>
-          <button onClick={() => navigate('/')}>TOPに戻る</button>
+          <p>{t('detail.notFound')}</p>
+          <button onClick={() => navigate('/')}>{t('detail.top')}</button>
         </div>
       </div>
     )
@@ -36,9 +38,9 @@ export default function ExhibitionDetailPage() {
 
       <header className="page-header">
         <button className="back-btn" onClick={handleBack}>
-          ← 戻る
+          ← {t('detail.back')}
         </button>
-        <h1>展示詳細</h1>
+        <h1>{t('detail.title')}</h1>
         <div className="spacer"></div>
       </header>
 
@@ -69,48 +71,48 @@ export default function ExhibitionDetailPage() {
           </div>
 
           <div className="artist-block">
-            <h3>アーティスト</h3>
+            <h3>{t('detail.artist')}</h3>
             <p>{exhibition.artist}</p>
           </div>
 
           <div className="meta-block">
             <div className="meta-item">
-              <span className="meta-label">場所</span>
+              <span className="meta-label">{t('detail.location')}</span>
               <span className="meta-value">{exhibition.location}</span>
             </div>
             <div className="meta-item">
-              <span className="meta-label">タイプ</span>
-              <span className="meta-value">{exhibition.category}</span>
+              <span className="meta-label">{t('detail.category')}</span>
+              <span className="meta-value">{t(exhibition.category === 'Dream' ? 'categories.dream' : 'categories.gallery')}</span>
             </div>
             <div className="meta-item">
-              <span className="meta-label">国</span>
-              <span className="meta-value">{exhibition.country}</span>
+              <span className="meta-label">{t('detail.country')}</span>
+              <span className="meta-value">{t(`countries.${exhibition.country.toLowerCase()}`, { defaultValue: exhibition.country })}</span>
             </div>
             <div className="meta-item">
-              <span className="meta-label">観覧時間</span>
-              <span className="meta-value">{exhibition.viewingTime}分</span>
+              <span className="meta-label">{t('detail.viewingTime')}</span>
+              <span className="meta-value">{exhibition.viewingTime} {t('common.minutes')}</span>
             </div>
             <div className="meta-item">
-              <span className="meta-label">ビュー数</span>
+              <span className="meta-label">{t('detail.views')}</span>
               <span className="meta-value">{exhibition.viewCount}</span>
             </div>
           </div>
 
           <div className="description-block">
-            <h3>について</h3>
+            <h3>{t('detail.about')}</h3>
             <p>{exhibition.description}</p>
           </div>
 
           {exhibition.descriptionEn && (
             <div className="description-block description-en">
-              <h3>About</h3>
+              <h3>{t('detail.aboutEnglish')}</h3>
               <p>{exhibition.descriptionEn}</p>
             </div>
           )}
 
           <div className="cta-block">
             <button className="enter-booth-btn neon-button" onClick={handleEnterBooth}>
-              3D ブースを体験する →
+              {t('detail.enterBooth')}
             </button>
           </div>
         </section>

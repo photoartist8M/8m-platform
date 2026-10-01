@@ -1,8 +1,10 @@
 import { useNavigate, useParams } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import '../styles/pages/categorySelectPage.css'
 
 export default function CategorySelectPage() {
   const navigate = useNavigate()
+  const { t } = useTranslation()
   const { country } = useParams<{ country: string }>()
 
   const handleCategorySelect = (category: 'Gallery' | 'Dream') => {
@@ -22,9 +24,9 @@ export default function CategorySelectPage() {
 
       <header className="page-header">
         <button className="back-btn" onClick={handleBack}>
-          ← 戻る
+          ← {t('common.back')}
         </button>
-        <h1>展示タイプを選択</h1>
+        <h1>{t('categories.pageTitle')}</h1>
         <div className="spacer"></div>
       </header>
 
@@ -37,17 +39,24 @@ export default function CategorySelectPage() {
             <div className="category-visual">
               <img
                 src="https://images.unsplash.com/photo-1578321272176-a70b6a4e7e0c?w=600"
-                alt="Gallery"
+                alt={t('categories.gallery')}
               />
               <div className="category-overlay"></div>
             </div>
             <div className="category-text">
-              <h2>Gallery</h2>
-              <p className="category-type">現実型</p>
-              <p className="category-desc">
-                美術館・ギャラリーのような主流の写真展示。落ち着いた環境で、作品の細部を丁寧に鑑賞できます。
-              </p>
-              <button className="select-btn">選択する</button>
+              <h2>{t('categories.gallery')}</h2>
+              <p className="category-type">{t('categories.reality')}</p>
+              <p className="category-desc">{t('categories.galleryDescription')}</p>
+              <button
+                className="select-btn"
+                type="button"
+                onClick={(event) => {
+                  event.stopPropagation()
+                  handleCategorySelect('Gallery')
+                }}
+              >
+                {t('categories.select')}
+              </button>
             </div>
           </div>
 
@@ -58,17 +67,24 @@ export default function CategorySelectPage() {
             <div className="category-visual">
               <img
                 src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=600"
-                alt="Dream"
+                alt={t('categories.dream')}
               />
               <div className="category-overlay"></div>
             </div>
             <div className="category-text">
-              <h2>Dream</h2>
-              <p className="category-type">幻想型</p>
-              <p className="category-desc">
-                光・空間・音が織りなす幻想的な没入型展示。光に包まれ、作品の世界に完全に浸ることができます。
-              </p>
-              <button className="select-btn">選択する</button>
+              <h2>{t('categories.dream')}</h2>
+              <p className="category-type">{t('categories.immersive')}</p>
+              <p className="category-desc">{t('categories.dreamDescription')}</p>
+              <button
+                className="select-btn"
+                type="button"
+                onClick={(event) => {
+                  event.stopPropagation()
+                  handleCategorySelect('Dream')
+                }}
+              >
+                {t('categories.select')}
+              </button>
             </div>
           </div>
         </div>

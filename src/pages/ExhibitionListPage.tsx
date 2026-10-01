@@ -1,119 +1,48 @@
 import { useNavigate, useParams } from 'react-router-dom'
-import { getExhibitionById } from '../data/mockData'
-import '../styles/pages/exhibitionDetailPage.css'
+import { useTranslation } from 'react-i18next'
+import { getExhibitionsByCountryAndCategory, mockCountries } from '../data/mockData'
+import type { Country } from '../types'
+import '../styles/pages/exhibitionListPage.css'
 
-export default function ExhibitionDetailPage() {
+export default function ExhibitionListPage() {
   const navigate = useNavigate()
-  const { exhibitionId } = useParams<{ exhibitionId: string }>()
-
-  const exhibition = getExhibitionById(exhibitionId!)
-
-  if (!exhibition) {
-    return (
-      <div className="exhibition-detail-page">
-        <div className="not-found">
-          <p>展示が見つかりません</p>
-          <button onClick={() => navigate('/')}>TOPに戻る</button>
-        </div>
-      </div>
-    )
-  }
-
-  const handleEnterBooth = () => {
-    navigate(`/booth/${exhibition.id}`)
-  }
-
-  const handleBack = () => {
-    navigate(-1)
-  }
+  const { t } = useTranslation()
+  const { country = '', category = '' } = useParams<{ country: string; category: string }>()
+  const selectedCountry = country.toUpperCase() as Country
+  const selectedCategory = category === 'Dream' ? 'Dream' : 'Gallery'
+  const countryName = t(`countries.${country.toLowerCase()}`, {
+    defaultValue: mockCountries.find((item) => item.id === selectedCountry)?.name ?? country,
+  })
+  const categoryName = t(selectedCategory === 'Dream' ? 'categories.dream' : 'categories.gallery')
+  const exhibitions = getExhibitionsByCountryAndCategory(selectedCountry, selectedCategory)
 
   return (
-    <div className="exhibition-detail-page">
-      <div className="detail-background">
-        <div className="gradient-orb gradient-orb-1"></div>
-        <div className="gradient-orb gradient-orb-2"></div>
-      </div>
-
-      <header className="page-header">
-        <button className="back-btn" onClick={handleBack}>
-          ← 戻る
+    <div className="exhibition-list-page">
+      <header className="exhibition-list-header">
+        <button className="back-btn" onClick={() => navigate(-1)}>
+          ← {t('common.back')}
         </button>
-        <h1>展示詳細</h1>
-        <div className="spacer"></div>
+        <h1>{t('exhibitionList.title', { country: countryName, category: categoryName })}</h1>
+        <button className="back-btn" onClick={() => navigate('/')}>{t('common.top')}</button>
       </header>
 
-      <main className="detail-content">
-        <section className="gallery-section">
-          <div className="main-image">
-            <img src={exhibition.thumbnailImage} alt={exhibition.title} />
+      <main className="exhibition-list-content">
+        {exhibitions.length > 0 ? (
+          <div className="exhibition-list-grid">
+            {exhibitions.map((exhibition) => (
+              <button className="exhibition-list-card" key={exhibition.id} onClick={() => navigate(`/exhibition/${exhibition.id}`)}>
+                <img src={exhibition.thumbnailImage} alt={exhibition.title} />
+                <span className="exhibition-list-card-copy">
+                  <strong>{exhibition.title}</strong>
+                  <span>{exhibition.artist}</span>
+                  <small>{exhibition.location} / {t(exhibition.category === 'Dream' ? 'categories.dream' : 'categories.gallery')}</small>
+                </span>
+              </button>
+            ))}
           </div>
-
-          {exhibition.images.length > 1 && (
-            <div className="thumbnail-strip">
-              {exhibition.images.map((image, index) => (
-                <img
-                  key={index}
-                  src={image}
-                  alt={`${exhibition.title} ${index + 1}`}
-                  className="thumbnail"
-                />
-              ))}
-            </div>
-          )}
-        </section>
-
-        <section className="info-section">
-          <div className="title-block">
-            <h1>{exhibition.title}</h1>
-            <p className="title-en">{exhibition.titleEn}</p>
-          </div>
-
-          <div className="artist-block">
-            <h3>アーティスト</h3>
-            <p>{exhibition.artist}</p>
-          </div>
-
-          <div className="meta-block">
-            <div className="meta-item">
-              <span className="meta-label">場所</span>
-              <span className="meta-value">{exhibition.location}</span>
-            </div>
-            <div className="meta-item">
-              <span className="meta-label">タイプ</span>
-              <span className="meta-value">{exhibition.category}</span>
-            </div>
-            <div className="meta-item">
-              <span className="meta-label">国</span>
-              <span className="meta-value">{exhibition.country}</span>
-            </div>
-            <div className="meta-item">
-              <span className="meta-label">観覧時間</span>
-              <span className="meta-value">{exhibition.viewingTime}分</span>
-            </div>
-            <div className="meta-item">
-              <span className="meta-label">ビュー数</span>
-              <span className="meta-value">{exhibition.viewCount}</span>
-            </div>
-          </div>
-
-          <div className="description-block">
-            <h3>について</h3>
-            <p>{exhibition.description}</p>
-          </div>
-
-          {exhibition.descriptionEn && (
-            <div className="description-block description-en">
-              <h3>About</h3>
-              <p>{exhibition.descriptionEn}</p>
-            </div>
-          )}
-
-          <div className="cta-block">
-            <button className="enter-booth-btn neon-button" onClick={handleEnterBooth}>
-              3D ブースを体験する →
-            </button>
-          </div>
-        </section>
+        ) : (
+          <p className="exhibition-list-empty">{t('exhibitionList.empty')}</p>
+        )}
       </main>
     </div>
   )

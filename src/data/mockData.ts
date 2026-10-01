@@ -1,4 +1,4 @@
-import type { Exhibition, Country, CountryData } from '../types'
+import type { Exhibition, Country } from '../types'
 
 export const mockExhibitions: Exhibition[] = [
   {
@@ -41,48 +41,56 @@ export const mockCountries = [
     name: '日本',
     nameEn: 'Japan',
     image: '/japan.png',
+    description: '四季の風景と多彩な写真文化',
   },
   {
     id: 'USA',
     name: 'アメリカ',
     nameEn: 'USA',
     image: '/usa.png',
+    description: '広大な風景と多様な都市文化',
   },
   {
     id: 'UK',
     name: 'イギリス',
     nameEn: 'United Kingdom',
     image: '/uk.png',
+    description: '歴史ある街並みと現代の写真文化',
   },
   {
     id: 'GERMANY',
     name: 'ドイツ',
     nameEn: 'Germany',
     image: '/germany.png',
+    description: '建築と文化に彩られた風景',
   },
   {
     id: 'AUSTRALIA',
     name: 'オーストラリア',
     nameEn: 'Australia',
     image: '/australia.png',
+    description: '雄大な自然と海辺の風景',
   },
   {
     id: 'FRANCE',
     name: 'フランス',
     nameEn: 'France',
     image: '/france.png',
+    description: '芸術と日常が息づく風景',
   },
   {
     id: 'ITALY',
     name: 'イタリア',
     nameEn: 'Italy',
     image: '/italy.png',
+    description: '歴史的建築と豊かな光',
   },
   {
     id: 'NETHERLANDS',
     name: 'オランダ',
     nameEn: 'Netherlands',
     image: '/netherlands.png',
+    description: '運河と街並みが織りなす風景',
   },
 ]
 

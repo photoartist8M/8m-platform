@@ -1,5 +1,8 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { supportedLanguages, type SupportedLanguage } from '../i18n'
+import { useAuth } from '../hooks/useAuth'
 import * as THREE from 'three'
 import { gsap } from 'gsap'
 import {
@@ -9,7 +12,6 @@ import {
 } from '../data/mockData'
 import '../styles/pages/topPage.css'
 
-// 国ごとの緯度・経度データ
 const COUNTRY_COORDS: Record<string, { lat: number; lng: number }> = {
   JAPAN: { lat: 35.6762, lng: 139.6503 },
   USA: { lat: 37.0902, lng: -95.7129 },
@@ -21,7 +23,6 @@ const COUNTRY_COORDS: Record<string, { lat: number; lng: number }> = {
   NETHERLANDS: { lat: 52.1326, lng: 5.2913 },
 }
 
-// GeoJSONの国名へのマッピング
 const COUNTRY_GEOJSON_NAMES: Record<string, string> = {
   JAPAN: 'Japan',
   USA: 'United States of America',
@@ -33,10 +34,8 @@ const COUNTRY_GEOJSON_NAMES: Record<string, string> = {
   NETHERLANDS: 'Netherlands',
 }
 
-// GeoJSONデータキャッシュ
 let geojsonCache: Record<string, any> = {}
 
-// ネオン発光スタイル定義
 const neonStyles = {
   logoText: {
     fontFamily: "'Playfair Display', serif",
@@ -72,9 +71,6 @@ const neonStyles = {
   button: {
     textShadow: '0 0 8px #00ffff, 0 0 16px #00c8ff',
   },
-  buttonHover: {
-    textShadow: '0 0 15px #fff, 0 0 25px #00ffff, 0 0 40px #00c8ff',
-  },
   countryCard: {
     textShadow: '0 0 8px #fff, 0 0 16px #00e1ff, 0 0 30px #0088ff',
   },
@@ -82,16 +78,13 @@ const neonStyles = {
     textShadow: '0 0 8px #00ffff, 0 0 16px #00c8ff',
   },
   categoryTitle: {
-    textShadow: '0 0 10px #fff, 0 0 20px #8400ff, 0 0 40px #c300ff, 0 0 60px #cc00ff',
+    textShadow: '0 0 10px #fff, 0 0 20px #0059ff, 0 0 40px #0084ff, 0 0 60px #0099ff',
   },
   categoryLabel: {
     textShadow: '0 0 8px #00b7ff, 0 0 16px #00c8ff',
   },
   arrow: {
     textShadow: '0 0 8px #00ffff, 0 0 16px #00c8ff',
-  },
-  arrowHover: {
-    textShadow: '0 0 15px #fff, 0 0 25px #00ffff, 0 0 40px #00c8ff',
   },
   featuredTitle: {
     textShadow: '0 0 10px #fff, 0 0 20px #00f0ff, 0 0 40px #00f0ff',
@@ -117,7 +110,15 @@ const neonStyles = {
 
 export default function TopPage() {
   const navigate = useNavigate()
+  const { t, i18n } = useTranslation()
+  const { user, logout } = useAuth()
   const [activeCountry, setActiveCountry] = useState('JAPAN')
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [noticeOpen, setNoticeOpen] = useState(false)
+  const resolvedLanguage = i18n.resolvedLanguage?.split('-')[0]
+  const currentLanguage = supportedLanguages.includes(resolvedLanguage as SupportedLanguage)
+    ? resolvedLanguage as SupportedLanguage
+    : 'ja'
   const featuredExhibitions = getFeaturedExhibitions()
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
@@ -126,18 +127,13 @@ export default function TopPage() {
   const countryOutlineGroupRef = useRef<THREE.Group | null>(null)
   const sceneRef = useRef<THREE.Scene | null>(null)
 
-  // ========================
-  // 国の輪郭線を描画（ラインのみ）
-  // ========================
   const createCountryOutline = (geojsonFeature: any): THREE.Group => {
     const group = new THREE.Group()
-
     if (!geojsonFeature || !geojsonFeature.geometry) return group
 
     const geometry = geojsonFeature.geometry
     const radius = 1.02
 
-    // Super Glow マテリアル（最外層の超強光）
     const superGlowMaterial = new THREE.LineBasicMaterial({
       color: 0xffff88,
       opacity: 0.7,
@@ -148,7 +144,6 @@ export default function TopPage() {
       linewidth: 4,
     })
 
-    // Glow マテリアル（中層の光）
     const glowMaterial = new THREE.LineBasicMaterial({
       color: 0xffff44,
       opacity: 0.6,
@@ -159,7 +154,6 @@ export default function TopPage() {
       linewidth: 2.5,
     })
 
-    // Core マテリアル（内側の金色ライン）
     const coreMaterial = new THREE.LineBasicMaterial({
       color: 0xffff00,
       opacity: 1.0,
@@ -186,8 +180,7 @@ export default function TopPage() {
         if (!Array.isArray(ring) || ring.length < 2) continue
 
         const points: THREE.Vector3[] = []
-        
-        // GeoJSONの座標をそのまま使う（補間なし）
+
         for (const coord of ring) {
           if (!Array.isArray(coord) || coord.length < 2) continue
 
@@ -205,17 +198,14 @@ export default function TopPage() {
         }
 
         if (points.length > 1) {
-          // Super Glow レイヤー
           const superGlowGeo = new THREE.BufferGeometry().setFromPoints(points)
           const superGlowLine = new THREE.Line(superGlowGeo, superGlowMaterial.clone())
           group.add(superGlowLine)
 
-          // Glow レイヤー
           const glowGeo = new THREE.BufferGeometry().setFromPoints(points)
           const glowLine = new THREE.Line(glowGeo, glowMaterial.clone())
           group.add(glowLine)
 
-          // Core レイヤー
           const coreGeo = new THREE.BufferGeometry().setFromPoints(points)
           const coreLine = new THREE.Line(coreGeo, coreMaterial.clone())
           group.add(coreLine)
@@ -231,12 +221,9 @@ export default function TopPage() {
       processPolygon(geometry.coordinates, 0)
     }
 
-    console.log(`✓ Created outline with ${lineCount} line triplets (neon gold)`)
-
-    // フェードインアニメーション
     group.children.forEach((line, idx) => {
       const mat = (line as THREE.Line).material as THREE.LineBasicMaterial
-      const layerType = idx % 3  // 0=SuperGlow, 1=Glow, 2=Core
+      const layerType = idx % 3
       let targetOpacity = 0.7
       
       if (layerType === 1) targetOpacity = 0.6
@@ -253,35 +240,23 @@ export default function TopPage() {
     return group
   }
 
-  // ========================
-  // 国の輪郭線を更新
-  // ========================
   const updateCountryOutline = async (countryId: string) => {
     if (!sceneRef.current || !countryOutlineGroupRef.current) return
 
-    // 前のアウトラインを削除
     countryOutlineGroupRef.current.clear()
 
     const geojsonCountryName = COUNTRY_GEOJSON_NAMES[countryId]
-    if (!geojsonCountryName) {
-      console.error(`No GeoJSON name for ${countryId}`)
-      return
-    }
+    if (!geojsonCountryName) return
 
     try {
       let countryFeature = geojsonCache[geojsonCountryName]
       
       if (!countryFeature) {
-        console.log(`Fetching GeoJSON for ${geojsonCountryName}...`)
-        
         const response = await fetch(
           'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson'
         )
         
-        if (!response.ok) {
-          console.error('Failed to fetch GeoJSON')
-          return
-        }
+        if (!response.ok) return
 
         const data = await response.json()
         
@@ -290,16 +265,11 @@ export default function TopPage() {
           f.properties.NAME === geojsonCountryName
         )
 
-        if (!countryFeature) {
-          console.error(`Country not found: ${geojsonCountryName}`)
-          return
-        }
+        if (!countryFeature) return
 
         geojsonCache[geojsonCountryName] = countryFeature
-        console.log(`✓ Cached ${geojsonCountryName}`)
       }
 
-      // ラインを生成
       const outlineGroup = createCountryOutline(countryFeature)
       countryOutlineGroupRef.current.add(outlineGroup)
     } catch (error) {
@@ -307,7 +277,6 @@ export default function TopPage() {
     }
   }
 
-  // 1. Three.js 3D地球のセットアップ
   useEffect(() => {
     if (!canvasRef.current) return
 
@@ -319,12 +288,11 @@ export default function TopPage() {
     camera.position.z = 2.8
 
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true })
-    renderer.setSize(window.innerWidth, window.innerHeight)
+    renderer.setSize(window.innerWidth, window.innerHeight, false)
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
 
     const textureLoader = new THREE.TextureLoader()
 
-    // --- ① 地球本体 ---
     const earthGeo = new THREE.SphereGeometry(1, 64, 64)
     const earthMap = textureLoader.load('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
     const bumpMap = textureLoader.load('https://unpkg.com/three-globe/example/img/earth-topology.png')
@@ -342,12 +310,8 @@ export default function TopPage() {
     earthRef.current = new THREE.Mesh(earthGeo, earthMat)
     scene.add(earthRef.current)
 
-    // --- ② 雲のレイヤー ---
     const cloudsGeo = new THREE.SphereGeometry(1.008, 64, 64)
-    const cloudsMap = textureLoader.load('https://unpkg.com/three-globe/example/img/earth-clouds.png')
-    
     const cloudsMat = new THREE.MeshStandardMaterial({
-      map: cloudsMap,
       transparent: true,
       opacity: 0.4,
       roughness: 0.8,
@@ -357,7 +321,6 @@ export default function TopPage() {
     cloudsRef.current = new THREE.Mesh(cloudsGeo, cloudsMat)
     earthRef.current.add(cloudsRef.current)
 
-    // --- ③ スターフィールド（背景） ---
     const starsGeo = new THREE.BufferGeometry()
     const starsMat = new THREE.PointsMaterial({
       color: 0xffffff,
@@ -378,7 +341,6 @@ export default function TopPage() {
     const stars = new THREE.Points(starsGeo, starsMat)
     scene.add(stars)
 
-    // --- グロー用テクスチャ生成 ---
     const glowCanvas = document.createElement('canvas')
     glowCanvas.width = 256
     glowCanvas.height = 256
@@ -407,25 +369,7 @@ export default function TopPage() {
     atmosphereGlow.scale.set(2.75, 2.75, 1)
     atmosphereGlow.position.set(0, 0, -0.08)
     scene.add(atmosphereGlow)
-    
-    // --- ③ 雲の層 ---
-    const cloudGeo = new THREE.SphereGeometry(1.015, 64, 64)
-    const cloudMap = textureLoader.load('https://unpkg.com/three-globe/example/img/earth-clouds.png')
-    const cloudMat = new THREE.MeshStandardMaterial({
-      map: cloudMap,
-      transparent: true,
-      opacity: 0.32,
-      blending: THREE.AdditiveBlending,
-      emissive: new THREE.Color(0x4fa9ff),
-      emissiveIntensity: 0.35,
-      roughness: 0.8,
-      metalness: 0.0,
-    })
-    const clouds = new THREE.Mesh(cloudGeo, cloudMat)
-    cloudsRef.current = clouds
-    scene.add(clouds)
 
-    // --- ④ 大気エフェクト ---
     const atmosphereGeo = new THREE.SphereGeometry(1.15, 64, 64)
     const atmosphereMat = new THREE.ShaderMaterial({
       vertexShader: `
@@ -449,7 +393,6 @@ export default function TopPage() {
     const atmosphere = new THREE.Mesh(atmosphereGeo, atmosphereMat)
     scene.add(atmosphere)
 
-    // --- ⑤ ライティング ---
     const ambientLight = new THREE.AmbientLight(0x333355, 1.2)
     scene.add(ambientLight)
 
@@ -457,16 +400,13 @@ export default function TopPage() {
     sunLight.position.set(5, 3, 5)
     scene.add(sunLight)
 
-    // --- ⑥ 国の輪郭線グループを作成 ---
     const countryOutlineGroup = new THREE.Group()
     countryOutlineGroupRef.current = countryOutlineGroup
     scene.add(countryOutlineGroup)
 
-    // 初期化（日本）
     rotateEarthTo(35.6762, 139.6503, 0)
     updateCountryOutline('JAPAN')
 
-    // レンダリングループ
     let animationFrameId: number
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate)
@@ -479,11 +419,10 @@ export default function TopPage() {
     }
     animate()
 
-    // リサイズ対応
     const handleResize = () => {
       camera.aspect = window.innerWidth / window.innerHeight
       camera.updateProjectionMatrix()
-      renderer.setSize(window.innerWidth, window.innerHeight)
+      renderer.setSize(window.innerWidth, window.innerHeight, false)
     }
     window.addEventListener('resize', handleResize)
 
@@ -494,15 +433,12 @@ export default function TopPage() {
     }
   }, [])
 
-  // 2. 国の中心方向への回転（指定座標を正面中央に向ける）
   const rotateEarthTo = (lat: number, lng: number, duration = 1.8) => {
     if (!earthRef.current) return
 
-    // 緯度(lat)をX軸回転、経度(lng)をY軸回転に対応させて正面中央に配置
     const targetY = -(lng + 90) * (Math.PI / 180)
     const targetX = lat * (Math.PI / 180)
 
-    // Earth の回転
     gsap.to(earthRef.current.rotation, {
       x: targetX,
       y: targetY,
@@ -511,7 +447,6 @@ export default function TopPage() {
       ease: 'power2.inOut',
     })
 
-    // Clouds の回転
     if (cloudsRef.current) {
       gsap.to(cloudsRef.current.rotation, {
         x: targetX,
@@ -522,7 +457,6 @@ export default function TopPage() {
       })
     }
 
-    // Country Outline の回転
     if (countryOutlineGroupRef.current) {
       gsap.to(countryOutlineGroupRef.current.rotation, {
         x: targetX,
@@ -534,7 +468,6 @@ export default function TopPage() {
     }
   }
 
-  // 国選択ハンドラー
   const handleCountryCardSelect = (countryId: string) => {
     setActiveCountry(countryId)
     const coords = COUNTRY_COORDS[countryId]
@@ -546,6 +479,29 @@ export default function TopPage() {
 
   const handleCountrySelect = () => navigate('/country')
   const handleExhibitionClick = (exhibitionId: string) => navigate(`/exhibition/${exhibitionId}`)
+
+  const handleRegister = () => {
+    navigate('/register')
+  }
+
+  const handleLogin = () => {
+    navigate('/login')
+  }
+
+  const handleLogout = () => {
+    logout()
+  }
+
+  const handleLanguageChange = (language: SupportedLanguage) => {
+    window.localStorage.setItem('8m-language', language)
+    document.documentElement.lang = language
+    void i18n.changeLanguage(language)
+  }
+
+  const handleScrollToFeatured = () => {
+    setMenuOpen(false)
+    document.getElementById('featured-exhibitions')?.scrollIntoView({ behavior: 'smooth' })
+  }
 
   return (
     <div className="top-page">
@@ -563,11 +519,93 @@ export default function TopPage() {
             <span className="logo-text" style={neonStyles.logoText}>8M</span>
             <span className="logo-sub" style={neonStyles.logoSub}>infinity moment</span>
           </div>
-          <nav className="header-nav" aria-label="メインナビゲーション">
-            <button className="search-btn" aria-label="展示を探す" style={neonStyles.button}>⌕ <span>展示を探す</span></button>
-            <button className="notice-btn" style={neonStyles.button}>お知らせ</button>
+          <nav className="header-nav" aria-label={t('header.navigation')}>
+            <button className="search-btn" aria-label={t('header.explore')} onClick={handleCountrySelect} style={neonStyles.button}>⌕ <span>{t('header.explore')}</span></button>
+            <div className="header-action-wrap">
+              <button className="notice-btn" aria-expanded={noticeOpen} onClick={() => { setNoticeOpen((open) => !open); setMenuOpen(false) }} style={neonStyles.button}>{t('header.notice')}</button>
+              {noticeOpen && <div className="header-popover notice-popover" role="status">{t('header.noNotices')}</div>}
+            </div>
             <span className="nav-divider" aria-hidden="true"></span>
-            <button className="menu-btn" style={neonStyles.button}>≡ メニュー</button>
+
+            <label className="language-switch">
+              <span className="visually-hidden">{t('header.language')}</span>
+              <select
+                className="language-selector"
+                value={currentLanguage}
+                aria-label={t('header.language')}
+                onChange={(event) => handleLanguageChange(event.target.value as SupportedLanguage)}
+              >
+                {supportedLanguages.map((language) => (
+                  <option key={language} value={language}>{t(`language.${language}`)}</option>
+                ))}
+              </select>
+            </label>
+
+            {user ? (
+              <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                <span style={{ ...neonStyles.button, fontSize: '0.9rem' }}>👤 {user.username || user.email}</span>
+                <button 
+                  onClick={handleLogout}
+                  style={{
+                    padding: '0.5rem 1rem',
+                    background: 'linear-gradient(135deg, #00d9ff, #00ffff)',
+                    color: '#000',
+                    border: 'none',
+                    borderRadius: '4px',
+                    cursor: 'pointer',
+                    fontSize: '0.9rem',
+                    fontWeight: '600',
+                  }}
+                >
+                  {t('header.logout')}
+                </button>
+              </div>
+            ) : (
+              <div style={{ display: 'flex', gap: '1rem' }}>
+                <button 
+                  onClick={handleRegister}
+                  style={{
+                    padding: '0.5rem 1rem',
+                    background: 'transparent',
+                    border: '1px solid #00d9ff',
+                    borderRadius: '4px',
+                    cursor: 'pointer',
+                    color: '#00d9ff',
+                    fontSize: '0.9rem',
+                    fontWeight: '500',
+                  }}
+                >
+                  {t('header.register')}
+                </button>
+                <button 
+                  onClick={handleLogin}
+                  style={{
+                    padding: '0.5rem 1rem',
+                    background: 'linear-gradient(135deg, #00d9ff, #00ffff)',
+                    color: '#000',
+                    border: 'none',
+                    borderRadius: '4px',
+                    cursor: 'pointer',
+                    fontSize: '0.9rem',
+                    fontWeight: '600',
+                  }}
+                >
+                  {t('header.login')}
+                </button>
+              </div>
+            )}
+
+            <div className="header-action-wrap">
+              <button className="menu-btn" aria-expanded={menuOpen} onClick={() => { setMenuOpen((open) => !open); setNoticeOpen(false) }} style={neonStyles.button}>≡ {t('header.menu')}</button>
+              {menuOpen && (
+                <div className="header-popover menu-popover">
+                  <button type="button" onClick={handleCountrySelect}>{t('header.menuExplore')}</button>
+                  <button type="button" onClick={handleScrollToFeatured}>{t('header.menuFeatured')}</button>
+                  {!user && <button type="button" onClick={() => navigate('/register')}>{t('header.register')}</button>}
+                  {!user && <button type="button" onClick={() => navigate('/login')}>{t('header.login')}</button>}
+                </div>
+              )}
+            </div>
           </nav>
         </div>
       </header>
@@ -577,129 +615,77 @@ export default function TopPage() {
           <div className="hero-copy">
             <div className="hero-logo" style={neonStyles.heroLogo}><span>8M</span></div>
             <p className="hero-mark" style={neonStyles.heroMark}>infinity moment</p>
-            <h1 className="hero-title" style={neonStyles.heroTitle}>写真が<em style={neonStyles.heroTitleEm}>空間</em>になる。</h1>
-            <p className="hero-subtitle" style={neonStyles.heroSubtitle}>世界の写真展を、体験しよう。</p>
+            <h1 className="hero-title" style={neonStyles.heroTitle}>{t('hero.titleBefore')}<em style={neonStyles.heroTitleEm}>{t('hero.titleEmphasis')}</em>{t('hero.titleAfter')}</h1>
+            <p className="hero-subtitle" style={neonStyles.heroSubtitle}>{t('hero.subtitle')}</p>
           </div>
         </section>
 
-<section className="region-section content-width">
-  <div className="section-heading center-heading">
-    <span style={neonStyles.sectionTitle}>
-      EXPLORE BY COUNTRY / REGION
-    </span>
+        <section className="region-section content-width">
+          <div className="section-heading center-heading">
+            <span style={neonStyles.sectionTitle}>{t('regions.kicker')}</span>
+            <h2 style={neonStyles.sectionSubtitle}>{t('regions.title')}</h2>
+          </div>
 
-    <h2 style={neonStyles.sectionSubtitle}>
-      国・地域から探す
-    </h2>
-  </div>
+          <div className="region-list">
+            {mockCountries.map((country) => {
+              const hasExhibitions = mockExhibitions.some(
+                (exhibition) => exhibition.country === country.id
+              )
 
-  {/* 8か国：4列 × 2段 */}
-<div className="region-list">
-  {mockCountries.map((country) => {
-    const hasExhibitions = mockExhibitions.some(
-      (exhibition) => exhibition.country === country.id
-    )
+              return (
+                <button
+                  className={`region-card ${activeCountry === country.id ? 'selected' : ''}`}
+                  key={country.id}
+                  onClick={() => handleCountryCardSelect(country.id)}
+                >
+                  <img src={country.image} alt={t(`countries.${country.id.toLowerCase()}`)} />
+                  <span className="image-shade"></span>
+                  {!hasExhibitions && <span className="coming-soon">{t('common.comingSoon')}</span>}
+                  <span className="region-name">
+                    <span style={neonStyles.countryCard}>{t(`countries.${country.id.toLowerCase()}`)}</span>
+                    <small style={neonStyles.countryCardSmall}>{currentLanguage === 'en' ? country.name : country.nameEn}</small>
+                  </span>
+                </button>
+              )
+            })}
+          </div>
 
-    return (
-      <button
-        className={`region-card ${
-          activeCountry === country.id ? 'selected' : ''
-        }`}
-        key={country.id}
-        onClick={() => handleCountryCardSelect(country.id)}
-      >
-        <img
-          src={country.image}
-          alt={country.name}
-        />
-
-        <span className="image-shade"></span>
-
-{!hasExhibitions && (
-  <span
-    style={{
-      position: 'absolute',
-      top: '50%',
-      left: '50%',
-      transform: 'translate(-50%, -50%)',
-      zIndex: 9999,
-      display: 'block',
-      color: '#ffffff',
-      background: 'rgba(0, 0, 0, 0.8)',
-      border: '2px solid #ffffff',
-      padding: '10px 16px',
-      fontSize: '16px',
-      fontWeight: 'bold',
-      whiteSpace: 'nowrap',
-      pointerEvents: 'none',
-    }}
-  >
-    COMING SOON
-  </span>
-)}
-
-        <span className="region-name">
-          <span style={neonStyles.countryCard}>
-            {country.name}
-          </span>
-
-          <small style={neonStyles.countryCardSmall}>
-            {country.nameEn}
-          </small>
-        </span>
-      </button>
-    )
-  })}
-</div>
-
-  {/* WORLD / INTERNATIONAL */}
-  <button
-    className="world-region-card"
-    onClick={() => navigate('/country?region=WORLD')}
-  >
-    <span className="world-region-symbol">
-      ◎
-    </span>
-
-    <span className="world-region-text">
-      <strong>
-        WORLD / INTERNATIONAL
-      </strong>
-
-      <small>
-        世界の展示を探す
-      </small>
-    </span>
-
-    <span className="world-region-arrow">
-      →
-    </span>
-  </button>
-</section>
+          <button
+            className="world-region-card"
+            onClick={() => navigate('/country?region=WORLD')}
+          >
+            <span className="world-region-symbol">◎</span>
+            <span className="world-region-text">
+              <strong>{t('regions.worldTitle')}</strong>
+              <small>{t('regions.worldExplore')}</small>
+            </span>
+            <span className="world-region-arrow">→</span>
+          </button>
+        </section>
 
         <section className="discover-section content-width">
           <div className="section-heading center-heading">
-            <span style={neonStyles.sectionTitle}>EXPLORE EXHIBITIONS</span>
-            <h2 style={neonStyles.sectionSubtitle}>展示を探す</h2>
+            <span style={neonStyles.sectionTitle}>{t('discover.kicker')}</span>
+            <h2 style={neonStyles.sectionSubtitle}>{t('discover.title')}</h2>
           </div>
           <div className="feature-grid">
             <button className="feature-card gallery" onClick={handleCountrySelect}>
-              <img src="https://images.unsplash.com/photo-1578321272176-a70b6a4e7e0c?w=1000" alt="暗いギャラリーの展示" />
+              <img src="https://images.unsplash.com/photo-1578321272176-a70b6a4e7e0c?w=1000" alt={t('categories.gallery')} />
               <span className="feature-overlay"></span>
               <span className="feature-text">
-                <strong style={neonStyles.categoryTitle}>Gallery</strong>
-                <small style={neonStyles.categoryLabel}>現実型</small>
-                <em style={neonStyles.categoryLabel}>美術館・ギャラリーのような<br />主流の写真展示</em>
+                <strong style={neonStyles.categoryTitle}>{t('categories.gallery')}</strong>
+                <small style={neonStyles.categoryLabel}>{t('discover.galleryType')}</small>
+                <em style={neonStyles.categoryLabel}>{t('discover.galleryDescription').split('\n').map((line, index) => <span key={line}>{index > 0 && <br />}{line}</span>)}</em>
               </span>
               <span className="feature-arrow" style={neonStyles.arrow}>↗</span>
             </button>
             <button className="feature-card dream" onClick={handleCountrySelect}>
-              <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1000" alt="幻想的な没入型展示" />
+              <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1000" alt={t('categories.dream')} />
               <span className="feature-overlay"></span>
               <span className="feature-text">
-                <strong style={neonStyles.categoryTitle}>Dream</strong>
-                <small style={neonStyles.categoryLabel}>幻想型</small>
-                <em style={neonStyles.categoryLabel}>光・空間・音が織りなす<br />幻想的な没入型展示</em>
+                <strong style={neonStyles.categoryTitle}>{t('categories.dream')}</strong>
+                <small style={neonStyles.categoryLabel}>{t('discover.dreamType')}</small>
+                <em style={neonStyles.categoryLabel}>{t('discover.dreamDescription').split('\n').map((line, index) => <span key={line}>{index > 0 && <br />}{line}</span>)}</em>
               </span>
               <span className="feature-arrow" style={neonStyles.arrow}>↗</span>
             </button>
@@ -709,10 +695,10 @@ export default function TopPage() {
         <section className="featured-section content-width">
           <div className="featured-header">
             <div className="section-heading">
-              <span style={neonStyles.sectionTitle}>FEATURED EXHIBITIONS</span>
-              <h2 style={neonStyles.sectionSubtitle}>注目の展示</h2>
+              <span style={neonStyles.sectionTitle}>{t('featured.kicker')}</span>
+              <h2 style={neonStyles.sectionSubtitle}>{t('featured.title')}</h2>
             </div>
-            <a className="view-all" href="#featured-exhibitions" style={neonStyles.sectionTitle}>すべて見る →</a>
+            <a className="view-all" href="#featured-exhibitions" style={neonStyles.sectionTitle}>{t('featured.viewAll')}</a>
           </div>
           <div className="exhibition-grid" id="featured-exhibitions">
             {featuredExhibitions.map((exhibition) => (
@@ -727,9 +713,9 @@ export default function TopPage() {
                   <b style={neonStyles.featuredArtist}>{exhibition.artist}</b>
                 </div>
                 <div className="card-meta" style={neonStyles.meta}>
-                  <span>⌖ {exhibition.location}</span>
-                  <span>◉ {exhibition.viewCount}</span>
-                  <span>◷ {exhibition.viewingTime} min</span>
+                  <span>⌖ {t('exhibitions.location')}: {exhibition.location}</span>
+                  <span>◉ {t('exhibitions.views')}: {exhibition.viewCount}</span>
+                  <span>◷ {exhibition.viewingTime} {t('exhibitions.minutes')}</span>
                 </div>
               </button>
             ))}
@@ -739,15 +725,15 @@ export default function TopPage() {
         <section className="create-section">
           <div className="create-orbit" aria-hidden="true"></div>
           <span className="create-symbol">✦</span>
-          <h2 style={neonStyles.ctaTitle}>あなたの写真展を、世界に。</h2>
-          <p style={neonStyles.ctaText}>8Mで、あなたの3D写真展をつくりましょう。</p>
-          <button className="primary-button" onClick={handleCountrySelect} style={{...neonStyles.button, padding: '1rem 2rem', fontSize: '1rem'}}>写真展をつくる <span>→</span></button>
+          <h2 style={neonStyles.ctaTitle}>{t('create.title')}</h2>
+          <p style={neonStyles.ctaText}>{t('create.description')}</p>
+          <button className="primary-button" onClick={handleCountrySelect} style={{...neonStyles.button, padding: '1rem 2rem', fontSize: '1rem'}}>{t('create.button')} <span>→</span></button>
         </section>
       </main>
 
       <footer className="top-footer" style={neonStyles.footer}>
         <span>© 2026 8M / infinity moment</span>
-        <span>写真は、無限の瞬間。</span>
+        <span>{t('footer.tagline')}</span>
       </footer>
     </div>
   )

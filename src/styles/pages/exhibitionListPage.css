@@ -1,5 +1,87 @@
-/* Placeholder */
-body {
+.exhibition-list-page {
+  min-height: 100vh;
+  color: var(--color-text-primary);
+  background: var(--color-dark-bg);
+}
+
+.exhibition-list-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px max(24px, calc((100% - 1200px) / 2));
+  border-bottom: 1px solid var(--color-border);
+  background: rgba(10, 10, 26, 0.92);
+}
+
+.exhibition-list-header h1 {
   margin: 0;
-  padding: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xl);
+  text-align: center;
+}
+
+.exhibition-list-header .back-btn {
+  color: var(--color-accent-2);
+}
+
+.exhibition-list-content {
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 40px 0;
+}
+
+.exhibition-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.exhibition-list-card {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: var(--color-text-primary);
+  background: var(--color-dark-surface);
+  text-align: left;
+}
+
+.exhibition-list-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.exhibition-list-card-copy {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+}
+
+.exhibition-list-card-copy strong {
+  font-size: 1rem;
+}
+
+.exhibition-list-card-copy span,
+.exhibition-list-card-copy small,
+.exhibition-list-empty {
+  color: var(--color-text-secondary);
+}
+
+.exhibition-list-card:hover {
+  border-color: var(--color-accent-2);
+  box-shadow: var(--shadow-glow);
+}
+
+@media (max-width: 600px) {
+  .exhibition-list-header {
+    padding: 16px 12px;
+  }
+
+  .exhibition-list-header h1 {
+    font-size: var(--font-size-base);
+  }
 }

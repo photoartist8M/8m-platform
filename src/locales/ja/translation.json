@@ -1,13 +1,22 @@
 {
   "header": {
-    "logo": "8M",
+    "navigation": "メインナビゲーション",
+    "explore": "展示を探す",
+    "notice": "お知らせ",
+    "menu": "メニュー",
     "login": "ログイン",
-    "register": "登録"
+    "register": "登録",
+    "logout": "ログアウト",
+    "noNotices": "新しいお知らせはありません。",
+    "menuExplore": "国・地域から探す",
+    "menuFeatured": "注目の展示",
+    "language": "言語"
   },
   "hero": {
-    "title": "写真が空間になる。",
-    "subtitle": "世界の写真展を、体験しよう。",
-    "exploreButton": "探索する"
+    "titleBefore": "写真が",
+    "titleEmphasis": "空間",
+    "titleAfter": "になる。",
+    "subtitle": "世界の写真展を、体験しよう。"
   },
   "countries": {
     "japan": "日本",
@@ -19,14 +28,142 @@
     "italy": "イタリア",
     "netherlands": "オランダ"
   },
-  "sections": {
-    "featured": "企画展示",
-    "artists": "アーティスト",
-    "viewGallery": "ギャラリーを見る",
-    "exploreMore": "もっと探す"
+  "regions": {
+    "kicker": "国・地域から巡る",
+    "title": "国・地域から探す",
+    "worldTitle": "WORLD / INTERNATIONAL",
+    "worldExplore": "世界の展示を探す"
+  },
+  "discover": {
+    "kicker": "展示スタイル",
+    "title": "展示を探す",
+    "galleryType": "現実型",
+    "galleryDescription": "美術館・ギャラリーのような\n主流の写真展示",
+    "dreamType": "幻想型",
+    "dreamDescription": "光・空間・音が織りなす\n幻想的な没入型展示"
+  },
+  "featured": {
+    "kicker": "ピックアップ展示",
+    "title": "注目の展示",
+    "viewAll": "すべて見る →"
+  },
+  "exhibitions": {
+    "location": "場所",
+    "views": "閲覧数",
+    "minutes": "分"
+  },
+  "create": {
+    "title": "あなたの写真展を、世界に。",
+    "description": "8Mで、あなたの3D写真展をつくりましょう。",
+    "button": "写真展をつくる"
+  },
+  "footer": {
+    "tagline": "写真は、無限の瞬間。"
+  },
+  "countryPage": {
+    "title": "国・地域から探す",
+    "descriptions": {
+      "japan": "四季の風景と多彩な写真文化",
+      "usa": "広大な風景と多様な都市文化",
+      "uk": "歴史ある街並みと現代の写真文化",
+      "germany": "建築と文化に彩られた風景",
+      "australia": "雄大な自然と海辺の風景",
+      "france": "芸術と日常が息づく風景",
+      "italy": "歴史的建築と豊かな光",
+      "netherlands": "運河と街並みが織りなす風景"
+    }
+  },
+  "categories": {
+    "gallery": "Gallery",
+    "dream": "Dream",
+    "reality": "現実型",
+    "immersive": "幻想型",
+    "pageTitle": "展示タイプを選択",
+    "galleryDescription": "美術館・ギャラリーのような主流の写真展示。落ち着いた環境で、作品の細部を丁寧に鑑賞できます。",
+    "dreamDescription": "光・空間・音が織りなす幻想的な没入型展示。光に包まれ、作品の世界に完全に浸ることができます。",
+    "select": "選択する"
+  },
+  "common": {
+    "back": "戻る",
+    "top": "TOP",
+    "close": "閉じる",
+    "open": "開く",
+    "loading": "読み込み中…",
+    "comingSoon": "近日公開",
+    "exhibitionNotFound": "展示が見つかりません",
+    "boothNotFound": "3Dブースが見つかりません",
+    "location": "場所",
+    "views": "ビュー数",
+    "minutes": "分",
+    "country": "国",
+    "artist": "アーティスト",
+    "category": "タイプ",
+    "viewingTime": "観覧時間"
+  },
+  "exhibitionList": {
+    "title": "{{country}} / {{category}}",
+    "empty": "この条件の展示はまだありません。",
+    "back": "戻る"
+  },
+  "detail": {
+    "title": "展示詳細",
+    "notFound": "展示が見つかりません",
+    "top": "TOPに戻る",
+    "back": "戻る",
+    "artist": "アーティスト",
+    "location": "場所",
+    "category": "タイプ",
+    "country": "国",
+    "viewingTime": "観覧時間",
+    "views": "ビュー数",
+    "about": "について",
+    "aboutEnglish": "About",
+    "enterBooth": "3D ブースを体験する →"
+  },
+  "booth": {
+    "notFound": "3Dブースが見つかりません",
+    "top": "TOPに戻る",
+    "exit": "退出",
+    "detailBack": "詳細に戻る",
+    "location": "場所",
+    "viewingTime": "観覧時間",
+    "imageAlt": "Moment {{index}}"
+  },
+  "auth": {
+    "registerTitle": "8Mに登録",
+    "registerSubtitle": "アカウントを作成して展示を巡りましょう",
+    "email": "メールアドレス",
+    "emailPlaceholder": "you@example.com",
+    "username": "ユーザー名",
+    "usernamePlaceholder": "表示名",
+    "password": "パスワード",
+    "confirmPassword": "パスワード（確認）",
+    "createAccount": "アカウントを作成",
+    "creatingAccount": "作成中…",
+    "alreadyAccount": "アカウントをお持ちですか？",
+    "logIn": "ログイン",
+    "welcomeBack": "おかえりなさい",
+    "signInSubtitle": "アカウントにログインしてください",
+    "signIn": "ログイン",
+    "signingIn": "ログイン中…",
+    "noAccount": "アカウントをお持ちでないですか？",
+    "createOne": "新規登録",
+    "backHome": "ホームに戻る",
+    "registrationSuccess": "登録が完了しました。ログインしてください。",
+    "emailRequired": "メールアドレスを入力してください",
+    "emailInvalid": "有効なメールアドレスを入力してください",
+    "usernameRequired": "ユーザー名を入力してください",
+    "usernameMin": "ユーザー名は3文字以上で入力してください",
+    "passwordRequired": "パスワードを入力してください",
+    "passwordMin": "パスワードは6文字以上で入力してください",
+    "passwordMismatch": "パスワードが一致しません"
   },
   "language": {
     "ja": "日本語",
-    "en": "English"
+    "en": "English",
+    "fr": "Français",
+    "de": "Deutsch",
+    "it": "Italiano",
+    "nl": "Nederlands"
   }
 }

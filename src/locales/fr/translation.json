@@ -1,0 +1,169 @@
+{
+  "header": {
+    "navigation": "Navigation principale",
+    "explore": "Explorer les expositions",
+    "notice": "Actualités",
+    "menu": "Menu",
+    "login": "Connexion",
+    "register": "S’inscrire",
+    "logout": "Déconnexion",
+    "noNotices": "Aucune nouvelle actualité.",
+    "menuExplore": "Explorer par pays ou région",
+    "menuFeatured": "Expositions à la une",
+    "language": "Langue"
+  },
+  "hero": {
+    "titleBefore": "La photographie devient un ",
+    "titleEmphasis": "espace",
+    "titleAfter": ".",
+    "subtitle": "Découvrez des expositions photo du monde entier."
+  },
+  "countries": {
+    "japan": "Japon",
+    "usa": "États-Unis",
+    "uk": "Royaume-Uni",
+    "germany": "Allemagne",
+    "australia": "Australie",
+    "france": "France",
+    "italy": "Italie",
+    "netherlands": "Pays-Bas"
+  },
+  "countryPage": {
+    "title": "Explorer par pays ou région",
+    "descriptions": {
+      "japan": "Paysages des quatre saisons et culture photographique variée",
+      "usa": "Vastes paysages et cultures urbaines diverses",
+      "uk": "Rues historiques et culture photographique contemporaine",
+      "germany": "Paysages marqués par l’architecture et la culture",
+      "australia": "Nature grandiose et panoramas côtiers",
+      "france": "Paysages où l’art rencontre le quotidien",
+      "italy": "Architecture historique et lumière généreuse",
+      "netherlands": "Canaux et villes aux paysages singuliers"
+    }
+  },
+  "regions": {
+    "kicker": "EXPLORER PAR PAYS / RÉGION",
+    "title": "Explorer par pays ou région",
+    "worldTitle": "MONDE / INTERNATIONAL",
+    "worldExplore": "Explorer les expositions du monde entier"
+  },
+  "discover": {
+    "kicker": "DÉCOUVRIR LES EXPOSITIONS",
+    "title": "Découvrir les expositions",
+    "galleryType": "En galerie",
+    "galleryDescription": "Expositions photo traditionnelles\ndans les musées et galeries",
+    "dreamType": "Immersif",
+    "dreamDescription": "Des expositions immersives mêlant\nlumière, espace et son"
+  },
+  "categories": {
+    "gallery": "Galerie",
+    "dream": "Rêve",
+    "reality": "Réel",
+    "immersive": "Immersif",
+    "pageTitle": "Choisir un type d’exposition",
+    "galleryDescription": "Des expositions photo classiques, comme dans un musée ou une galerie. Prenez le temps d’observer chaque détail dans un cadre apaisant.",
+    "dreamDescription": "Des expositions immersives et oniriques où la lumière, l’espace et le son vous plongent au cœur des œuvres.",
+    "select": "Choisir"
+  },
+  "featured": {
+    "kicker": "EXPOSITIONS À LA UNE",
+    "title": "Expositions à la une",
+    "viewAll": "Tout voir →"
+  },
+  "exhibitions": {
+    "location": "Lieu",
+    "views": "Vues",
+    "minutes": "min"
+  },
+  "create": {
+    "title": "Faites découvrir votre exposition photo au monde entier.",
+    "description": "Créez votre exposition photo en 3D avec 8M.",
+    "button": "Créer une exposition"
+  },
+  "footer": {
+    "tagline": "Une photographie, un instant infini."
+  },
+  "common": {
+    "back": "Retour",
+    "top": "Accueil",
+    "close": "Fermer",
+    "open": "Ouvrir",
+    "loading": "Chargement…",
+    "comingSoon": "BIENTÔT DISPONIBLE",
+    "exhibitionNotFound": "Exposition introuvable",
+    "boothNotFound": "Espace 3D introuvable",
+    "location": "Lieu",
+    "views": "Vues",
+    "minutes": "min",
+    "country": "Pays",
+    "artist": "Artiste",
+    "category": "Type",
+    "viewingTime": "Durée de visite"
+  },
+  "exhibitionList": {
+    "title": "Expositions · {{country}} · {{category}}",
+    "empty": "Aucune exposition ne correspond à ces critères.",
+    "back": "Retour"
+  },
+  "detail": {
+    "title": "Détails de l’exposition",
+    "notFound": "Exposition introuvable",
+    "top": "Retour à l’accueil",
+    "back": "Retour",
+    "artist": "Artiste",
+    "location": "Lieu",
+    "category": "Type",
+    "country": "Pays",
+    "viewingTime": "Durée de visite",
+    "views": "Vues",
+    "about": "À propos",
+    "aboutEnglish": "À propos en anglais",
+    "enterBooth": "Visiter l’espace 3D →"
+  },
+  "booth": {
+    "notFound": "Espace 3D introuvable",
+    "top": "Retour à l’accueil",
+    "exit": "Quitter",
+    "detailBack": "Retour aux détails",
+    "location": "Lieu",
+    "viewingTime": "Durée de visite",
+    "imageAlt": "Instant {{index}}"
+  },
+  "auth": {
+    "registerTitle": "Rejoindre 8M",
+    "registerSubtitle": "Créez votre compte pour commencer à explorer",
+    "email": "Adresse e-mail",
+    "emailPlaceholder": "vous@exemple.com",
+    "username": "Nom d’utilisateur",
+    "usernamePlaceholder": "Votre nom affiché",
+    "password": "Mot de passe",
+    "confirmPassword": "Confirmer le mot de passe",
+    "createAccount": "Créer un compte",
+    "creatingAccount": "Création du compte…",
+    "alreadyAccount": "Vous avez déjà un compte ?",
+    "logIn": "Connexion",
+    "welcomeBack": "Ravi de vous revoir",
+    "signInSubtitle": "Connectez-vous à votre compte",
+    "signIn": "Se connecter",
+    "signingIn": "Connexion…",
+    "noAccount": "Vous n’avez pas de compte ?",
+    "createOne": "En créer un",
+    "backHome": "Retour à l’accueil",
+    "registrationSuccess": "Inscription réussie ! Connectez-vous avec vos identifiants.",
+    "emailRequired": "L’adresse e-mail est obligatoire",
+    "emailInvalid": "Veuillez saisir une adresse e-mail valide",
+    "usernameRequired": "Le nom d’utilisateur est obligatoire",
+    "usernameMin": "Le nom d’utilisateur doit contenir au moins 3 caractères",
+    "passwordRequired": "Le mot de passe est obligatoire",
+    "passwordMin": "Le mot de passe doit contenir au moins 6 caractères",
+    "passwordMismatch": "Les mots de passe ne correspondent pas"
+  },
+  "language": {
+    "ja": "日本語",
+    "en": "English",
+    "fr": "Français",
+    "de": "Deutsch",
+    "it": "Italiano",
+    "nl": "Nederlands"
+  }
+}

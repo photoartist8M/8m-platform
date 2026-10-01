@@ -1,0 +1,169 @@
+{
+  "header": {
+    "navigation": "Navigazione principale",
+    "explore": "Esplora le mostre",
+    "notice": "Avvisi",
+    "menu": "Menu",
+    "login": "Accedi",
+    "register": "Registrati",
+    "logout": "Esci",
+    "noNotices": "Non ci sono nuovi avvisi.",
+    "menuExplore": "Esplora per paese o regione",
+    "menuFeatured": "Mostre in evidenza",
+    "language": "Lingua"
+  },
+  "hero": {
+    "titleBefore": "La fotografia diventa ",
+    "titleEmphasis": "spazio",
+    "titleAfter": ".",
+    "subtitle": "Scopri le mostre fotografiche di tutto il mondo."
+  },
+  "countries": {
+    "japan": "Giappone",
+    "usa": "Stati Uniti",
+    "uk": "Regno Unito",
+    "germany": "Germania",
+    "australia": "Australia",
+    "france": "Francia",
+    "italy": "Italia",
+    "netherlands": "Paesi Bassi"
+  },
+  "countryPage": {
+    "title": "Esplora per paese o regione",
+    "descriptions": {
+      "japan": "Paesaggi delle quattro stagioni e una vivace cultura fotografica",
+      "usa": "Paesaggi sconfinati e culture urbane diverse",
+      "uk": "Strade storiche e cultura fotografica contemporanea",
+      "germany": "Paesaggi ricchi di architettura e cultura",
+      "australia": "Natura imponente e panorami costieri",
+      "france": "Paesaggi dove l’arte incontra la vita quotidiana",
+      "italy": "Architettura storica e luce intensa",
+      "netherlands": "Canali e paesaggi urbani inconfondibili"
+    }
+  },
+  "regions": {
+    "kicker": "ESPLORA PER PAESE / REGIONE",
+    "title": "Esplora per paese o regione",
+    "worldTitle": "MONDO / INTERNAZIONALE",
+    "worldExplore": "Esplora mostre da tutto il mondo"
+  },
+  "discover": {
+    "kicker": "ESPLORA LE MOSTRE",
+    "title": "Scopri le mostre",
+    "galleryType": "In presenza",
+    "galleryDescription": "Mostre fotografiche tradizionali\nin musei e gallerie",
+    "dreamType": "Immersivo",
+    "dreamDescription": "Mostre immersive create da\nluce, spazio e suono"
+  },
+  "categories": {
+    "gallery": "Galleria",
+    "dream": "Sogno",
+    "reality": "In presenza",
+    "immersive": "Immersivo",
+    "pageTitle": "Scegli il tipo di mostra",
+    "galleryDescription": "Mostre fotografiche classiche, come in un museo o in una galleria. Ammira ogni dettaglio con calma.",
+    "dreamDescription": "Mostre immersive e sognanti in cui luce, spazio e suono ti accompagnano dentro le opere.",
+    "select": "Seleziona"
+  },
+  "featured": {
+    "kicker": "MOSTRE IN EVIDENZA",
+    "title": "Mostre in evidenza",
+    "viewAll": "Vedi tutte →"
+  },
+  "exhibitions": {
+    "location": "Luogo",
+    "views": "Visualizzazioni",
+    "minutes": "min"
+  },
+  "create": {
+    "title": "Porta la tua mostra fotografica nel mondo.",
+    "description": "Crea la tua mostra fotografica 3D con 8M.",
+    "button": "Crea una mostra"
+  },
+  "footer": {
+    "tagline": "Una fotografia, un istante infinito."
+  },
+  "common": {
+    "back": "Indietro",
+    "top": "Home",
+    "close": "Chiudi",
+    "open": "Apri",
+    "loading": "Caricamento…",
+    "comingSoon": "IN ARRIVO",
+    "exhibitionNotFound": "Mostra non trovata",
+    "boothNotFound": "Spazio 3D non trovato",
+    "location": "Luogo",
+    "views": "Visualizzazioni",
+    "minutes": "min",
+    "country": "Paese",
+    "artist": "Artista",
+    "category": "Tipo",
+    "viewingTime": "Durata visita"
+  },
+  "exhibitionList": {
+    "title": "Mostre · {{country}} · {{category}}",
+    "empty": "Non ci sono ancora mostre per questa selezione.",
+    "back": "Indietro"
+  },
+  "detail": {
+    "title": "Dettagli della mostra",
+    "notFound": "Mostra non trovata",
+    "top": "Torna alla home",
+    "back": "Indietro",
+    "artist": "Artista",
+    "location": "Luogo",
+    "category": "Tipo",
+    "country": "Paese",
+    "viewingTime": "Durata visita",
+    "views": "Visualizzazioni",
+    "about": "Informazioni",
+    "aboutEnglish": "Informazioni in inglese",
+    "enterBooth": "Visita lo spazio 3D →"
+  },
+  "booth": {
+    "notFound": "Spazio 3D non trovato",
+    "top": "Torna alla home",
+    "exit": "Esci",
+    "detailBack": "Torna ai dettagli",
+    "location": "Luogo",
+    "viewingTime": "Durata visita",
+    "imageAlt": "Momento {{index}}"
+  },
+  "auth": {
+    "registerTitle": "Unisciti a 8M",
+    "registerSubtitle": "Crea un account per iniziare a esplorare",
+    "email": "Indirizzo e-mail",
+    "emailPlaceholder": "tu@esempio.it",
+    "username": "Nome utente",
+    "usernamePlaceholder": "Il tuo nome visualizzato",
+    "password": "Password",
+    "confirmPassword": "Conferma password",
+    "createAccount": "Crea account",
+    "creatingAccount": "Creazione account…",
+    "alreadyAccount": "Hai già un account?",
+    "logIn": "Accedi",
+    "welcomeBack": "Bentornato",
+    "signInSubtitle": "Accedi al tuo account",
+    "signIn": "Accedi",
+    "signingIn": "Accesso in corso…",
+    "noAccount": "Non hai un account?",
+    "createOne": "Creane uno",
+    "backHome": "Torna alla home",
+    "registrationSuccess": "Registrazione completata! Accedi con le tue credenziali.",
+    "emailRequired": "L’indirizzo e-mail è obbligatorio",
+    "emailInvalid": "Inserisci un indirizzo e-mail valido",
+    "usernameRequired": "Il nome utente è obbligatorio",
+    "usernameMin": "Il nome utente deve contenere almeno 3 caratteri",
+    "passwordRequired": "La password è obbligatoria",
+    "passwordMin": "La password deve contenere almeno 6 caratteri",
+    "passwordMismatch": "Le password non corrispondono"
+  },
+  "language": {
+    "ja": "日本語",
+    "en": "English",
+    "fr": "Français",
+    "de": "Deutsch",
+    "it": "Italiano",
+    "nl": "Nederlands"
+  }
+}

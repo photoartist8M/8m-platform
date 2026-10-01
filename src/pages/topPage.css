@@ -12,19 +12,47 @@
   flex-direction: column;
 }
 
+
+/* ============================================
+   Three.js Canvas
+   背景として使用し、UIのクリックを邪魔しない
+   ============================================ */
+
+.earth-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+
+  /* Canvasがボタン等のクリックを奪わないようにする */
+  pointer-events: none;
+
+  display: block;
+}
+
+
+/* ============================================
+   背景
+   ============================================ */
+
 .top-background {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
+
   z-index: -1;
+
   background: linear-gradient(
     135deg,
     var(--color-dark-bg) 0%,
     var(--color-dark-bg-2) 100%
   );
 }
+
 
 /* ============================================
    ヘッダー
@@ -33,22 +61,51 @@
 .top-header {
   position: sticky;
   top: 0;
-  z-index: 100;
+
+  /*
+   * Canvasより前面に表示
+   */
+  z-index: 1000;
+
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+
   background: rgba(10, 10, 26, 0.8);
+
   border-bottom: 1px solid rgba(0, 240, 255, 0.3);
+
   padding: var(--spacing-md) 0;
+
+  /*
+   * ヘッダー自身はクリック可能
+   */
+  pointer-events: auto;
 }
+
 
 .top-header-content {
   max-width: 1400px;
   margin: 0 auto;
+
   padding: 0 var(--spacing-lg);
+
   display: flex;
   justify-content: space-between;
   align-items: center;
+
+  /*
+   * Canvasより前面
+   */
+  position: relative;
+  z-index: 1001;
+
+  pointer-events: auto;
 }
+
+
+/* ============================================
+   ロゴ
+   ============================================ */
 
 .logo {
   display: flex;
@@ -60,7 +117,9 @@
   font-size: 1.5rem;
   font-weight: var(--font-weight-bold);
   letter-spacing: 0.1em;
+
   color: #ffffff;
+
   text-shadow:
     0 0 10px #fff,
     0 0 20px #00f0ff,
@@ -72,46 +131,94 @@
 .logo-sub {
   font-size: 0.7rem;
   color: #88f7ff;
+
   text-transform: uppercase;
   letter-spacing: 0.1em;
+
   text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff,
     0 0 30px #0066ff;
 }
 
+
+/* ============================================
+   ヘッダーナビゲーション
+   ============================================ */
+
 .header-nav {
   display: flex;
   gap: var(--spacing-lg);
+
+  position: relative;
+  z-index: 1002;
+
+  pointer-events: auto;
 }
+
+
+/* ============================================
+   ヘッダーボタン
+   ============================================ */
 
 .search-btn,
 .notice-btn,
 .menu-btn {
+  position: relative;
+  z-index: 1003;
+
   padding: var(--spacing-sm) var(--spacing-md);
+
   color: #88f7ff;
+
   cursor: pointer;
+
   font-size: 1.1rem;
+
   transition: all var(--transition-base);
+
   text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff;
+
   background: transparent;
+
   border: 1px solid rgba(0, 240, 255, 0.3);
+
   border-radius: 20px;
+
+  /*
+   * Canvasにクリックを奪わせない
+   */
+  pointer-events: auto;
+
+  font-family: inherit;
 }
+
 
 .search-btn:hover,
 .notice-btn:hover,
 .menu-btn:hover {
   color: #ffffff;
+
   text-shadow:
     0 0 15px #fff,
     0 0 25px #00ffff,
     0 0 40px #00c8ff;
+
   border-color: rgba(0, 240, 255, 0.8);
-  box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+
+  box-shadow:
+    0 0 20px rgba(0, 240, 255, 0.5);
 }
+
+
+.search-btn:active,
+.notice-btn:active,
+.menu-btn:active {
+  transform: translateY(1px);
+}
+
 
 /* ============================================
    メインコンテンツ
@@ -119,11 +226,23 @@
 
 .top-content {
   flex: 1;
+
   max-width: 1400px;
   width: 100%;
+
   margin: 0 auto;
+
   padding: var(--spacing-3xl) var(--spacing-lg);
+
+  /*
+   * Canvasより前面
+   */
+  position: relative;
+  z-index: 10;
+
+  pointer-events: auto;
 }
+
 
 /* ============================================
    ヒーロー セクション
@@ -131,16 +250,23 @@
 
 .hero-section {
   text-align: center;
+
   margin-bottom: var(--spacing-3xl);
+
   padding: var(--spacing-3xl) 0;
 }
 
+
 .hero-logo {
   display: inline-block;
+
   font-size: 4rem;
   font-weight: var(--font-weight-bold);
+
   color: #ffffff;
+
   margin-bottom: var(--spacing-xl);
+
   text-shadow:
     0 0 20px #fff,
     0 0 40px #00f0ff,
@@ -148,22 +274,31 @@
     0 0 120px #0055ff;
 }
 
+
 .hero-mark {
   font-size: var(--font-size-lg);
+
   color: #88f7ff;
+
   text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff,
     0 0 30px #0066ff,
     0 0 50px #0055ff;
+
   margin-bottom: var(--spacing-lg);
 }
 
+
 .hero-title {
   font-size: clamp(2.5rem, 8vw, 3.5rem);
+
   line-height: 1.2;
+
   margin-bottom: var(--spacing-lg);
+
   color: #ffffff;
+
   text-shadow:
     0 0 10px #fff,
     0 0 20px #00f0ff,
@@ -172,25 +307,32 @@
     0 0 100px #0055ff;
 }
 
+
 .hero-title em {
   color: #ffffff;
+
   text-shadow:
     0 0 10px #fff,
     0 0 20px #00ffcc,
     0 0 40px #00ffcc,
     0 0 60px #00ffaa;
+
   font-style: normal;
 }
 
+
 .hero-subtitle {
   font-size: var(--font-size-lg);
+
   color: #88f7ff;
+
   text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff,
     0 0 30px #0066ff,
     0 0 50px #0055ff;
 }
+
 
 /* ============================================
    国・地域選択 セクション
@@ -200,142 +342,222 @@
   margin-bottom: var(--spacing-3xl);
 }
 
+
 .section-title {
   text-align: center;
+
   font-size: var(--font-size-xl);
+
   letter-spacing: 0.15em;
+
   color: #88f7ff;
+
   margin-bottom: var(--spacing-sm);
+
   text-transform: uppercase;
+
   text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff,
     0 0 30px #0066ff;
 }
 
+
 .section-subtitle {
   text-align: center;
+
   font-size: var(--font-size-lg);
+
   color: #ffffff;
+
   margin-bottom: var(--spacing-2xl);
+
   text-shadow:
     0 0 10px #fff,
     0 0 20px #00f0ff,
     0 0 40px #00f0ff;
 }
 
+
 .countries-carousel {
   position: relative;
+
   display: flex;
+
   align-items: center;
+
   gap: var(--spacing-md);
 }
 
+
 .carousel-btn {
   position: absolute;
+
   top: 50%;
+
   transform: translateY(-50%);
+
   width: 40px;
+
   height: 40px;
+
   border-radius: 50%;
+
   background: rgba(0, 240, 255, 0.1);
+
   border: 2px solid rgba(0, 240, 255, 0.5);
+
   color: #88f7ff;
+
   font-size: 1.5rem;
+
   display: flex;
+
   align-items: center;
+
   justify-content: center;
-  z-index: 10;
+
+  z-index: 20;
+
   transition: all var(--transition-base);
+
   text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff;
+
   cursor: pointer;
+
+  pointer-events: auto;
 }
+
 
 .carousel-btn:hover {
   background: rgba(0, 240, 255, 0.2);
+
   color: #ffffff;
-  box-shadow: 0 0 30px rgba(0, 240, 255, 0.6);
+
+  box-shadow:
+    0 0 30px rgba(0, 240, 255, 0.6);
+
   border-color: rgba(0, 240, 255, 0.9);
+
   text-shadow:
     0 0 15px #fff,
     0 0 25px #00ffff,
     0 0 40px #00c8ff;
 }
 
+
 .carousel-btn.prev {
   left: -60px;
 }
+
 
 .carousel-btn.next {
   right: -60px;
 }
 
+
 .countries-grid {
   display: grid;
+
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
   gap: var(--spacing-lg);
+
   padding: 0 60px;
 }
 
+
 .country-card {
   position: relative;
+
   height: 250px;
+
   border-radius: 12px;
+
   overflow: hidden;
+
   cursor: pointer;
+
   transition: all var(--transition-base);
+
   border: 2px solid rgba(0, 240, 255, 0.4);
+
+  pointer-events: auto;
 }
+
 
 .country-card img {
   width: 100%;
+
   height: 100%;
+
   object-fit: cover;
+
   transition: transform var(--transition-base);
 }
+
 
 .country-card:hover img {
   transform: scale(1.1);
 }
 
+
 .country-info {
   position: absolute;
+
   bottom: 0;
+
   left: 0;
+
   width: 100%;
+
   background: linear-gradient(
     to top,
     rgba(10, 10, 26, 0.95),
     transparent
   );
+
   padding: var(--spacing-lg) var(--spacing-md);
+
   color: #ffffff;
 }
 
+
 .country-info h3 {
   font-size: var(--font-size-base);
+
   margin-bottom: var(--spacing-xs);
+
   color: #ffffff;
+
   text-shadow:
     0 0 8px #fff,
     0 0 16px #00e1ff,
     0 0 30px #0088ff;
 }
 
+
 .country-info p {
   font-size: var(--font-size-sm);
+
   color: #88f7ff;
+
   text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff;
 }
 
+
 .country-card:hover {
-  box-shadow: 0 0 40px rgba(0, 240, 255, 0.6);
-  border-color: rgba(0, 240, 255, 0.9);
+  box-shadow:
+    0 0 40px rgba(0, 240, 255, 0.6);
+
+  border-color:
+    rgba(0, 240, 255, 0.9);
 }
+
 
 /* ============================================
    TopPage 現行国カード
@@ -343,87 +565,133 @@
 
 .region-list {
   display: grid;
+
   grid-template-columns: repeat(4, 1fr);
+
   gap: var(--spacing-md);
 }
 
+
 .region-card {
   position: relative;
+
   overflow: hidden;
+
   padding: 0;
+
   border: 2px solid rgba(0, 240, 255, 0.4);
+
   border-radius: 8px;
+
   cursor: pointer;
+
   background: transparent;
+
   min-width: 0;
+
+  pointer-events: auto;
 }
+
 
 .region-card img {
   display: block;
+
   width: 100%;
+
   height: 170px;
+
   object-fit: cover;
 }
 
+
 .image-shade {
   position: absolute;
+
   inset: 0;
+
   z-index: 1;
+
   background: rgba(0, 0, 0, 0.15);
+
+  pointer-events: none;
 }
+
 
 .region-name {
   position: absolute;
+
   left: 0;
+
   bottom: 0;
+
   z-index: 2;
+
   width: 100%;
+
   padding: 0.7rem;
+
   box-sizing: border-box;
+
+  pointer-events: none;
 }
+
 
 /* ============================================
    COMING SOON
-   展示がまだ存在しない国に表示
    ============================================ */
 
 .coming-soon {
   position: absolute;
+
   top: 50%;
   left: 50%;
+
   transform: translate(-50%, -50%);
 
   z-index: 3;
+
   display: block;
 
   padding: 6px 22px;
 
   color: rgba(225, 228, 232, 0.55);
+
   background: rgba(160, 165, 170, 0.10);
 
   border: 1px solid rgba(220, 225, 230, 0.18);
+
   border-radius: 3px;
 
   backdrop-filter: blur(10px);
+
   -webkit-backdrop-filter: blur(10px);
 
   font-size: 0.62rem;
+
   font-weight: 400;
+
   letter-spacing: 0.18em;
+
   white-space: nowrap;
 
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     0 2px 8px rgba(0, 0, 0, 0.08);
 
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  text-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.35);
 
+  /*
+   * COMING SOON自体はクリックを邪魔しない
+   */
   pointer-events: none;
 }
+
 
 .region-name small {
   display: block;
 }
+
 
 /* ============================================
    Gallery / Dream セクション
@@ -433,113 +701,181 @@
   margin-bottom: var(--spacing-3xl);
 }
 
+
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(300px, 1fr));
+
   gap: var(--spacing-xl);
 }
 
+
 .category-card {
   position: relative;
+
   height: 400px;
+
   border-radius: 12px;
+
   overflow: hidden;
+
   cursor: pointer;
+
   border: 2px solid rgba(0, 240, 255, 0.4);
+
   transition: all var(--transition-base);
+
   display: flex;
+
   flex-direction: column;
+
+  pointer-events: auto;
 }
+
 
 .category-image {
   position: absolute;
+
   top: 0;
+
   left: 0;
+
   width: 100%;
+
   height: 100%;
+
   overflow: hidden;
+
+  pointer-events: none;
 }
+
 
 .category-image img {
   width: 100%;
+
   height: 100%;
+
   object-fit: cover;
+
   transition: transform var(--transition-base);
 }
+
 
 .category-card:hover .category-image img {
   transform: scale(1.05);
 }
 
+
 .category-info {
   position: absolute;
+
   bottom: 0;
+
   left: 0;
+
   width: 100%;
+
   background: linear-gradient(
     to top,
     rgba(10, 10, 26, 0.98),
     rgba(10, 10, 26, 0.5)
   );
-  padding: var(--spacing-2xl) var(--spacing-lg) var(--spacing-lg);
+
+  padding:
+    var(--spacing-2xl)
+    var(--spacing-lg)
+    var(--spacing-lg);
+
   z-index: 2;
+
+  pointer-events: none;
 }
+
 
 .category-info h3 {
   font-size: var(--font-size-2xl);
+
   margin-bottom: var(--spacing-sm);
+
   color: #ffffff;
+
   text-shadow:
     0 0 10px #fff,
-    0 0 20px #ff00ff,
-    0 0 40px #ff00aa,
-    0 0 60px #ff0088;
+    0 0 20px #0066ff,
+    0 0 40px #002fff,
+    0 0 60px #00aeff;
 }
+
 
 .category-label {
   font-size: var(--font-size-sm);
+
   color: #88f7ff;
+
   text-transform: uppercase;
+
   letter-spacing: 0.05em;
+
   margin-bottom: var(--spacing-md);
+
   text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff;
 }
+
 
 .category-description {
   font-size: var(--font-size-sm);
+
   line-height: 1.6;
+
   color: #88f7ff;
+
   margin-bottom: var(--spacing-md);
+
   text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff;
 }
+
 
 .category-card .arrow {
   display: inline-block;
+
   font-size: 1.5rem;
+
   color: #88f7ff;
+
   transition: transform var(--transition-base);
+
   text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff;
 }
 
+
 .category-card:hover .arrow {
   transform: translateX(4px);
+
   color: #ffffff;
+
   text-shadow:
     0 0 15px #fff,
     0 0 25px #00ffff,
     0 0 40px #00c8ff;
 }
 
+
 .category-card:hover {
-  box-shadow: 0 0 40px rgba(0, 240, 255, 0.6);
-  border-color: rgba(0, 240, 255, 0.9);
+  box-shadow:
+    0 0 40px rgba(0, 240, 255, 0.6);
+
+  border-color:
+    rgba(0, 240, 255, 0.9);
 }
+
 
 /* ============================================
    フィーチャー展示 セクション
@@ -549,111 +885,173 @@
   margin-bottom: var(--spacing-3xl);
 }
 
+
 .featured-header {
   display: flex;
+
   justify-content: space-between;
+
   align-items: flex-end;
+
   margin-bottom: var(--spacing-2xl);
 }
+
 
 .featured-header .section-title {
   margin-bottom: 0;
 }
 
+
 .view-all {
   color: #88f7ff;
+
   font-size: var(--font-size-sm);
+
   transition: all var(--transition-base);
+
   text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff;
+
   text-decoration: none;
 }
 
+
 .view-all:hover {
   gap: var(--spacing-sm);
+
   color: #ffffff;
+
   text-shadow:
     0 0 15px #fff,
     0 0 25px #00ffff,
     0 0 40px #00c8ff;
 }
 
+
 .featured-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+
+  grid-template-columns:
+    repeat(auto-fill, minmax(280px, 1fr));
+
   gap: var(--spacing-xl);
 }
 
+
 .featured-card {
   position: relative;
+
   height: 350px;
+
   border-radius: 12px;
+
   overflow: hidden;
+
   cursor: pointer;
+
   transition: all var(--transition-base);
+
   border: 2px solid rgba(0, 240, 255, 0.4);
+
+  pointer-events: auto;
 }
+
 
 .featured-card img {
   width: 100%;
+
   height: 100%;
+
   object-fit: cover;
+
   transition: transform var(--transition-base);
 }
+
 
 .featured-card:hover img {
   transform: scale(1.05);
 }
 
+
 .featured-info {
   position: absolute;
+
   bottom: 0;
+
   left: 0;
+
   width: 100%;
+
   background: linear-gradient(
     to top,
     rgba(10, 10, 26, 0.98),
     transparent
   );
-  padding: var(--spacing-xl) var(--spacing-md) var(--spacing-md);
+
+  padding:
+    var(--spacing-xl)
+    var(--spacing-md)
+    var(--spacing-md);
+
   z-index: 2;
+
+  pointer-events: none;
 }
+
 
 .featured-info h3 {
   font-size: var(--font-size-base);
+
   margin-bottom: var(--spacing-xs);
+
   color: #ffffff;
+
   text-shadow:
     0 0 10px #fff,
     0 0 20px #00f0ff,
     0 0 40px #00f0ff;
 }
 
+
 .featured-info .artist {
   font-size: var(--font-size-sm);
+
   color: #88f7ff;
+
   margin-bottom: var(--spacing-md);
+
   text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff;
 }
+
 
 .meta {
   display: flex;
+
   gap: var(--spacing-md);
+
   font-size: var(--font-size-xs);
+
   color: #88f7ff;
+
   text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff;
 }
 
+
 .featured-card:hover {
-  box-shadow: 0 0 40px rgba(0, 240, 255, 0.6);
-  border-color: rgba(0, 240, 255, 0.9);
+  box-shadow:
+    0 0 40px rgba(0, 240, 255, 0.6);
+
+  border-color:
+    rgba(0, 240, 255, 0.9);
+
   transform: translateY(-4px);
 }
+
 
 /* ============================================
    CTA セクション
@@ -661,20 +1059,32 @@
 
 .cta-section {
   text-align: center;
+
   padding: var(--spacing-3xl);
+
   background: linear-gradient(
     135deg,
     rgba(0, 102, 255, 0.1),
     rgba(0, 255, 136, 0.1)
   );
+
   border: 2px solid rgba(0, 240, 255, 0.4);
+
   border-radius: 12px;
+
   margin-bottom: var(--spacing-3xl);
+
+  position: relative;
+
+  z-index: 10;
 }
+
 
 .cta-section h2 {
   margin-bottom: var(--spacing-md);
+
   color: #ffffff;
+
   text-shadow:
     0 0 10px #fff,
     0 0 20px #00f0ff,
@@ -682,66 +1092,105 @@
     0 0 60px #00aaff;
 }
 
+
 .cta-section p {
   margin-bottom: var(--spacing-lg);
+
   color: #88f7ff;
+
   text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff;
 }
 
+
 .cta-button {
-  padding: var(--spacing-md) var(--spacing-2xl);
+  position: relative;
+  z-index: 20;
+
+  padding:
+    var(--spacing-md)
+    var(--spacing-2xl);
+
   color: #ffffff;
+
   text-shadow:
     0 0 10px #fff,
     0 0 20px #00f0ff;
+
   transition: all var(--transition-base);
+
   background: linear-gradient(
     135deg,
     rgba(0, 240, 255, 0.2),
     rgba(0, 170, 255, 0.1)
   );
+
   border: 2px solid rgba(0, 240, 255, 0.5);
+
   border-radius: 30px;
+
   cursor: pointer;
+
   font-family: inherit;
+
+  pointer-events: auto;
 }
+
 
 .cta-button:hover {
   color: #ffffff;
+
   text-shadow:
     0 0 15px #fff,
     0 0 30px #00f0ff;
-  border-color: rgba(0, 240, 255, 0.9);
-  box-shadow: 0 0 40px rgba(0, 240, 255, 0.5);
+
+  border-color:
+    rgba(0, 240, 255, 0.9);
+
+  box-shadow:
+    0 0 40px rgba(0, 240, 255, 0.5);
 }
+
 
 /* ============================================
    フッター
    ============================================ */
 
 .top-footer {
+  position: relative;
+
+  z-index: 10;
+
   text-align: center;
+
   padding: var(--spacing-lg);
+
   color: #88f7ff;
+
   font-size: var(--font-size-sm);
+
   border-top: 1px solid rgba(0, 240, 255, 0.3);
+
   background: rgba(10, 10, 26, 0.5);
+
   text-shadow:
     0 0 8px #00ffff,
     0 0 16px #00c8ff;
 }
 
+
 .top-footer span {
   display: inline-block;
 }
+
 
 /* ============================================
    レスポンシブ
    ============================================ */
 
 @media (max-width: 1024px) {
+
   .carousel-btn.prev {
     left: -40px;
   }
@@ -756,14 +1205,19 @@
 
   .featured-header {
     flex-direction: column;
+
     align-items: flex-start;
+
     gap: var(--spacing-md);
   }
 }
 
+
 @media (max-width: 768px) {
+
   .top-header-content {
     flex-direction: column;
+
     gap: var(--spacing-md);
   }
 
@@ -777,7 +1231,9 @@
 
   .coming-soon {
     font-size: 0.65rem;
+
     padding: 0.4rem 0.7rem;
+
     letter-spacing: 0.14em;
   }
 
@@ -795,6 +1251,7 @@
 
   .countries-grid {
     padding: 0;
+
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -803,7 +1260,8 @@
   }
 
   .featured-grid {
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    grid-template-columns:
+      repeat(auto-fill, minmax(150px, 1fr));
   }
 
   .cta-section {
@@ -811,11 +1269,15 @@
   }
 
   .top-content {
-    padding: var(--spacing-2xl) var(--spacing-md);
+    padding:
+      var(--spacing-2xl)
+      var(--spacing-md);
   }
 }
 
+
 @media (max-width: 480px) {
+
   .hero-logo {
     font-size: 2rem;
   }
@@ -846,14 +1308,9 @@
 
   .coming-soon {
     font-size: 0.6rem;
+
     padding: 0.35rem 0.6rem;
+
     letter-spacing: 0.12em;
   }
-}
-.region-card .coming-soon {
-  background: red !important;
-  color: yellow !important;
-  border: 10px solid blue !important;
-  font-size: 40px !important;
-  padding: 30px !important;
 }

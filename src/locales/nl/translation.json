@@ -1,0 +1,169 @@
+{
+  "header": {
+    "navigation": "Hoofdnavigatie",
+    "explore": "Tentoonstellingen ontdekken",
+    "notice": "Berichten",
+    "menu": "Menu",
+    "login": "Inloggen",
+    "register": "Registreren",
+    "logout": "Uitloggen",
+    "noNotices": "Er zijn geen nieuwe berichten.",
+    "menuExplore": "Ontdek per land of regio",
+    "menuFeatured": "Uitgelichte tentoonstellingen",
+    "language": "Taal"
+  },
+  "hero": {
+    "titleBefore": "Fotografie wordt ",
+    "titleEmphasis": "ruimte",
+    "titleAfter": ".",
+    "subtitle": "Ontdek fototentoonstellingen van over de hele wereld."
+  },
+  "countries": {
+    "japan": "Japan",
+    "usa": "Verenigde Staten",
+    "uk": "Verenigd Koninkrijk",
+    "germany": "Duitsland",
+    "australia": "Australië",
+    "france": "Frankrijk",
+    "italy": "Italië",
+    "netherlands": "Nederland"
+  },
+  "countryPage": {
+    "title": "Ontdek per land of regio",
+    "descriptions": {
+      "japan": "Vier seizoenen en een veelzijdige fotocultuur",
+      "usa": "Uitgestrekte landschappen en diverse stadsculturen",
+      "uk": "Historische straten en hedendaagse fotocultuur",
+      "germany": "Landschappen vol architectuur en cultuur",
+      "australia": "Indrukwekkende natuur en kustlandschappen",
+      "france": "Landschappen waar kunst en dagelijks leven samenkomen",
+      "italy": "Historische architectuur en warm licht",
+      "netherlands": "Grachten en karakteristieke stadsgezichten"
+    }
+  },
+  "regions": {
+    "kicker": "ONTDEK PER LAND / REGIO",
+    "title": "Ontdek per land of regio",
+    "worldTitle": "WERELD / INTERNATIONAAL",
+    "worldExplore": "Ontdek tentoonstellingen wereldwijd"
+  },
+  "discover": {
+    "kicker": "TENTOONSTELLINGEN ONTDEKKEN",
+    "title": "Ontdek tentoonstellingen",
+    "galleryType": "Op locatie",
+    "galleryDescription": "Traditionele fototentoonstellingen\nin musea en galerieën",
+    "dreamType": "Meeslepend",
+    "dreamDescription": "Meeslepende tentoonstellingen van\nlicht, ruimte en geluid"
+  },
+  "categories": {
+    "gallery": "Galerie",
+    "dream": "Droom",
+    "reality": "Op locatie",
+    "immersive": "Meeslepend",
+    "pageTitle": "Kies een tentoonstellingsvorm",
+    "galleryDescription": "Traditionele fototentoonstellingen zoals in musea en galerieën. Bekijk elk detail in alle rust.",
+    "dreamDescription": "Dromerige, meeslepende tentoonstellingen waarin licht, ruimte en geluid je midden in het werk brengen.",
+    "select": "Selecteren"
+  },
+  "featured": {
+    "kicker": "UITGELICHTE TENTOONSTELLINGEN",
+    "title": "Uitgelichte tentoonstellingen",
+    "viewAll": "Alles bekijken →"
+  },
+  "exhibitions": {
+    "location": "Locatie",
+    "views": "Weergaven",
+    "minutes": "min"
+  },
+  "create": {
+    "title": "Deel je fototentoonstelling met de wereld.",
+    "description": "Maak met 8M je eigen 3D-fototentoonstelling.",
+    "button": "Tentoonstelling maken"
+  },
+  "footer": {
+    "tagline": "Een foto, een oneindig moment."
+  },
+  "common": {
+    "back": "Terug",
+    "top": "Home",
+    "close": "Sluiten",
+    "open": "Openen",
+    "loading": "Laden…",
+    "comingSoon": "BINNENKORT",
+    "exhibitionNotFound": "Tentoonstelling niet gevonden",
+    "boothNotFound": "3D-ruimte niet gevonden",
+    "location": "Locatie",
+    "views": "Weergaven",
+    "minutes": "min",
+    "country": "Land",
+    "artist": "Kunstenaar",
+    "category": "Type",
+    "viewingTime": "Bezoekduur"
+  },
+  "exhibitionList": {
+    "title": "Tentoonstellingen · {{country}} · {{category}}",
+    "empty": "Er zijn nog geen tentoonstellingen voor deze selectie.",
+    "back": "Terug"
+  },
+  "detail": {
+    "title": "Tentoonstellingsdetails",
+    "notFound": "Tentoonstelling niet gevonden",
+    "top": "Terug naar home",
+    "back": "Terug",
+    "artist": "Kunstenaar",
+    "location": "Locatie",
+    "category": "Type",
+    "country": "Land",
+    "viewingTime": "Bezoekduur",
+    "views": "Weergaven",
+    "about": "Over deze tentoonstelling",
+    "aboutEnglish": "Over deze tentoonstelling (Engels)",
+    "enterBooth": "Bekijk de 3D-ruimte →"
+  },
+  "booth": {
+    "notFound": "3D-ruimte niet gevonden",
+    "top": "Terug naar home",
+    "exit": "Afsluiten",
+    "detailBack": "Terug naar details",
+    "location": "Locatie",
+    "viewingTime": "Bezoekduur",
+    "imageAlt": "Moment {{index}}"
+  },
+  "auth": {
+    "registerTitle": "Word lid van 8M",
+    "registerSubtitle": "Maak een account aan en ontdek de tentoonstellingen",
+    "email": "E-mailadres",
+    "emailPlaceholder": "jij@voorbeeld.nl",
+    "username": "Gebruikersnaam",
+    "usernamePlaceholder": "Je weergavenaam",
+    "password": "Wachtwoord",
+    "confirmPassword": "Wachtwoord bevestigen",
+    "createAccount": "Account aanmaken",
+    "creatingAccount": "Account wordt aangemaakt…",
+    "alreadyAccount": "Heb je al een account?",
+    "logIn": "Inloggen",
+    "welcomeBack": "Welkom terug",
+    "signInSubtitle": "Log in op je account",
+    "signIn": "Inloggen",
+    "signingIn": "Bezig met inloggen…",
+    "noAccount": "Heb je nog geen account?",
+    "createOne": "Account aanmaken",
+    "backHome": "Terug naar home",
+    "registrationSuccess": "Registratie geslaagd! Log in met je accountgegevens.",
+    "emailRequired": "E-mailadres is verplicht",
+    "emailInvalid": "Vul een geldig e-mailadres in",
+    "usernameRequired": "Gebruikersnaam is verplicht",
+    "usernameMin": "De gebruikersnaam moet minimaal 3 tekens bevatten",
+    "passwordRequired": "Wachtwoord is verplicht",
+    "passwordMin": "Het wachtwoord moet minimaal 6 tekens bevatten",
+    "passwordMismatch": "De wachtwoorden komen niet overeen"
+  },
+  "language": {
+    "ja": "日本語",
+    "en": "English",
+    "fr": "Français",
+    "de": "Deutsch",
+    "it": "Italiano",
+    "nl": "Nederlands"
+  }
+}

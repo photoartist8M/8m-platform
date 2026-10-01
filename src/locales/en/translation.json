@@ -1,0 +1,169 @@
+{
+  "header": {
+    "navigation": "Main navigation",
+    "explore": "Explore exhibitions",
+    "notice": "Notices",
+    "menu": "Menu",
+    "login": "Login",
+    "register": "Sign up",
+    "logout": "Log out",
+    "noNotices": "There are no new notices.",
+    "menuExplore": "Explore by country or region",
+    "menuFeatured": "Featured exhibitions",
+    "language": "Language"
+  },
+  "hero": {
+    "titleBefore": "Photography becomes ",
+    "titleEmphasis": "space",
+    "titleAfter": ".",
+    "subtitle": "Experience photo exhibitions from around the world."
+  },
+  "countries": {
+    "japan": "Japan",
+    "usa": "USA",
+    "uk": "United Kingdom",
+    "germany": "Germany",
+    "australia": "Australia",
+    "france": "France",
+    "italy": "Italy",
+    "netherlands": "Netherlands"
+  },
+  "regions": {
+    "kicker": "EXPLORE BY COUNTRY / REGION",
+    "title": "Explore by country or region",
+    "worldTitle": "WORLD / INTERNATIONAL",
+    "worldExplore": "Explore exhibitions worldwide"
+  },
+  "discover": {
+    "kicker": "EXPLORE EXHIBITIONS",
+    "title": "Discover exhibitions",
+    "galleryType": "In-person",
+    "galleryDescription": "Traditional photography exhibitions\nin museums and galleries",
+    "dreamType": "Immersive",
+    "dreamDescription": "Immersive exhibitions woven from\nlight, space, and sound"
+  },
+  "featured": {
+    "kicker": "FEATURED EXHIBITIONS",
+    "title": "Featured exhibitions",
+    "viewAll": "View all →"
+  },
+  "exhibitions": {
+    "location": "Location",
+    "views": "Views",
+    "minutes": "min"
+  },
+  "create": {
+    "title": "Bring your photo exhibition to the world.",
+    "description": "Create your own 3D photo exhibition with 8M.",
+    "button": "Create an exhibition"
+  },
+  "footer": {
+    "tagline": "A photograph, an infinite moment."
+  },
+  "countryPage": {
+    "title": "Explore by country or region",
+    "descriptions": {
+      "japan": "Four seasons and a diverse photography culture",
+      "usa": "Vast landscapes and diverse urban cultures",
+      "uk": "Historic streets and contemporary photography",
+      "germany": "Landscapes shaped by architecture and culture",
+      "australia": "Expansive nature and coastal scenery",
+      "france": "Landscapes where art meets everyday life",
+      "italy": "Historic architecture and beautiful light",
+      "netherlands": "Canals and distinctive cityscapes"
+    }
+  },
+  "categories": {
+    "gallery": "Gallery",
+    "dream": "Dream",
+    "reality": "In-person",
+    "immersive": "Immersive",
+    "pageTitle": "Choose an exhibition type",
+    "galleryDescription": "Traditional photo exhibitions like those in museums and galleries. Take your time exploring every detail in a calm setting.",
+    "dreamDescription": "Immersive, dreamlike exhibitions where light, space, and sound draw you into the world of each artwork.",
+    "select": "Select"
+  },
+  "common": {
+    "back": "Back",
+    "top": "Home",
+    "close": "Close",
+    "open": "Open",
+    "loading": "Loading…",
+    "comingSoon": "COMING SOON",
+    "exhibitionNotFound": "Exhibition not found",
+    "boothNotFound": "3D booth not found",
+    "location": "Location",
+    "views": "Views",
+    "minutes": "min",
+    "country": "Country",
+    "artist": "Artist",
+    "category": "Type",
+    "viewingTime": "Viewing time"
+  },
+  "exhibitionList": {
+    "title": "{{category}} · {{country}}",
+    "empty": "There are no exhibitions for this selection yet.",
+    "back": "Back"
+  },
+  "detail": {
+    "title": "Exhibition details",
+    "notFound": "Exhibition not found",
+    "top": "Back to home",
+    "back": "Back",
+    "artist": "Artist",
+    "location": "Location",
+    "category": "Type",
+    "country": "Country",
+    "viewingTime": "Viewing time",
+    "views": "Views",
+    "about": "About",
+    "aboutEnglish": "About",
+    "enterBooth": "Enter the 3D booth →"
+  },
+  "booth": {
+    "notFound": "3D booth not found",
+    "top": "Back to home",
+    "exit": "Exit",
+    "detailBack": "Back to details",
+    "location": "Location",
+    "viewingTime": "Viewing time",
+    "imageAlt": "Moment {{index}}"
+  },
+  "auth": {
+    "registerTitle": "Join 8M",
+    "registerSubtitle": "Create your account to start exploring",
+    "email": "Email Address",
+    "emailPlaceholder": "you@example.com",
+    "username": "Username",
+    "usernamePlaceholder": "Your display name",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "createAccount": "Create Account",
+    "creatingAccount": "Creating Account…",
+    "alreadyAccount": "Already have an account?",
+    "logIn": "Log in",
+    "welcomeBack": "Welcome Back",
+    "signInSubtitle": "Sign in to your account",
+    "signIn": "Sign In",
+    "signingIn": "Signing in…",
+    "noAccount": "Don't have an account?",
+    "createOne": "Create one",
+    "backHome": "Back to home",
+    "registrationSuccess": "Registration successful! Please log in with your credentials.",
+    "emailRequired": "Email is required",
+    "emailInvalid": "Please enter a valid email address",
+    "usernameRequired": "Username is required",
+    "usernameMin": "Username must be at least 3 characters",
+    "passwordRequired": "Password is required",
+    "passwordMin": "Password must be at least 6 characters",
+    "passwordMismatch": "Passwords do not match"
+  },
+  "language": {
+    "ja": "日本語",
+    "en": "English",
+    "fr": "Français",
+    "de": "Deutsch",
+    "it": "Italiano",
+    "nl": "Nederlands"
+  }
+}

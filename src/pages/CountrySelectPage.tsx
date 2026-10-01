@@ -1,9 +1,11 @@
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { mockCountries } from '../data/mockData'
 import '../styles/pages/countrySelectPage.css'
 
 export default function CountrySelectPage() {
   const navigate = useNavigate()
+  const { t } = useTranslation()
 
   const handleCountryClick = (countryId: string) => {
     navigate(`/country/${countryId}/category`)
@@ -22,9 +24,9 @@ export default function CountrySelectPage() {
 
       <header className="page-header">
         <button className="back-btn" onClick={handleBack}>
-          ← 戻る
+          ← {t('common.back')}
         </button>
-        <h1>国・地域から探す</h1>
+        <h1>{t('countryPage.title')}</h1>
         <div className="spacer"></div>
       </header>
 
@@ -37,13 +39,13 @@ export default function CountrySelectPage() {
               onClick={() => handleCountryClick(country.id)}
             >
               <div className="country-image-wrapper">
-                <img src={country.image} alt={country.name} />
+                <img src={country.image} alt={t(`countries.${country.id.toLowerCase()}`)} />
                 <div className="country-overlay"></div>
               </div>
               <div className="country-details">
-                <h2>{country.name}</h2>
+                <h2>{t(`countries.${country.id.toLowerCase()}`)}</h2>
                 <p className="country-name-en">{country.nameEn}</p>
-                <p className="country-description">{country.description}</p>
+                <p className="country-description">{t(`countryPage.descriptions.${country.id.toLowerCase()}`)}</p>
               </div>
             </div>
           ))}
