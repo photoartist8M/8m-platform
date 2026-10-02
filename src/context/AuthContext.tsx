@@ -6,10 +6,11 @@ export type AuthContextType = {
   user: User | null
   loading: boolean
   error: string | null
-  register: (email: string, password: string, username: string) => Promise<void>
+  register: (email: string, password: string, profileName: string) => Promise<void>
   login: (email: string, password: string) => Promise<void>
   logout: () => Promise<void>
   clearError: () => void
+  refetchUser: () => Promise<void>
 }
 
 export const AuthContext = createContext<AuthContextType | undefined>(undefined)
@@ -28,15 +29,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       data: { subscription },
     } = supabase.auth.onAuthStateChange(async (_event, session) => {
       if (session?.user) {
-        // ログイン状態
-        const userData: User = {
-          id: session.user.id,
-          email: session.user.email || '',
-          username: session.user.user_metadata?.username,
-          profileImage: session.user.user_metadata?.profileImage,
-          bio: session.user.user_metadata?.bio,
-        }
-        setUser(userData)
+        // ログイン状態：public.users から取得
+        await fetchUserProfile(session.user.id)
       } else {
         // ログアウト状態
         setUser(null)
@@ -50,6 +44,36 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, [])
 
+  // public.users からプロフィール情報を取得
+  const fetchUserProfile = async (userId: string) => {
+    try {
+      const { data, error: fetchError } = await supabase
+        .from('users')
+        .select('*')
+        .eq('id', userId)
+        .single()
+
+      if (fetchError) {
+        console.error('Error fetching user profile:', fetchError)
+        // プロフィールが存在しない場合は基本情報のみセット
+        const session = await supabase.auth.getSession()
+        if (session.data.session?.user) {
+          setUser({
+            id: userId,
+            email: session.data.session.user.email || '',
+          })
+        }
+        return
+      }
+
+      if (data) {
+        setUser(data as User)
+      }
+    } catch (err) {
+      console.error('Error in fetchUserProfile:', err)
+    }
+  }
+
   // セッション確認
   const checkAuth = async () => {
     try {
@@ -58,14 +82,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       } = await supabase.auth.getSession()
 
       if (session?.user) {
-        const userData: User = {
-          id: session.user.id,
-          email: session.user.email || '',
-          username: session.user.user_metadata?.username,
-          profileImage: session.user.user_metadata?.profileImage,
-          bio: session.user.user_metadata?.bio,
-        }
-        setUser(userData)
+        await fetchUserProfile(session.user.id)
       }
     } catch (err) {
       console.error('Session check error:', err)
@@ -75,20 +92,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   // ユーザー登録
-  const register = async (email: string, password: string, username: string) => {
+  const register = async (
+    email: string,
+    password: string,
+    profileName: string
+  ) => {
     setError(null)
     setLoading(true)
 
     try {
-      // Supabase Auth で登録
+      // Step 1: Supabase Auth で登録
       const { data, error: signUpError } = await supabase.auth.signUp({
         email,
         password,
-        options: {
-          data: {
-            username,
-          },
-        },
       })
 
       if (signUpError) {
@@ -96,27 +112,33 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
 
       if (data.user) {
-        // users テーブルに記録（オプション）
+        // Step 2: public.users テーブルに記録
         const { error: insertError } = await supabase.from('users').insert([
           {
             id: data.user.id,
             email: data.user.email,
-            username: username,
-            emailVerified: false,
-            isActive: true,
-            createdAt: new Date().toISOString(),
+            profile_name: profileName,
+            avatar_url: null,
+            bio: null,
+            status: 'active',
+            tier: 'free',
           },
         ])
 
-        if (insertError && insertError.code !== 'PGRST116') {
-          // PGRST116 = 既に存在
-          console.warn('Insert user record error:', insertError)
+        if (insertError) {
+          console.error('Insert user record error:', insertError)
+          throw new Error(`Failed to create user profile: ${insertError.message}`)
         }
 
+        // Step 3: プロフィール情報を state にセット
         setUser({
           id: data.user.id,
           email: data.user.email || '',
-          username: username,
+          profile_name: profileName,
+          avatar_url: null,
+          bio: null,
+          status: 'active',
+          tier: 'free',
         })
       }
     } catch (err) {
@@ -144,13 +166,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
 
       if (data.user) {
-        setUser({
-          id: data.user.id,
-          email: data.user.email || '',
-          username: data.user.user_metadata?.username,
-          profileImage: data.user.user_metadata?.profileImage,
-          bio: data.user.user_metadata?.bio,
-        })
+        await fetchUserProfile(data.user.id)
       }
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Login failed'
@@ -186,6 +202,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // エラークリア
   const clearError = () => setError(null)
 
+  // ユーザー情報を再取得（プロフィール編集後など）
+  const refetchUser = async () => {
+    const session = await supabase.auth.getSession()
+    if (session.data.session?.user) {
+      await fetchUserProfile(session.data.session.user.id)
+    }
+  }
+
   const value: AuthContextType = {
     user,
     loading,
@@ -194,6 +218,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     login,
     logout,
     clearError,
+    refetchUser,
   }
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

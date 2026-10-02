@@ -11,7 +11,7 @@ export default function RegisterPage() {
 
   const [formData, setFormData] = useState({
     email: '',
-    username: '',
+    profileName: '',
     password: '',
     confirmPassword: '',
   })
@@ -46,15 +46,15 @@ export default function RegisterPage() {
       return
     }
 
-    if (!formData.username.trim()) {
-      setValidationError(t('auth.usernameRequired'))
-      return
-    }
+if (!formData.profileName.trim()) {
+  setValidationError('Profile name is required')
+  return
+}
 
-    if (formData.username.length < 3) {
-      setValidationError(t('auth.usernameMin'))
-      return
-    }
+if (formData.profileName.length < 3) {
+  setValidationError('Profile name must be at least 3 characters')
+  return
+}
 
     if (!formData.password) {
       setValidationError(t('auth.passwordRequired'))
@@ -74,7 +74,7 @@ export default function RegisterPage() {
     setIsLoading(true)
 
     try {
-      await register(formData.email, formData.password, formData.username)
+   await register(formData.email, formData.password, formData.profileName)
       // 登録成功後、ログインページへリダイレクト
       navigate('/login', {
         state: {
@@ -122,21 +122,21 @@ export default function RegisterPage() {
           </div>
 
           {/* Username Input */}
-          <div className="form-group">
-            <label htmlFor="username" className="form-label">
-              {t('auth.username')}
-            </label>
-            <input
-              id="username"
-              type="text"
-              name="username"
-              value={formData.username}
-              onChange={handleChange}
-              placeholder={t('auth.usernamePlaceholder')}
-              className="form-input"
-              disabled={isLoading}
-            />
-          </div>
+<div className="form-group">
+  <label htmlFor="profileName" className="form-label">
+    Profile Name
+  </label>
+  <input
+    id="profileName"
+    type="text"
+    name="profileName"
+    value={formData.profileName}
+    onChange={handleChange}
+    placeholder="Your display name"
+    className="form-input"
+    disabled={isLoading}
+  />
+</div>
 
           {/* Password Input */}
           <div className="form-group">

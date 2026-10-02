@@ -543,7 +543,7 @@ export default function TopPage() {
 
             {user ? (
               <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-                <span style={{ ...neonStyles.button, fontSize: '0.9rem' }}>👤 {user.username || user.email}</span>
+             <span style={{ ...neonStyles.button, fontSize: '0.9rem' }}>👤 {user.profile_name || user.email}</span>
                 <button 
                   onClick={handleLogout}
                   style={{
