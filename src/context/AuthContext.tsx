@@ -102,7 +102,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     try {
       // Step 1: Supabase Auth で登録
-      const { data, error: signUpError } = await supabase.auth.signUp({
+      const { data: signUpData, error: signUpError } = await supabase.auth.signUp({
         email,
         password,
       })
@@ -111,35 +111,49 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         throw new Error(signUpError.message)
       }
 
-      if (data.user) {
-        // Step 2: public.users テーブルに記録
-        const { error: insertError } = await supabase.from('users').insert([
-          {
-            id: data.user.id,
-            email: data.user.email,
+      if (signUpData.user) {
+        // Step 2: 登録直後にログイン（セッション確立）
+        const { data: signInData, error: signInError } = await supabase.auth.signInWithPassword({
+          email,
+          password,
+        })
+
+        if (signInError) {
+          throw new Error(`Signup successful but auto-login failed. Please log in manually: ${signInError.message}`)
+        }
+
+        if (signInData.session) {
+          // Step 3: public.users テーブルに記録（セッション確立済み）
+          const { error: insertError } = await supabase.from('users').insert([
+            {
+              id: signUpData.user.id,
+              email: signUpData.user.email,
+              profile_name: profileName,
+              avatar_url: null,
+              bio: null,
+              status: 'active',
+              tier: 'free',
+            },
+          ])
+
+          if (insertError) {
+            console.error('Insert user record error:', insertError)
+            throw new Error(
+              `Failed to create user profile: ${insertError.message}`
+            )
+          }
+
+          // Step 4: プロフィール情報を state にセット
+          setUser({
+            id: signUpData.user.id,
+            email: signUpData.user.email || '',
             profile_name: profileName,
             avatar_url: null,
             bio: null,
             status: 'active',
             tier: 'free',
-          },
-        ])
-
-        if (insertError) {
-          console.error('Insert user record error:', insertError)
-          throw new Error(`Failed to create user profile: ${insertError.message}`)
+          })
         }
-
-        // Step 3: プロフィール情報を state にセット
-        setUser({
-          id: data.user.id,
-          email: data.user.email || '',
-          profile_name: profileName,
-          avatar_url: null,
-          bio: null,
-          status: 'active',
-          tier: 'free',
-        })
       }
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Registration failed'
