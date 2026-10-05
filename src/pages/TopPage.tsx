@@ -112,7 +112,7 @@ export default function TopPage() {
   const navigate = useNavigate()
   const { t, i18n } = useTranslation()
   const { user, logout } = useAuth()
-  const [activeCountry, setActiveCountry] = useState('JAPAN')
+ const [activeCountry, setActiveCountry] = useState('USA')
   const [menuOpen, setMenuOpen] = useState(false)
   const [noticeOpen, setNoticeOpen] = useState(false)
   const resolvedLanguage = i18n.resolvedLanguage?.split('-')[0]
@@ -404,8 +404,8 @@ export default function TopPage() {
     countryOutlineGroupRef.current = countryOutlineGroup
     scene.add(countryOutlineGroup)
 
-    rotateEarthTo(35.6762, 139.6503, 0)
-    updateCountryOutline('JAPAN')
+rotateEarthTo(37.0902, -95.7129, 0)
+updateCountryOutline('USA')
 
     let animationFrameId: number
     const animate = () => {
@@ -468,15 +468,19 @@ export default function TopPage() {
     }
   }
 
-  const handleCountryCardSelect = (countryId: string) => {
-    setActiveCountry(countryId)
-    const coords = COUNTRY_COORDS[countryId]
-    if (coords) {
-      rotateEarthTo(coords.lat, coords.lng)
-      updateCountryOutline(countryId)
-    }
+const handleCountryCardSelect = (countryId: string) => {
+  setActiveCountry(countryId)
+  const coords = COUNTRY_COORDS[countryId]
+  if (coords) {
+    rotateEarthTo(coords.lat, coords.lng)
+    updateCountryOutline(countryId)
+    
+    // 地球の回転完了後にカテゴリ選択ページへ遷移
+    setTimeout(() => {
+      navigate(`/country/${countryId}/category`)
+    }, 1800)  // rotateEarthTo の duration と同じ
   }
-
+}
   const handleCountrySelect = () => navigate('/country')
   const handleExhibitionClick = (exhibitionId: string) => navigate(`/exhibition/${exhibitionId}`)
 

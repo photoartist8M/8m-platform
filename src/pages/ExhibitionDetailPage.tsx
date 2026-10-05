@@ -1,14 +1,37 @@
 import { useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { getExhibitionById } from '../data/mockData'
+import { useState, useEffect } from 'react'
+import { fetchExhibitionById } from '../lib/supabase'
+import type { Exhibition } from '../types'
 import '../styles/pages/exhibitionDetailPage.css'
 
 export default function ExhibitionDetailPage() {
   const navigate = useNavigate()
   const { t } = useTranslation()
   const { exhibitionId } = useParams<{ exhibitionId: string }>()
+  const [exhibition, setExhibition] = useState<Exhibition | null>(null)
+  const [loading, setLoading] = useState(true)
 
-  const exhibition = getExhibitionById(exhibitionId!)
+  useEffect(() => {
+    const loadExhibition = async () => {
+      if (!exhibitionId) return
+
+      setLoading(true)
+      const data = await fetchExhibitionById(exhibitionId)
+      setExhibition(data)
+      setLoading(false)
+    }
+
+    loadExhibition()
+  }, [exhibitionId])
+
+  if (loading) {
+    return (
+      <div className="exhibition-detail-page">
+        <div className="loading">読み込み中...</div>
+      </div>
+    )
+  }
 
   if (!exhibition) {
     return (
@@ -82,19 +105,25 @@ export default function ExhibitionDetailPage() {
             </div>
             <div className="meta-item">
               <span className="meta-label">{t('detail.category')}</span>
-              <span className="meta-value">{t(exhibition.category === 'Dream' ? 'categories.dream' : 'categories.gallery')}</span>
+              <span className="meta-value">
+                {t(exhibition.category === 'Dream' ? 'categories.dream' : 'categories.gallery')}
+              </span>
             </div>
             <div className="meta-item">
               <span className="meta-label">{t('detail.country')}</span>
-              <span className="meta-value">{t(`countries.${exhibition.country.toLowerCase()}`, { defaultValue: exhibition.country })}</span>
+              <span className="meta-value">
+                {t(`countries.${exhibition.country.toLowerCase()}`, { defaultValue: exhibition.country })}
+              </span>
             </div>
             <div className="meta-item">
               <span className="meta-label">{t('detail.viewingTime')}</span>
-              <span className="meta-value">{exhibition.viewingTime} {t('common.minutes')}</span>
+              <span className="meta-value">
+                {exhibition.viewingTime} {t('common.minutes')}
+              </span>
             </div>
             <div className="meta-item">
-              <span className="meta-label">{t('detail.views')}</span>
-              <span className="meta-value">{exhibition.viewCount}</span>
+              <span className="meta-label">❤️ {t('detail.likes')}</span>
+              <span className="meta-value">{exhibition.likeCount}</span>
             </div>
           </div>
 
