@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
-import '../styles/pages/profilePage.css'
+import './profilePage.css'
 
 export default function ProfilePage() {
   const navigate = useNavigate()

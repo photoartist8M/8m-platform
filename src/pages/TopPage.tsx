@@ -542,24 +542,39 @@ export default function TopPage() {
             </label>
 
             {user ? (
-              <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-             <span style={{ ...neonStyles.button, fontSize: '0.9rem' }}>👤 {user.profile_name || user.email}</span>
-                <button 
-                  onClick={handleLogout}
-                  style={{
-                    padding: '0.5rem 1rem',
-                    background: 'linear-gradient(135deg, #00d9ff, #00ffff)',
-                    color: '#000',
-                    border: 'none',
-                    borderRadius: '4px',
-                    cursor: 'pointer',
-                    fontSize: '0.9rem',
-                    fontWeight: '600',
-                  }}
-                >
-                  {t('header.logout')}
-                </button>
-              </div>
+<div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+  <button
+    onClick={() => navigate('/profile')}
+    style={{
+      background: 'transparent',
+      border: '1px solid #00d9ff',
+      color: '#00d9ff',
+      padding: '0.5rem 1rem',
+      borderRadius: '4px',
+      cursor: 'pointer',
+      fontSize: '0.9rem',
+      fontWeight: '500',
+      ...neonStyles.button,
+    }}
+  >
+    👤 {user.profile_name || user.email}
+  </button>
+  <button 
+    onClick={handleLogout}
+    style={{
+      padding: '0.5rem 1rem',
+      background: 'linear-gradient(135deg, #00d9ff, #00ffff)',
+      color: '#000',
+      border: 'none',
+      borderRadius: '4px',
+      cursor: 'pointer',
+      fontSize: '0.9rem',
+      fontWeight: '600',
+    }}
+  >
+    {t('header.logout')}
+  </button>
+</div>
             ) : (
               <div style={{ display: 'flex', gap: '1rem' }}>
                 <button 

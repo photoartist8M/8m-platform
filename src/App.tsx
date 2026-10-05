@@ -1,3 +1,5 @@
+import ProfilePage from './pages/ProfilePage'
+import ProfileEditPage from './pages/ProfileEditPage'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 
@@ -27,7 +29,8 @@ function App() {
           <Route path="/booth/:exhibitionId" element={<BoothPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/login" element={<LoginPage />} />
-
+          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/profile/edit" element={<ProfileEditPage />} />
           {/* Fallback */}
           <Route path="*" element={<TopPage />} />
         </Routes>

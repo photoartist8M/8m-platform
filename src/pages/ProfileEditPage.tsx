@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { supabase } from '../lib/supabase'
-import '../styles/pages/profileEditPage.css'
+import './profileEditPage.css'
 
 export default function ProfileEditPage() {
   const navigate = useNavigate()
