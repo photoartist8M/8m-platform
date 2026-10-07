@@ -1,0 +1,39 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "worker",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-10-01",
+	"compatibility_flags": [
+		"global_fetch_strictly_public"
+	],
+	"assets": {
+		"directory": "./public"
+	},
+	"observability": {
+		"enabled": true
+	},
+	"upload_source_maps": true,
+	
+	/**
+	 * R2 Bindings
+	 * Bind your R2 bucket to the Worker
+	 */
+	"r2_buckets": [
+		{
+			"binding": "R2_BUCKET",
+			"bucket_name": "8m-exhibitions"
+		}
+	],
+
+	/**
+	 * Environment Variables
+	 * Store non-sensitive configuration values
+	 */
+	"vars": {
+		"CLOUDFLARE_ACCOUNT_ID": "5587b51c8a367602558e2fc57ed71c8e"
+	}
+}

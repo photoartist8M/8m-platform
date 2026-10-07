@@ -733,7 +733,7 @@ const handleCountryCardSelect = (countryId: string) => {
                 </div>
                 <div className="card-meta" style={neonStyles.meta}>
                   <span>⌖ {t('exhibitions.location')}: {exhibition.location}</span>
-                  <span>◉ {t('exhibitions.views')}: {exhibition.viewCount}</span>
+                  <span>◉ {t('exhibitions.views')}: {exhibition.likeCount}</span>
                   <span>◷ {exhibition.viewingTime} {t('exhibitions.minutes')}</span>
                 </div>
               </button>

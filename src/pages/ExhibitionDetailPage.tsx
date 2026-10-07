@@ -122,7 +122,7 @@ export default function ExhibitionDetailPage() {
               </span>
             </div>
             <div className="meta-item">
-              <span className="meta-label">❤️ {t('detail.likes')}</span>
+              <span className="meta-label">♡ {t('detail.likes')}</span>
               <span className="meta-value">{exhibition.likeCount}</span>
             </div>
           </div>

@@ -1,14 +1,39 @@
 import { useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { getExhibitionById } from '../data/mockData'
+import { useState, useEffect } from 'react'
+import { fetchExhibitionById } from '../lib/supabase'
+import type { Exhibition } from '../types'
 import '../styles/pages/boothPage.css'
 
 export default function BoothPage() {
   const navigate = useNavigate()
   const { t } = useTranslation()
   const { exhibitionId } = useParams<{ exhibitionId: string }>()
+  const [exhibition, setExhibition] = useState<Exhibition | null>(null)
+  const [loading, setLoading] = useState(true)
 
-  const exhibition = getExhibitionById(exhibitionId!)
+  useEffect(() => {
+    const loadExhibition = async () => {
+      if (!exhibitionId) return
+
+      setLoading(true)
+      const data = await fetchExhibitionById(exhibitionId)
+      setExhibition(data)
+      setLoading(false)
+    }
+
+    loadExhibition()
+  }, [exhibitionId])
+
+  if (loading) {
+    return (
+      <div className="booth-page">
+        <div className="booth-not-found">
+          <p>読み込み中...</p>
+        </div>
+      </div>
+    )
+  }
 
   if (!exhibition) {
     return (
