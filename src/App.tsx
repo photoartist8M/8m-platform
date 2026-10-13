@@ -12,6 +12,7 @@ import ExhibitionDetailPage from './pages/ExhibitionDetailPage'
 import BoothPage from './pages/BoothPage'
 import RegisterPage from './pages/RegisterPage'
 import LoginPage from './pages/LoginPage'
+import CreateExhibitionPage from './styles/pages/CreateExhibitionPage'
 
 import './App.css'
 
@@ -31,6 +32,7 @@ function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/profile/edit" element={<ProfileEditPage />} />
+          <Route path="/create-exhibition" element={<CreateExhibitionPage />} />
           {/* Fallback */}
           <Route path="*" element={<TopPage />} />
         </Routes>

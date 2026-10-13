@@ -87,6 +87,13 @@ export default function ProfilePage() {
             {/* ボタン */}
             <div className="profile-actions">
               <button
+                className="primary-button create-button"
+                onClick={() => navigate('/create-exhibition')}
+              >
+                ✨ 展示を作成
+              </button>
+
+              <button
                 className="primary-button edit-button"
                 onClick={() => navigate('/profile/edit')}
               >
