@@ -213,7 +213,7 @@
 .btn-secondary {
   flex: 1;
   padding: 15px 30px;
-  font-size: 1rem;
+  font-size: 1.4rem;
   font-family: 'Playfair Display', serif;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -222,6 +222,7 @@
   cursor: pointer;
   transition: all 0.3s ease;
   font-weight: 600;
+  text-shadow: none;
 }
 
 .btn-primary {

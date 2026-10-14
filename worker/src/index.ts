@@ -42,6 +42,15 @@ export default {
           )
         }
 
+        const missingSecrets = (['R2_ACCESS_KEY_ID', 'R2_SECRET_ACCESS_KEY'] as const)
+          .filter((key) => !env[key]?.trim())
+        if (missingSecrets.length > 0) {
+          return new Response(
+            JSON.stringify({ error: `Missing Worker secrets: ${missingSecrets.join(', ')}` }),
+            { status: 500, headers: { 'Content-Type': 'application/json' } }
+          )
+        }
+
         // R2 クライアント初期化
         const s3Client = new S3Client({
           region: 'auto',

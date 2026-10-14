@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useState } from 'react'
 import { useAuth } from '../../hooks/useAuth'
 import { supabase } from '../../lib/supabase'
+import './createExhibitionPage.css'
 
 interface ExhibitionFormData {
   title: string
@@ -106,7 +107,8 @@ export default function CreateExhibitionPage() {
         })
 
         if (!presignedResponse.ok) {
-          throw new Error('Presigned URL 取得に失敗しました')
+          const responseBody = await presignedResponse.json() as { error?: string }
+          throw new Error(responseBody.error || 'Presigned URL 取得に失敗しました')
         }
 
         const { presignedUrl, fileKey } = await presignedResponse.json()
