@@ -59,6 +59,7 @@ export default {
             secretAccessKey: env.R2_SECRET_ACCESS_KEY,
           },
           endpoint: `https://${env.CLOUDFLARE_ACCOUNT_ID}.r2.cloudflarestorage.com`,
+          requestChecksumCalculation: 'WHEN_REQUIRED',
         })
 
         // ファイルキーを生成（タイムスタンプ + ランダム）

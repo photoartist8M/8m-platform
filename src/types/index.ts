@@ -7,11 +7,11 @@ export interface Exhibition {
   title: string
   titleEn: string
   artist: string
-  artistId: string  // ← 追加（user_id）
+  artistId: string
   country: Country
   category: Category
   location: string
-  likeCount: number  // ← viewCount → likeCount に変更
+  likeCount: number
   viewingTime: number
   thumbnailImage: string
   images: string[]
@@ -20,9 +20,10 @@ export interface Exhibition {
   boothType: BoothType
   featured?: boolean
   createdAt?: string
-  updatedAt?: string  // ← 追加
-  isPublic?: boolean  // ← 追加
+  updatedAt?: string
+  isPublic?: boolean
 }
+
 export interface CountryData {
   id: Country
   name: string
