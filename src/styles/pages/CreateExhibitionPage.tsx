@@ -125,7 +125,7 @@ export default function CreateExhibitionPage() {
         }
 
         // R2 の公開 URL を構築
-        const r2Url = `https://${presignedUrl.split('/').slice(2, 4).join('/')}.r2.cloudflarestorage.com/${fileKey}`
+       const r2Url = `${import.meta.env.VITE_R2_PUBLIC_BASE_URL}/${fileKey}`
         uploadedImages.push({ url: r2Url, filename: file.name })
       }
 
