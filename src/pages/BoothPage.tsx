@@ -1,9 +1,12 @@
 import { useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, lazy, Suspense } from 'react'
 import { fetchExhibitionById } from '../lib/supabase'
 import type { Exhibition } from '../types'
 import '../styles/pages/boothPage.css'
+
+// 3D 表示は Gallery のときだけ読み込む（TOP や一覧には three.js を含めない）
+const GalleryViewer = lazy(() => import('../three/gallery/GalleryViewer'))
 
 export default function BoothPage() {
   const navigate = useNavigate()
@@ -79,14 +82,9 @@ export default function BoothPage() {
         <main className="booth-content">
           {exhibition.boothType === 'gallery' ? (
             <div className="gallery-booth-content">
-              <div className="booth-gallery">
-                {exhibition.images.map((image, index) => (
-                  <div key={index} className="booth-artwork">
-                    <img src={image} alt={`${exhibition.title} ${index + 1}`} />
-                    <div className="artwork-frame"></div>
-                  </div>
-                ))}
-              </div>
+              <Suspense fallback={<div className="booth-not-found"><p>読み込み中...</p></div>}>
+                <GalleryViewer images={exhibition.images} />
+              </Suspense>
               <div className="gallery-info">
                 <h2>{exhibition.title}</h2>
                 <p className="artist-name">{exhibition.artist}</p>
