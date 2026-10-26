@@ -3,6 +3,9 @@ import { useTranslation } from 'react-i18next'
 import { useState } from 'react'
 import { useAuth } from '../../hooks/useAuth'
 import { supabase } from '../../lib/supabase'
+import GalleryViewer from '../../three/gallery/GalleryViewer'
+import GalleryLookPanel from '../../three/gallery/GalleryLookPanel'
+import { DEFAULT_LOOK, type GalleryLook } from '../../three/gallery/galleryLook'
 import './createExhibitionPage.css'
 
 interface ExhibitionFormData {
@@ -27,6 +30,9 @@ export default function CreateExhibitionPage() {
   const [previews, setPreviews] = useState<string[]>([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string>('')
+
+  // 空間の見た目（壁・額縁・マット・照明）。3Dプレビューに即時反映される
+  const [look, setLook] = useState<GalleryLook>(DEFAULT_LOOK)
 
   // ハンドラー: テキスト入力
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -71,7 +77,7 @@ export default function CreateExhibitionPage() {
   // ハンドラー: 展示作成
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    
+
     if (!user) {
       setError('ログインが必要です')
       return
@@ -125,7 +131,7 @@ export default function CreateExhibitionPage() {
         }
 
         // R2 の公開 URL を構築
-       const r2Url = `${import.meta.env.VITE_R2_PUBLIC_BASE_URL}/${fileKey}`
+        const r2Url = `${import.meta.env.VITE_R2_PUBLIC_BASE_URL}/${fileKey}`
         uploadedImages.push({ url: r2Url, filename: file.name })
       }
 
@@ -264,6 +270,15 @@ export default function CreateExhibitionPage() {
                   </div>
                 ))}
               </div>
+            </div>
+          )}
+
+          {/* 空間の見た目と3Dプレビュー（写真を選んだときだけ表示） */}
+          {previews.length > 0 && (
+            <div className="form-group">
+              <h3>空間の見た目</h3>
+              <GalleryLookPanel look={look} onChange={setLook} />
+              <GalleryViewer images={previews} look={look} />
             </div>
           )}
 
