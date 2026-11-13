@@ -15,6 +15,9 @@ interface ExhibitionFormData {
   images: File[]
 }
 
+const MAX_FILE_SIZE = 10 * 1024 * 1024
+const MAX_IMAGE_COUNT = 10
+
 export default function CreateExhibitionPage() {
   const navigate = useNavigate()
   const { t } = useTranslation()
@@ -93,10 +96,29 @@ export default function CreateExhibitionPage() {
       return
     }
 
+    if (formData.images.length > MAX_IMAGE_COUNT) {
+      setError(`画像は最大${MAX_IMAGE_COUNT}枚までです`)
+      return
+    }
+
+    if (formData.images.some((file) => !file.type.startsWith('image/'))) {
+      setError('画像ファイルを選択してください')
+      return
+    }
+
+    if (formData.images.some((file) => file.size > MAX_FILE_SIZE)) {
+      setError('画像は1枚あたり10MB以下にしてください')
+      return
+    }
+
     setLoading(true)
     setError('')
 
     try {
+      const { data: { session }, error: sessionError } = await supabase.auth.getSession()
+      if (sessionError) throw sessionError
+      if (!session) throw new Error('ログインが必要です')
+
       // 画像を R2 にアップロード
       const uploadedImages: Array<{ url: string; filename: string }> = []
 
@@ -104,7 +126,11 @@ export default function CreateExhibitionPage() {
         // Worker に presigned URL をリクエスト
         const presignedResponse = await fetch('/api/upload-presigned-url', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${session.access_token}`,
+            apikey: import.meta.env.VITE_SUPABASE_ANON_KEY,
+          },
           body: JSON.stringify({
             filename: file.name,
             contentType: file.type,
@@ -117,7 +143,10 @@ export default function CreateExhibitionPage() {
           throw new Error(responseBody.error || 'Presigned URL 取得に失敗しました')
         }
 
-        const { presignedUrl, fileKey } = await presignedResponse.json()
+        const { presignedUrl, fileKey } = await presignedResponse.json() as {
+          presignedUrl: string
+          fileKey: string
+        }
 
         // R2 に直接アップロード
         const uploadResponse = await fetch(presignedUrl, {
