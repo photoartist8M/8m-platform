@@ -1,3 +1,5 @@
+// 未使用: 追加ブース用の payment_intent.succeeded webhook。
+// 既存の追加ブース処理として保持し、月額プラン課金では呼び出さない。
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import Stripe from 'https://esm.sh/stripe@14.21.0'
 

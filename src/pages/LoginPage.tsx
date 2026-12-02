@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { useNavigate, Link, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../hooks/useAuth'
+import { getSafeReturnTo } from '../lib/returnTo'
 import '../styles/pages/authPages.css'
 
 type LocationState = {
@@ -12,6 +13,12 @@ type LocationState = {
 export default function LoginPage() {
   const navigate = useNavigate()
   const location = useLocation()
+  const returnTo = getSafeReturnTo(
+    new URLSearchParams(location.search).get('returnTo') ??
+      (location.state as LocationState | null)?.from ??
+      null,
+  )
+  const registerSearch = new URLSearchParams({ returnTo }).toString()
   const { t } = useTranslation()
   const { login, error, clearError } = useAuth()
 
@@ -71,9 +78,7 @@ export default function LoginPage() {
 
     try {
       await login(formData.email, formData.password)
-      // ログイン成功後、前のページまたはホームへリダイレクト
-      const from = (location.state as LocationState)?.from || '/'
-      navigate(from)
+      navigate(returnTo)
     } catch (err) {
       console.error('Login error:', err)
     } finally {
@@ -154,7 +159,7 @@ export default function LoginPage() {
         <div className="auth-footer">
           <p>
             {t('auth.noAccount')}{' '}
-            <Link to="/register" className="auth-link">
+            <Link to={`/register?${registerSearch}`} className="auth-link">
               {t('auth.createOne')}
             </Link>
           </p>

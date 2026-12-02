@@ -158,6 +158,89 @@
     "passwordMin": "Das Passwort muss mindestens 6 Zeichen lang sein",
     "passwordMismatch": "Die Passwörter stimmen nicht überein"
   },
+  "profilePage": {
+    "eyebrow": "PROFIL",
+    "loading": "Profil wird geladen…",
+    "loadError": "Dieses Profil konnte nicht geladen werden.",
+    "notFound": "Profil nicht gefunden.",
+    "fallbackName": "Fotograf:in",
+    "backHome": "Zurück zur Startseite",
+    "tabs": {
+      "label": "Profilbereiche",
+      "exhibitions": "Ausstellungen",
+      "works": "Werke",
+      "about": "Über mich"
+    },
+    "stats": {
+      "label": "Profilstatistik",
+      "exhibitions": "AUSSTELLUNGEN",
+      "photos": "FOTOS"
+    },
+    "actions": {
+      "create": "Ausstellung erstellen",
+      "editProfile": "Profil bearbeiten",
+      "settings": "Einstellungen",
+      "follow": "Folgen",
+      "share": "Teilen",
+      "preparing": "Demnächst",
+      "newExhibition": "＋ NEUE AUSSTELLUNG"
+    },
+    "card": {
+      "openExhibition": "{{title}} öffnen",
+      "public": "Öffentlich",
+      "private": "Privat",
+      "score": "PUNKTE",
+      "daysRemaining": "NOCH {{count}} TAGE",
+      "edit": "Bearbeiten",
+      "makePrivate": "Privat stellen",
+      "makePublic": "Veröffentlichen",
+      "untitled": "Ausstellung ohne Titel"
+    },
+    "empty": {
+      "exhibitionsEyebrow": "DER ANFANG",
+      "exhibitionsTitle": "Noch keine Ausstellungen",
+      "exhibitionsDescription": "Das erste Bild wartet darauf, eine eigene Welt zu werden.",
+      "worksEyebrow": "FOTOGRAFIEN",
+      "worksTitle": "Keine Werke vorhanden",
+      "worksDescription": "Fotos aus Ausstellungen erscheinen hier.",
+      "aboutEyebrow": "ÜBER MICH",
+      "aboutTitle": "Eine Geschichte im Werden",
+      "aboutDescription": "Profildetails erscheinen hier, sobald sie verfügbar sind."
+    },
+    "about": {
+      "location": "Standort",
+      "field": "Bereich",
+      "started": "Beginn"
+    },
+    "settings": {
+      "eyebrow": "KONTOEINSTELLUNGEN",
+      "title": "Einstellungen",
+      "close": "Einstellungen schließen",
+      "account": "KONTO",
+      "email": "E-Mail-Adresse",
+      "changePassword": "Passwort ändern",
+      "plan": "TARIF",
+      "usageValue": "{{used}} / {{limit}}",
+      "booths": "Ausstellungen",
+      "photos": "Bilder pro Ausstellung",
+      "duration": "Genutzte Ausstellungstage",
+      "viewPlans": "Tarife ansehen",
+      "manageBilling": "Abrechnung verwalten",
+      "billingLoading": "Abrechnungsportal wird geöffnet…",
+      "portalUrlMissing": "Das Abrechnungsportal hat keinen Link zurückgegeben.",
+      "portalError": "Das Abrechnungsportal konnte nicht geöffnet werden.",
+      "language": "SPRACHE",
+      "session": "SITZUNG",
+      "logout": "Abmelden"
+    },
+    "lightbox": {
+      "title": "Fotovorschau",
+      "close": "Foto schließen",
+      "previous": "Vorheriges Foto",
+      "next": "Nächstes Foto",
+      "enterExhibition": "Diese Ausstellung betreten"
+    }
+  },
   "language": {
     "ja": "日本語",
     "en": "English",

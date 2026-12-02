@@ -2,6 +2,7 @@ import ProfilePage from './pages/ProfilePage'
 import ProfileEditPage from './pages/ProfileEditPage'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
+import ProtectedRoute from './components/ProtectedRoute'
 
 // Pages
 import TopPage from './pages/TopPage'
@@ -12,7 +13,10 @@ import ExhibitionDetailPage from './pages/ExhibitionDetailPage'
 import BoothPage from './pages/BoothPage'
 import RegisterPage from './pages/RegisterPage'
 import LoginPage from './pages/LoginPage'
-import CreateExhibitionPage from './styles/pages/CreateExhibitionPage'
+import CreateExhibitionPage from './pages/CreateExhibitionPage'
+import PlansPage from './pages/PlansPage'
+import BillingSuccessPage from './pages/BillingSuccessPage'
+import MyExhibitionsPage from './pages/MyExhibitionsPage'
 
 import './App.css'
 
@@ -30,9 +34,13 @@ function App() {
           <Route path="/booth/:exhibitionId" element={<BoothPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/login" element={<LoginPage />} />
-          <Route path="/profile" element={<ProfilePage />} />
-          <Route path="/profile/edit" element={<ProfileEditPage />} />
-          <Route path="/create-exhibition" element={<CreateExhibitionPage />} />
+          <Route path="/plans" element={<PlansPage />} />
+          <Route path="/billing/success" element={<BillingSuccessPage />} />
+          <Route path="/profile/:profileId" element={<ProfilePage />} />
+          <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
+          <Route path="/profile/edit" element={<ProtectedRoute><ProfileEditPage /></ProtectedRoute>} />
+          <Route path="/my-exhibitions" element={<ProtectedRoute><MyExhibitionsPage /></ProtectedRoute>} />
+          <Route path="/create-exhibition" element={<ProtectedRoute><CreateExhibitionPage /></ProtectedRoute>} />
           {/* Fallback */}
           <Route path="*" element={<TopPage />} />
         </Routes>

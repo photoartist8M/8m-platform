@@ -158,6 +158,89 @@
     "passwordMin": "Password must be at least 6 characters",
     "passwordMismatch": "Passwords do not match"
   },
+  "profilePage": {
+    "eyebrow": "PROFILE",
+    "loading": "Loading profile…",
+    "loadError": "This profile could not be loaded.",
+    "notFound": "Profile not found.",
+    "fallbackName": "Photographer",
+    "backHome": "Back to home",
+    "tabs": {
+      "label": "Profile sections",
+      "exhibitions": "Exhibitions",
+      "works": "Works",
+      "about": "About"
+    },
+    "stats": {
+      "label": "Profile statistics",
+      "exhibitions": "EXHIBITIONS",
+      "photos": "PHOTOS"
+    },
+    "actions": {
+      "create": "Create exhibition",
+      "editProfile": "Edit profile",
+      "settings": "Settings",
+      "follow": "Follow",
+      "share": "Share",
+      "preparing": "Coming soon",
+      "newExhibition": "＋ NEW EXHIBITION"
+    },
+    "card": {
+      "openExhibition": "Open {{title}}",
+      "public": "Public",
+      "private": "Private",
+      "score": "SCORE",
+      "daysRemaining": "{{count}} DAYS LEFT",
+      "edit": "Edit",
+      "makePrivate": "Make private",
+      "makePublic": "Make public",
+      "untitled": "Untitled exhibition"
+    },
+    "empty": {
+      "exhibitionsEyebrow": "THE BEGINNING",
+      "exhibitionsTitle": "No exhibitions yet",
+      "exhibitionsDescription": "A first frame is waiting to become a world of its own.",
+      "worksEyebrow": "PHOTOGRAPHS",
+      "worksTitle": "No works to show",
+      "worksDescription": "Photos from exhibitions will appear here.",
+      "aboutEyebrow": "ABOUT",
+      "aboutTitle": "A story still unfolding",
+      "aboutDescription": "Profile details will appear here when available."
+    },
+    "about": {
+      "location": "Location",
+      "field": "Field",
+      "started": "Started"
+    },
+    "settings": {
+      "eyebrow": "ACCOUNT SETTINGS",
+      "title": "Settings",
+      "close": "Close settings",
+      "account": "ACCOUNT",
+      "email": "Email address",
+      "changePassword": "Change password",
+      "plan": "PLAN",
+      "usageValue": "{{used}} / {{limit}}",
+      "booths": "Exhibitions",
+      "photos": "Images per exhibition",
+      "duration": "Exhibition days used",
+      "viewPlans": "View plans",
+      "manageBilling": "Manage billing",
+      "billingLoading": "Opening billing portal…",
+      "portalUrlMissing": "The billing portal did not return a link.",
+      "portalError": "Could not open the billing portal.",
+      "language": "LANGUAGE",
+      "session": "SESSION",
+      "logout": "Log out"
+    },
+    "lightbox": {
+      "title": "Photo preview",
+      "close": "Close photo",
+      "previous": "Previous photo",
+      "next": "Next photo",
+      "enterExhibition": "Enter this exhibition"
+    }
+  },
   "language": {
     "ja": "日本語",
     "en": "English",

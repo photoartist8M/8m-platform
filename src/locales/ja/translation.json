@@ -158,6 +158,89 @@
     "passwordMin": "パスワードは6文字以上で入力してください",
     "passwordMismatch": "パスワードが一致しません"
   },
+  "profilePage": {
+    "eyebrow": "PROFILE",
+    "loading": "プロフィールを読み込み中…",
+    "loadError": "プロフィールを読み込めませんでした。",
+    "notFound": "プロフィールが見つかりません。",
+    "fallbackName": "フォトグラファー",
+    "backHome": "ホームに戻る",
+    "tabs": {
+      "label": "プロフィールのセクション",
+      "exhibitions": "展示",
+      "works": "作品",
+      "about": "概要"
+    },
+    "stats": {
+      "label": "プロフィールの統計",
+      "exhibitions": "EXHIBITIONS",
+      "photos": "PHOTOS"
+    },
+    "actions": {
+      "create": "展示を作成",
+      "editProfile": "プロフィールを編集",
+      "settings": "設定",
+      "follow": "フォロー",
+      "share": "共有",
+      "preparing": "準備中",
+      "newExhibition": "＋ NEW EXHIBITION"
+    },
+    "card": {
+      "openExhibition": "{{title}}を開く",
+      "public": "公開中",
+      "private": "非公開",
+      "score": "点数",
+      "daysRemaining": "残り{{count}}日",
+      "edit": "編集",
+      "makePrivate": "非公開にする",
+      "makePublic": "公開する",
+      "untitled": "タイトルのない展示"
+    },
+    "empty": {
+      "exhibitionsEyebrow": "はじまり",
+      "exhibitionsTitle": "展示はまだありません",
+      "exhibitionsDescription": "最初の一枚から、あなただけの世界が始まります。",
+      "worksEyebrow": "写真",
+      "worksTitle": "作品はまだありません",
+      "worksDescription": "展示に追加した写真がここに並びます。",
+      "aboutEyebrow": "概要",
+      "aboutTitle": "これから紡がれる物語",
+      "aboutDescription": "プロフィール情報が登録されると、ここに表示されます。"
+    },
+    "about": {
+      "location": "拠点",
+      "field": "分野",
+      "started": "活動開始"
+    },
+    "settings": {
+      "eyebrow": "アカウント設定",
+      "title": "設定",
+      "close": "設定を閉じる",
+      "account": "ACCOUNT",
+      "email": "メールアドレス",
+      "changePassword": "パスワードを変更",
+      "plan": "PLAN",
+      "usageValue": "{{used}} / {{limit}}",
+      "booths": "展示数",
+      "photos": "展示ごとの画像枚数",
+      "duration": "展示期間の経過日数",
+      "viewPlans": "プランを見る",
+      "manageBilling": "請求を管理",
+      "billingLoading": "請求ポータルを開いています…",
+      "portalUrlMissing": "請求ポータルのリンクが返されませんでした。",
+      "portalError": "請求ポータルを開けませんでした。",
+      "language": "LANGUAGE",
+      "session": "SESSION",
+      "logout": "ログアウト"
+    },
+    "lightbox": {
+      "title": "写真プレビュー",
+      "close": "写真を閉じる",
+      "previous": "前の写真",
+      "next": "次の写真",
+      "enterExhibition": "この展示に入る"
+    }
+  },
   "language": {
     "ja": "日本語",
     "en": "English",

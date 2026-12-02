@@ -158,6 +158,89 @@
     "passwordMin": "Het wachtwoord moet minimaal 6 tekens bevatten",
     "passwordMismatch": "De wachtwoorden komen niet overeen"
   },
+  "profilePage": {
+    "eyebrow": "PROFIEL",
+    "loading": "Profiel laden…",
+    "loadError": "Dit profiel kon niet worden geladen.",
+    "notFound": "Profiel niet gevonden.",
+    "fallbackName": "Fotograaf",
+    "backHome": "Terug naar home",
+    "tabs": {
+      "label": "Profielonderdelen",
+      "exhibitions": "Tentoonstellingen",
+      "works": "Werk",
+      "about": "Over"
+    },
+    "stats": {
+      "label": "Profielstatistieken",
+      "exhibitions": "TENTOONSTELLINGEN",
+      "photos": "FOTO'S"
+    },
+    "actions": {
+      "create": "Tentoonstelling maken",
+      "editProfile": "Profiel bewerken",
+      "settings": "Instellingen",
+      "follow": "Volgen",
+      "share": "Delen",
+      "preparing": "Binnenkort beschikbaar",
+      "newExhibition": "＋ NIEUWE TENTOONSTELLING"
+    },
+    "card": {
+      "openExhibition": "{{title}} openen",
+      "public": "Openbaar",
+      "private": "Privé",
+      "score": "SCORE",
+      "daysRemaining": "NOG {{count}} DAGEN",
+      "edit": "Bewerken",
+      "makePrivate": "Privé maken",
+      "makePublic": "Openbaar maken",
+      "untitled": "Tentoonstelling zonder titel"
+    },
+    "empty": {
+      "exhibitionsEyebrow": "HET BEGIN",
+      "exhibitionsTitle": "Nog geen tentoonstellingen",
+      "exhibitionsDescription": "Het eerste beeld wacht om een eigen wereld te worden.",
+      "worksEyebrow": "FOTOGRAFIE",
+      "worksTitle": "Geen werk om te tonen",
+      "worksDescription": "Foto's uit tentoonstellingen verschijnen hier.",
+      "aboutEyebrow": "OVER",
+      "aboutTitle": "Een verhaal in wording",
+      "aboutDescription": "Profielgegevens verschijnen hier zodra ze beschikbaar zijn."
+    },
+    "about": {
+      "location": "Locatie",
+      "field": "Vakgebied",
+      "started": "Gestart"
+    },
+    "settings": {
+      "eyebrow": "ACCOUNTINSTELLINGEN",
+      "title": "Instellingen",
+      "close": "Instellingen sluiten",
+      "account": "ACCOUNT",
+      "email": "E-mailadres",
+      "changePassword": "Wachtwoord wijzigen",
+      "plan": "ABONNEMENT",
+      "usageValue": "{{used}} / {{limit}}",
+      "booths": "Tentoonstellingen",
+      "photos": "Afbeeldingen per tentoonstelling",
+      "duration": "Gebruikte tentoonstellingsdagen",
+      "viewPlans": "Abonnementen bekijken",
+      "manageBilling": "Facturering beheren",
+      "billingLoading": "Factureringsportaal openen…",
+      "portalUrlMissing": "Het factureringsportaal heeft geen link teruggegeven.",
+      "portalError": "Het factureringsportaal kon niet worden geopend.",
+      "language": "TAAL",
+      "session": "SESSIE",
+      "logout": "Uitloggen"
+    },
+    "lightbox": {
+      "title": "Fotovoorbeeld",
+      "close": "Foto sluiten",
+      "previous": "Vorige foto",
+      "next": "Volgende foto",
+      "enterExhibition": "Deze tentoonstelling openen"
+    }
+  },
   "language": {
     "ja": "日本語",
     "en": "English",

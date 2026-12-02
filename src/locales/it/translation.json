@@ -158,6 +158,89 @@
     "passwordMin": "La password deve contenere almeno 6 caratteri",
     "passwordMismatch": "Le password non corrispondono"
   },
+  "profilePage": {
+    "eyebrow": "PROFILO",
+    "loading": "Caricamento del profilo…",
+    "loadError": "Impossibile caricare questo profilo.",
+    "notFound": "Profilo non trovato.",
+    "fallbackName": "Fotografo",
+    "backHome": "Torna alla home",
+    "tabs": {
+      "label": "Sezioni del profilo",
+      "exhibitions": "Mostre",
+      "works": "Opere",
+      "about": "Informazioni"
+    },
+    "stats": {
+      "label": "Statistiche del profilo",
+      "exhibitions": "MOSTRE",
+      "photos": "FOTO"
+    },
+    "actions": {
+      "create": "Crea una mostra",
+      "editProfile": "Modifica profilo",
+      "settings": "Impostazioni",
+      "follow": "Segui",
+      "share": "Condividi",
+      "preparing": "Prossimamente",
+      "newExhibition": "＋ NUOVA MOSTRA"
+    },
+    "card": {
+      "openExhibition": "Apri {{title}}",
+      "public": "Pubblica",
+      "private": "Privata",
+      "score": "PUNTEGGIO",
+      "daysRemaining": "{{count}} GIORNI RIMASTI",
+      "edit": "Modifica",
+      "makePrivate": "Rendi privata",
+      "makePublic": "Rendi pubblica",
+      "untitled": "Mostra senza titolo"
+    },
+    "empty": {
+      "exhibitionsEyebrow": "L’INIZIO",
+      "exhibitionsTitle": "Nessuna mostra per ora",
+      "exhibitionsDescription": "La prima immagine aspetta di diventare un mondo tutto suo.",
+      "worksEyebrow": "FOTOGRAFIE",
+      "worksTitle": "Nessuna opera da mostrare",
+      "worksDescription": "Qui appariranno le foto delle mostre.",
+      "aboutEyebrow": "INFORMAZIONI",
+      "aboutTitle": "Una storia ancora da scrivere",
+      "aboutDescription": "I dettagli del profilo appariranno qui quando disponibili."
+    },
+    "about": {
+      "location": "Luogo",
+      "field": "Settore",
+      "started": "Inizio"
+    },
+    "settings": {
+      "eyebrow": "IMPOSTAZIONI ACCOUNT",
+      "title": "Impostazioni",
+      "close": "Chiudi impostazioni",
+      "account": "ACCOUNT",
+      "email": "Indirizzo e-mail",
+      "changePassword": "Cambia password",
+      "plan": "PIANO",
+      "usageValue": "{{used}} / {{limit}}",
+      "booths": "Mostre",
+      "photos": "Immagini per mostra",
+      "duration": "Giorni di mostra utilizzati",
+      "viewPlans": "Vedi i piani",
+      "manageBilling": "Gestisci pagamenti",
+      "billingLoading": "Apertura del portale di pagamento…",
+      "portalUrlMissing": "Il portale di pagamento non ha restituito un collegamento.",
+      "portalError": "Impossibile aprire il portale di pagamento.",
+      "language": "LINGUA",
+      "session": "SESSIONE",
+      "logout": "Esci"
+    },
+    "lightbox": {
+      "title": "Anteprima foto",
+      "close": "Chiudi foto",
+      "previous": "Foto precedente",
+      "next": "Foto successiva",
+      "enterExhibition": "Entra in questa mostra"
+    }
+  },
   "language": {
     "ja": "日本語",
     "en": "English",

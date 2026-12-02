@@ -132,7 +132,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
               avatar_url: null,
               bio: null,
               status: 'active',
-              tier: 'free',
             },
           ])
 

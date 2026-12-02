@@ -158,6 +158,89 @@
     "passwordMin": "Le mot de passe doit contenir au moins 6 caractères",
     "passwordMismatch": "Les mots de passe ne correspondent pas"
   },
+  "profilePage": {
+    "eyebrow": "PROFIL",
+    "loading": "Chargement du profil…",
+    "loadError": "Impossible de charger ce profil.",
+    "notFound": "Profil introuvable.",
+    "fallbackName": "Photographe",
+    "backHome": "Retour à l’accueil",
+    "tabs": {
+      "label": "Sections du profil",
+      "exhibitions": "Expositions",
+      "works": "Œuvres",
+      "about": "À propos"
+    },
+    "stats": {
+      "label": "Statistiques du profil",
+      "exhibitions": "EXPOSITIONS",
+      "photos": "PHOTOS"
+    },
+    "actions": {
+      "create": "Créer une exposition",
+      "editProfile": "Modifier le profil",
+      "settings": "Paramètres",
+      "follow": "Suivre",
+      "share": "Partager",
+      "preparing": "Bientôt disponible",
+      "newExhibition": "＋ NOUVELLE EXPOSITION"
+    },
+    "card": {
+      "openExhibition": "Ouvrir {{title}}",
+      "public": "Publique",
+      "private": "Privée",
+      "score": "SCORE",
+      "daysRemaining": "{{count}} JOURS RESTANTS",
+      "edit": "Modifier",
+      "makePrivate": "Rendre privée",
+      "makePublic": "Rendre publique",
+      "untitled": "Exposition sans titre"
+    },
+    "empty": {
+      "exhibitionsEyebrow": "LE DÉBUT",
+      "exhibitionsTitle": "Aucune exposition pour le moment",
+      "exhibitionsDescription": "Une première image attend de devenir un monde à part entière.",
+      "worksEyebrow": "PHOTOGRAPHIES",
+      "worksTitle": "Aucune œuvre à afficher",
+      "worksDescription": "Les photos des expositions apparaîtront ici.",
+      "aboutEyebrow": "À PROPOS",
+      "aboutTitle": "Une histoire en train de s’écrire",
+      "aboutDescription": "Les informations du profil apparaîtront ici lorsqu’elles seront disponibles."
+    },
+    "about": {
+      "location": "Lieu",
+      "field": "Domaine",
+      "started": "Début"
+    },
+    "settings": {
+      "eyebrow": "PARAMÈTRES DU COMPTE",
+      "title": "Paramètres",
+      "close": "Fermer les paramètres",
+      "account": "COMPTE",
+      "email": "Adresse e-mail",
+      "changePassword": "Modifier le mot de passe",
+      "plan": "OFFRE",
+      "usageValue": "{{used}} / {{limit}}",
+      "booths": "Expositions",
+      "photos": "Images par exposition",
+      "duration": "Jours d’exposition utilisés",
+      "viewPlans": "Voir les offres",
+      "manageBilling": "Gérer la facturation",
+      "billingLoading": "Ouverture du portail de facturation…",
+      "portalUrlMissing": "Le portail de facturation n’a pas renvoyé de lien.",
+      "portalError": "Impossible d’ouvrir le portail de facturation.",
+      "language": "LANGUE",
+      "session": "SESSION",
+      "logout": "Se déconnecter"
+    },
+    "lightbox": {
+      "title": "Aperçu photo",
+      "close": "Fermer la photo",
+      "previous": "Photo précédente",
+      "next": "Photo suivante",
+      "enterExhibition": "Entrer dans cette exposition"
+    }
+  },
   "language": {
     "ja": "日本語",
     "en": "English",

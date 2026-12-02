@@ -1,11 +1,15 @@
 import React, { useState } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
+import { useNavigate, Link, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../hooks/useAuth'
+import { getSafeReturnTo } from '../lib/returnTo'
 import '../styles/pages/authPages.css'
 
 export default function RegisterPage() {
   const navigate = useNavigate()
+  const location = useLocation()
+  const returnTo = getSafeReturnTo(new URLSearchParams(location.search).get('returnTo'))
+  const loginSearch = new URLSearchParams({ returnTo }).toString()
   const { t } = useTranslation()
   const { register, error, clearError } = useAuth()
 
@@ -74,13 +78,8 @@ if (formData.profileName.length < 3) {
     setIsLoading(true)
 
     try {
-   await register(formData.email, formData.password, formData.profileName)
-      // 登録成功後、ログインページへリダイレクト
-      navigate('/login', {
-        state: {
-          message: t('auth.registrationSuccess'),
-        },
-      })
+      await register(formData.email, formData.password, formData.profileName)
+      navigate(returnTo)
     } catch (err) {
       console.error('Registration error:', err)
     } finally {
@@ -186,7 +185,7 @@ if (formData.profileName.length < 3) {
         <div className="auth-footer">
           <p>
             {t('auth.alreadyAccount')}{' '}
-            <Link to="/login" className="auth-link">
+            <Link to={`/login?${loginSearch}`} className="auth-link">
               {t('auth.logIn')}
             </Link>
           </p>
