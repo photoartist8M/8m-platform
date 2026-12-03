@@ -1,0 +1,68 @@
+:root {
+  color-scheme: dark;
+  --bg: #02050f;
+  --ink: #eaf0ff;
+  --mute: #8d9cc4;
+  --line: rgba(130, 170, 255, 0.22);
+  --acc: #6aa5ff;
+  --acc2: #a6d4ff;
+  --font-lat: "Cormorant Garamond", "Shippori Mincho", serif;
+  --font-ser: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+  --font-sans: "Inter", "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  --pad: clamp(16px, 4vw, 40px);
+  --glass: linear-gradient(155deg, rgba(70, 110, 210, 0.2), rgba(6, 12, 32, 0.76));
+
+  --navy-mid: #0b1b47;
+  --white: #fff;
+  --black: #000;
+  --button-primary-start: #5b98ff;
+  --button-primary-end: #2f5fd8;
+  --button-primary-hover-start: #75aaff;
+  --button-primary-hover-end: #3c70e5;
+  --control-surface: rgba(255, 255, 255, 0.03);
+  --surface-highlight: rgba(255, 255, 255, 0.08);
+  --meta-ink: #cfd9f5;
+  --card-surface: #07102a;
+  --hero-glow: #3d78ff;
+  --header-height: 64px;
+  --content-width: min(1180px, calc(100% - var(--pad) * 2));
+  --content-max: 1180px;
+  --hero-copy-max: 1100px;
+  --section-space: clamp(60px, 8vw, 96px);
+  --space-half: 2px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --button-padding-y: 9px;
+  --button-padding-x: 24px;
+  --section-rule-width: 64px;
+  --header-surface: rgba(2, 5, 15, 0.9);
+  --panel-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  --stars:
+    radial-gradient(1px 1px at 24px 31px, rgba(234, 240, 255, 0.72) 50%, transparent 100%),
+    radial-gradient(1px 1px at 113px 67px, rgba(166, 212, 255, 0.55) 50%, transparent 100%),
+    radial-gradient(1px 1px at 71px 149px, rgba(234, 240, 255, 0.4) 50%, transparent 100%);
+
+  --country-japan: #c94b57;
+  --country-usa: #416cae;
+  --country-uk: #5a5197;
+  --country-germany: #c18435;
+  --country-france: #4577ad;
+  --country-italy: #4b9b72;
+  --country-spain: #d78a3b;
+  --country-canada: #c64a4a;
+  --country-australia: #3e8b88;
+  --country-netherlands: #c67542;
+}
+
+.num {
+  font-feature-settings: "lnum";
+  font-variant-numeric: lining-nums;
+}

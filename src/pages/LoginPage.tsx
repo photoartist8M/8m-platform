@@ -3,6 +3,7 @@ import { useNavigate, Link, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../hooks/useAuth'
 import { getSafeReturnTo } from '../lib/returnTo'
+import { isValidEmail } from '../lib/validation'
 import '../styles/pages/authPages.css'
 
 type LocationState = {
@@ -64,7 +65,7 @@ export default function LoginPage() {
       return
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+    if (!isValidEmail(formData.email)) {
       setValidationError(t('auth.emailInvalid'))
       return
     }

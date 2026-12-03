@@ -26,7 +26,9 @@
     "australia": "Australie",
     "france": "France",
     "italy": "Italie",
-    "netherlands": "Pays-Bas"
+    "netherlands": "Pays-Bas",
+    "spain": "Espagne",
+    "canada": "Canada"
   },
   "countryPage": {
     "title": "Explorer par pays ou région",
@@ -38,14 +40,18 @@
       "australia": "Nature grandiose et panoramas côtiers",
       "france": "Paysages où l’art rencontre le quotidien",
       "italy": "Architecture historique et lumière généreuse",
-      "netherlands": "Canaux et villes aux paysages singuliers"
+      "netherlands": "Canaux et villes aux paysages singuliers",
+      "spain": "Culture variée et paysages baignés de soleil",
+      "canada": "Vastes espaces naturels et villes multiculturelles"
     }
   },
   "regions": {
     "kicker": "EXPLORER PAR PAYS / RÉGION",
     "title": "Explorer par pays ou région",
     "worldTitle": "MONDE / INTERNATIONAL",
-    "worldExplore": "Explorer les expositions du monde entier"
+    "worldExplore": "Explorer les expositions du monde entier",
+    "previousCountry": "Pays précédents",
+    "nextCountry": "Pays suivants"
   },
   "discover": {
     "kicker": "DÉCOUVRIR LES EXPOSITIONS",
@@ -79,6 +85,12 @@
     "title": "Faites découvrir votre exposition photo au monde entier.",
     "description": "Créez votre exposition photo en 3D avec 8M.",
     "button": "Créer une exposition"
+  },
+  "countryAvailability": {
+    "notice": "Les expositions en {{country}} arrivent bientôt. Voulez-vous être le premier exposant ?",
+    "empty": "Les expositions dans ce pays seront bientôt disponibles.",
+    "chooseAgain": "Choisir un autre pays",
+    "loadError": "Impossible de charger les informations des expositions. Réessayez plus tard."
   },
   "footer": {
     "tagline": "Une photographie, un instant infini."
@@ -134,7 +146,7 @@
     "registerSubtitle": "Créez votre compte pour commencer à explorer",
     "email": "Adresse e-mail",
     "emailPlaceholder": "vous@exemple.com",
-    "username": "Nom d’utilisateur",
+    "username": "Nom du profil",
     "usernamePlaceholder": "Votre nom affiché",
     "password": "Mot de passe",
     "confirmPassword": "Confirmer le mot de passe",
@@ -152,11 +164,32 @@
     "registrationSuccess": "Inscription réussie ! Connectez-vous avec vos identifiants.",
     "emailRequired": "L’adresse e-mail est obligatoire",
     "emailInvalid": "Veuillez saisir une adresse e-mail valide",
-    "usernameRequired": "Le nom d’utilisateur est obligatoire",
-    "usernameMin": "Le nom d’utilisateur doit contenir au moins 3 caractères",
+    "usernameRequired": "Le nom du profil est obligatoire",
+    "usernameMax": "12 caractères maximum après suppression des espaces autour",
+    "usernameRequirements": "Conditions du nom",
     "passwordRequired": "Le mot de passe est obligatoire",
-    "passwordMin": "Le mot de passe doit contenir au moins 6 caractères",
+    "passwordMin": "Au moins 8 caractères",
+    "passwordUppercase": "Au moins une lettre majuscule",
+    "passwordLowercase": "Au moins une lettre minuscule",
+    "passwordNumber": "Au moins un chiffre",
+    "passwordMax": "72 caractères maximum",
+    "passwordRequirements": "Conditions du mot de passe",
     "passwordMismatch": "Les mots de passe ne correspondent pas"
+  },
+  "profileEdit": {
+    "title": "Modifier le profil",
+    "back": "Retour",
+    "profileName": "Nom du profil",
+    "profileNamePlaceholder": "Votre nom affiché",
+    "profileNameRequired": "Le nom ne peut pas être vide",
+    "profileNameMax": "12 caractères maximum après suppression des espaces autour",
+    "bioLabel": "Présentation (facultative)",
+    "bioPlaceholder": "Parlez-nous de vous",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "cancel": "Annuler",
+    "updateSuccess": "Profil mis à jour.",
+    "updateError": "Impossible de mettre à jour le profil."
   },
   "profilePage": {
     "eyebrow": "PROFIL",

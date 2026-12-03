@@ -26,7 +26,9 @@
     "australia": "Australien",
     "france": "Frankreich",
     "italy": "Italien",
-    "netherlands": "Niederlande"
+    "netherlands": "Niederlande",
+    "spain": "Spanien",
+    "canada": "Kanada"
   },
   "countryPage": {
     "title": "Nach Land oder Region entdecken",
@@ -38,14 +40,18 @@
       "australia": "Beeindruckende Natur und Küstenlandschaften",
       "france": "Landschaften, in denen Kunst auf Alltag trifft",
       "italy": "Historische Architektur und warmes Licht",
-      "netherlands": "Kanäle und unverwechselbare Stadtlandschaften"
+      "netherlands": "Kanäle und unverwechselbare Stadtlandschaften",
+      "spain": "Vielfältige Kultur und sonnenverwöhnte Landschaften",
+      "canada": "Weite Natur und multikulturelle Städte"
     }
   },
   "regions": {
     "kicker": "NACH LAND / REGION ENTDECKEN",
     "title": "Nach Land oder Region entdecken",
     "worldTitle": "WELT / INTERNATIONAL",
-    "worldExplore": "Ausstellungen weltweit entdecken"
+    "worldExplore": "Ausstellungen weltweit entdecken",
+    "previousCountry": "Vorherige Länder",
+    "nextCountry": "Nächste Länder"
   },
   "discover": {
     "kicker": "AUSSTELLUNGEN ENTDECKEN",
@@ -79,6 +85,12 @@
     "title": "Bringe deine Fotoausstellung in die Welt.",
     "description": "Erstelle mit 8M deine eigene 3D-Fotoausstellung.",
     "button": "Ausstellung erstellen"
+  },
+  "countryAvailability": {
+    "notice": "Ausstellungen in {{country}} sind bald verfügbar. Möchtest du die erste Ausstellung erstellen?",
+    "empty": "Ausstellungen in diesem Land sind bald verfügbar.",
+    "chooseAgain": "Ein anderes Land auswählen",
+    "loadError": "Ausstellungsinformationen konnten nicht geladen werden. Bitte versuche es später erneut."
   },
   "footer": {
     "tagline": "Ein Foto, ein unendlicher Moment."
@@ -134,7 +146,7 @@
     "registerSubtitle": "Erstelle ein Konto und entdecke die Ausstellungen",
     "email": "E-Mail-Adresse",
     "emailPlaceholder": "du@beispiel.de",
-    "username": "Benutzername",
+    "username": "Profilname",
     "usernamePlaceholder": "Dein Anzeigename",
     "password": "Passwort",
     "confirmPassword": "Passwort bestätigen",
@@ -152,11 +164,32 @@
     "registrationSuccess": "Registrierung erfolgreich! Melde dich mit deinen Zugangsdaten an.",
     "emailRequired": "E-Mail-Adresse ist erforderlich",
     "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse ein",
-    "usernameRequired": "Benutzername ist erforderlich",
-    "usernameMin": "Der Benutzername muss mindestens 3 Zeichen lang sein",
+    "usernameRequired": "Profilname ist erforderlich",
+    "usernameMax": "Verwende nach dem Entfernen der Leerzeichen höchstens 12 Zeichen",
+    "usernameRequirements": "Anforderungen an den Namen",
     "passwordRequired": "Passwort ist erforderlich",
-    "passwordMin": "Das Passwort muss mindestens 6 Zeichen lang sein",
+    "passwordMin": "Mindestens 8 Zeichen",
+    "passwordUppercase": "Mindestens ein Großbuchstabe",
+    "passwordLowercase": "Mindestens ein Kleinbuchstabe",
+    "passwordNumber": "Mindestens eine Zahl",
+    "passwordMax": "Höchstens 72 Zeichen",
+    "passwordRequirements": "Anforderungen an das Passwort",
     "passwordMismatch": "Die Passwörter stimmen nicht überein"
+  },
+  "profileEdit": {
+    "title": "Profil bearbeiten",
+    "back": "Zurück",
+    "profileName": "Profilname",
+    "profileNamePlaceholder": "Dein Anzeigename",
+    "profileNameRequired": "Der Name darf nicht leer sein",
+    "profileNameMax": "Nach dem Entfernen der Leerzeichen höchstens 12 Zeichen",
+    "bioLabel": "Über mich (optional)",
+    "bioPlaceholder": "Erzähl uns etwas über dich",
+    "save": "Speichern",
+    "saving": "Wird gespeichert…",
+    "cancel": "Abbrechen",
+    "updateSuccess": "Profil aktualisiert.",
+    "updateError": "Das Profil konnte nicht aktualisiert werden."
   },
   "profilePage": {
     "eyebrow": "PROFIL",

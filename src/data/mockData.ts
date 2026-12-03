@@ -1,4 +1,4 @@
-import type { Exhibition, Country } from '../types'
+import type { Exhibition, Country, CountryData } from '../types'
 
 export const mockExhibitions: Exhibition[] = [
   {
@@ -37,7 +37,7 @@ export const mockExhibitions: Exhibition[] = [
   },
 ]
 
-export const mockCountries = [
+export const mockCountries: CountryData[] = [
   {
     id: 'JAPAN',
     name: '日本',
@@ -93,6 +93,20 @@ export const mockCountries = [
     nameEn: 'Canada',
     image: '/canada.png',
     description: 'カナダの自然と文化',
+  },
+  {
+    id: 'AUSTRALIA',
+    name: 'オーストラリア',
+    nameEn: 'Australia',
+    image: '/australia.png',
+    description: 'オーストラリアの自然と文化',
+  },
+  {
+    id: 'NETHERLANDS',
+    name: 'オランダ',
+    nameEn: 'Netherlands',
+    image: '/netherlands.png',
+    description: 'オランダの街並みと文化',
   },
 ]
 

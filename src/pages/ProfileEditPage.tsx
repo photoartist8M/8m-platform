@@ -1,11 +1,17 @@
 import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { useAuth } from '../hooks/useAuth'
+import {
+  getProfileNameRequirements,
+  normalizeProfileName,
+} from '../lib/validation'
 import { supabase } from '../lib/supabase'
 import './profileEditPage.css'
 
 export default function ProfileEditPage() {
   const navigate = useNavigate()
+  const { t } = useTranslation()
   const { user, loading, refetchUser } = useAuth()
   const [formData, setFormData] = useState({
     profile_name: '',
@@ -30,8 +36,10 @@ export default function ProfileEditPage() {
     }
   }, [user, loading, navigate])
 
+  const profileNameRequirements = getProfileNameRequirements(formData.profile_name)
+
   if (loading) {
-    return <div className="edit-container"><div className="loading">読み込み中...</div></div>
+    return <div className="edit-container"><div className="loading">{t('common.loading')}</div></div>
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -49,24 +57,24 @@ export default function ProfileEditPage() {
     setError(null)
     setSuccess(null)
 
-    // バリデーション
-    if (!formData.profile_name.trim()) {
-      setError('プロフィール名は必須です')
+    if (!profileNameRequirements.required) {
+      setError(t('profileEdit.profileNameRequired'))
       return
     }
 
-    if (formData.profile_name.length < 2) {
-      setError('プロフィール名は2文字以上である必要があります')
+    if (!profileNameRequirements.maxLength) {
+      setError(t('profileEdit.profileNameMax'))
       return
     }
 
+    const profileName = normalizeProfileName(formData.profile_name)
     setIsSubmitting(true)
 
     try {
       const { error: updateError } = await supabase
         .from('users')
         .update({
-          profile_name: formData.profile_name,
+          profile_name: profileName,
           bio: formData.bio || null,
           updated_at: new Date().toISOString(),
         })
@@ -76,7 +84,7 @@ export default function ProfileEditPage() {
         throw new Error(updateError.message)
       }
 
-      setSuccess('プロフィールを更新しました！')
+      setSuccess(t('profileEdit.updateSuccess'))
       
       // 1秒後にユーザー情報を再取得してリダイレクト
       setTimeout(async () => {
@@ -84,7 +92,7 @@ export default function ProfileEditPage() {
         navigate('/profile')
       }, 1000)
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'プロフィール更新に失敗しました'
+      const message = err instanceof Error ? err.message : t('profileEdit.updateError')
       setError(message)
     } finally {
       setIsSubmitting(false)
@@ -102,9 +110,9 @@ export default function ProfileEditPage() {
               onClick={() => navigate('/profile')}
               style={{ fontSize: '1.2rem', cursor: 'pointer', border: 'none', background: 'none', color: '#00d9ff' }}
             >
-              ← 戻る
+              ← {t('profileEdit.back')}
             </button>
-            <h1 className="edit-title">プロフィール編集</h1>
+            <h1 className="edit-title">{t('profileEdit.title')}</h1>
           </div>
 
           {/* フォーム */}
@@ -126,7 +134,7 @@ export default function ProfileEditPage() {
             {/* プロフィール名 */}
             <div className="form-group">
               <label htmlFor="profile_name" className="form-label">
-                プロフィール名
+                {t('profileEdit.profileName')}
               </label>
               <input
                 id="profile_name"
@@ -134,23 +142,33 @@ export default function ProfileEditPage() {
                 name="profile_name"
                 value={formData.profile_name}
                 onChange={handleChange}
-                placeholder="あなたの表示名"
+                placeholder={t('profileEdit.profileNamePlaceholder')}
                 className="form-input"
                 disabled={isSubmitting}
               />
+              <ul className="validation-checklist" aria-label={t('auth.usernameRequirements')}>
+                <li className={`validation-checklist__item ${profileNameRequirements.required ? 'is-met' : ''}`}>
+                  <span aria-hidden="true">{profileNameRequirements.required ? '✓' : '○'}</span>
+                  <span>{t('profileEdit.profileNameRequired')}</span>
+                </li>
+                <li className={`validation-checklist__item ${profileNameRequirements.maxLength ? 'is-met' : ''}`}>
+                  <span aria-hidden="true">{profileNameRequirements.maxLength ? '✓' : '○'}</span>
+                  <span>{t('profileEdit.profileNameMax')}</span>
+                </li>
+              </ul>
             </div>
 
             {/* 自己紹介 */}
             <div className="form-group">
               <label htmlFor="bio" className="form-label">
-                自己紹介（オプション）
+                {t('profileEdit.bioLabel')}
               </label>
               <textarea
                 id="bio"
                 name="bio"
                 value={formData.bio}
                 onChange={handleChange}
-                placeholder="あなたについて教えてください"
+                placeholder={t('profileEdit.bioPlaceholder')}
                 className="form-textarea"
                 disabled={isSubmitting}
                 rows={4}
@@ -164,7 +182,7 @@ export default function ProfileEditPage() {
                 className="primary-button save-button"
                 disabled={isSubmitting}
               >
-                {isSubmitting ? '保存中...' : '💾 保存'}
+                {isSubmitting ? t('profileEdit.saving') : `💾 ${t('profileEdit.save')}`}
               </button>
               <button
                 type="button"
@@ -172,7 +190,7 @@ export default function ProfileEditPage() {
                 onClick={() => navigate('/profile')}
                 disabled={isSubmitting}
               >
-                キャンセル
+                {t('profileEdit.cancel')}
               </button>
             </div>
           </form>

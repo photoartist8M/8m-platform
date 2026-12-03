@@ -76,6 +76,53 @@
   box-shadow: var(--shadow-glow);
 }
 
+.exhibition-list-country-empty {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  max-width: 720px;
+  margin: 48px auto;
+  padding: clamp(24px, 6vw, 56px);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-dark-surface);
+  text-align: center;
+}
+
+.exhibition-list-country-empty h2 {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: clamp(20px, 4vw, 30px);
+}
+
+.exhibition-list-country-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.exhibition-list-country-empty__actions button {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-dark-surface);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.exhibition-list-country-empty__actions button:first-child {
+  border-color: var(--color-accent-2);
+  background: var(--color-accent-2);
+  color: var(--color-dark-bg);
+}
+
+.exhibition-list-country-empty__actions button:focus-visible {
+  outline: 2px solid var(--color-accent-2);
+  outline-offset: 3px;
+}
+
 @media (max-width: 600px) {
   .exhibition-list-header {
     padding: 16px 12px;

@@ -1,7 +1,7 @@
 import { useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useState, useEffect } from 'react'
-import { fetchExhibitionsByCountryAndCategory } from '../lib/supabase'
+import { fetchExhibitionsByCountryAndCategory, fetchPublicExhibitionCountByCountry } from '../lib/supabase'
 import { mockCountries } from '../data/mockData'
 import type { Country, Exhibition } from '../types'
 import '../styles/pages/exhibitionListPage.css'
@@ -13,7 +13,9 @@ export default function ExhibitionListPage() {
   const selectedCountry = country.toUpperCase() as Country
   const selectedCategory = category === 'Dream' ? 'Dream' : 'Gallery'
   const [exhibitions, setExhibitions] = useState<Exhibition[]>([])
+  const [publicExhibitionCount, setPublicExhibitionCount] = useState<number | null>(null)
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState(false)
 
   const countryName = t(`countries.${country.toLowerCase()}`, {
     defaultValue: mockCountries.find((item) => item.id === selectedCountry)?.name ?? country,
@@ -23,9 +25,20 @@ export default function ExhibitionListPage() {
   useEffect(() => {
     const loadExhibitions = async () => {
       setLoading(true)
-      const data = await fetchExhibitionsByCountryAndCategory(selectedCountry, selectedCategory)
-      setExhibitions(data)
-      setLoading(false)
+      setLoadError(false)
+      try {
+        const [data, count] = await Promise.all([
+          fetchExhibitionsByCountryAndCategory(selectedCountry, selectedCategory),
+          fetchPublicExhibitionCountByCountry(selectedCountry),
+        ])
+        setExhibitions(data)
+        setPublicExhibitionCount(count)
+      } catch (error) {
+        console.error('Exhibition list load error:', error)
+        setLoadError(true)
+      } finally {
+        setLoading(false)
+      }
     }
 
     loadExhibitions()
@@ -44,6 +57,20 @@ export default function ExhibitionListPage() {
       <main className="exhibition-list-content">
         {loading ? (
           <p className="exhibition-list-loading">{t('common.loading')}</p>
+        ) : loadError ? (
+          <p className="exhibition-list-empty" role="alert">{t('countryAvailability.loadError')}</p>
+        ) : publicExhibitionCount === 0 ? (
+          <section className="exhibition-list-country-empty" aria-labelledby="country-empty-title">
+            <h2 id="country-empty-title">{t('countryAvailability.empty')}</h2>
+            <div className="exhibition-list-country-empty__actions">
+              <button type="button" onClick={() => navigate('/create-exhibition')}>
+                {t('create.button')}
+              </button>
+              <button type="button" onClick={() => navigate('/')}>
+                {t('countryAvailability.chooseAgain')}
+              </button>
+            </div>
+          </section>
         ) : exhibitions.length > 0 ? (
           <div className="exhibition-list-grid">
             {exhibitions.map((exhibition) => (

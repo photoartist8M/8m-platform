@@ -26,13 +26,17 @@
     "australia": "Australia",
     "france": "France",
     "italy": "Italy",
-    "netherlands": "Netherlands"
+    "netherlands": "Netherlands",
+    "spain": "Spain",
+    "canada": "Canada"
   },
   "regions": {
     "kicker": "EXPLORE BY COUNTRY / REGION",
     "title": "Explore by country or region",
     "worldTitle": "WORLD / INTERNATIONAL",
-    "worldExplore": "Explore exhibitions worldwide"
+    "worldExplore": "Explore exhibitions worldwide",
+    "previousCountry": "Previous countries",
+    "nextCountry": "Next countries"
   },
   "discover": {
     "kicker": "EXPLORE EXHIBITIONS",
@@ -57,6 +61,12 @@
     "description": "Create your own 3D photo exhibition with 8M.",
     "button": "Create an exhibition"
   },
+  "countryAvailability": {
+    "notice": "Exhibitions in {{country}} are coming soon. Would you like to be the first exhibitor?",
+    "empty": "Exhibitions in this country are coming soon.",
+    "chooseAgain": "Choose another country",
+    "loadError": "Exhibition information could not be loaded. Please try again later."
+  },
   "footer": {
     "tagline": "A photograph, an infinite moment."
   },
@@ -70,7 +80,9 @@
       "australia": "Expansive nature and coastal scenery",
       "france": "Landscapes where art meets everyday life",
       "italy": "Historic architecture and beautiful light",
-      "netherlands": "Canals and distinctive cityscapes"
+      "netherlands": "Canals and distinctive cityscapes",
+      "spain": "Diverse culture and sunlit landscapes",
+      "canada": "Vast wilderness and multicultural cities"
     }
   },
   "categories": {
@@ -134,7 +146,7 @@
     "registerSubtitle": "Create your account to start exploring",
     "email": "Email Address",
     "emailPlaceholder": "you@example.com",
-    "username": "Username",
+    "username": "Profile name",
     "usernamePlaceholder": "Your display name",
     "password": "Password",
     "confirmPassword": "Confirm Password",
@@ -152,11 +164,32 @@
     "registrationSuccess": "Registration successful! Please log in with your credentials.",
     "emailRequired": "Email is required",
     "emailInvalid": "Please enter a valid email address",
-    "usernameRequired": "Username is required",
-    "usernameMin": "Username must be at least 3 characters",
+    "usernameRequired": "Profile name is required",
+    "usernameMax": "Use 12 characters or fewer after trimming",
+    "usernameRequirements": "Name requirements",
     "passwordRequired": "Password is required",
-    "passwordMin": "Password must be at least 6 characters",
+    "passwordMin": "At least 8 characters",
+    "passwordUppercase": "At least one uppercase letter",
+    "passwordLowercase": "At least one lowercase letter",
+    "passwordNumber": "At least one number",
+    "passwordMax": "No more than 72 characters",
+    "passwordRequirements": "Password requirements",
     "passwordMismatch": "Passwords do not match"
+  },
+  "profileEdit": {
+    "title": "Edit profile",
+    "back": "Back",
+    "profileName": "Profile name",
+    "profileNamePlaceholder": "Your display name",
+    "profileNameRequired": "Name cannot be blank",
+    "profileNameMax": "Use 12 characters or fewer after trimming",
+    "bioLabel": "Bio (optional)",
+    "bioPlaceholder": "Tell us about yourself",
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "updateSuccess": "Profile updated.",
+    "updateError": "Could not update your profile."
   },
   "profilePage": {
     "eyebrow": "PROFILE",

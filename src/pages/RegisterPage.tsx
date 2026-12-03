@@ -3,6 +3,13 @@ import { useNavigate, Link, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../hooks/useAuth'
 import { getSafeReturnTo } from '../lib/returnTo'
+import {
+  getProfileNameRequirements,
+  getRegistrationPasswordRequirements,
+  isValidEmail,
+  normalizeProfileName,
+  passwordsMatch,
+} from '../lib/validation'
 import '../styles/pages/authPages.css'
 
 export default function RegisterPage() {
@@ -22,8 +29,9 @@ export default function RegisterPage() {
 
   const [isLoading, setIsLoading] = useState(false)
   const [validationError, setValidationError] = useState<string | null>(null)
+  const profileNameRequirements = getProfileNameRequirements(formData.profileName)
+  const passwordRequirements = getRegistrationPasswordRequirements(formData.password)
 
-  // フォーム入力の変更
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target
     setFormData((prev) => ({
@@ -34,43 +42,71 @@ export default function RegisterPage() {
     setValidationError(null)
   }
 
-  // フォーム送信
+  const requirementItem = (id: string, label: string, isMet: boolean) => (
+    <li
+      key={id}
+      className={`validation-checklist__item ${isMet ? 'is-met' : ''}`}
+    >
+      <span aria-hidden="true">{isMet ? '✓' : '○'}</span>
+      <span>{label}</span>
+    </li>
+  )
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setValidationError(null)
 
-    // バリデーション
     if (!formData.email.trim()) {
       setValidationError(t('auth.emailRequired'))
       return
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+    if (!isValidEmail(formData.email)) {
       setValidationError(t('auth.emailInvalid'))
       return
     }
 
-if (!formData.profileName.trim()) {
-  setValidationError('Profile name is required')
-  return
-}
+    if (!profileNameRequirements.required) {
+      setValidationError(t('auth.usernameRequired'))
+      return
+    }
 
-if (formData.profileName.length < 3) {
-  setValidationError('Profile name must be at least 3 characters')
-  return
-}
+    if (!profileNameRequirements.maxLength) {
+      setValidationError(t('auth.usernameMax'))
+      return
+    }
 
     if (!formData.password) {
       setValidationError(t('auth.passwordRequired'))
       return
     }
 
-    if (formData.password.length < 6) {
+    if (!passwordRequirements.minLength) {
       setValidationError(t('auth.passwordMin'))
       return
     }
 
-    if (formData.password !== formData.confirmPassword) {
+    if (!passwordRequirements.uppercase) {
+      setValidationError(t('auth.passwordUppercase'))
+      return
+    }
+
+    if (!passwordRequirements.lowercase) {
+      setValidationError(t('auth.passwordLowercase'))
+      return
+    }
+
+    if (!passwordRequirements.number) {
+      setValidationError(t('auth.passwordNumber'))
+      return
+    }
+
+    if (!passwordRequirements.maxLength) {
+      setValidationError(t('auth.passwordMax'))
+      return
+    }
+
+    if (!passwordsMatch(formData.password, formData.confirmPassword)) {
       setValidationError(t('auth.passwordMismatch'))
       return
     }
@@ -78,7 +114,7 @@ if (formData.profileName.length < 3) {
     setIsLoading(true)
 
     try {
-      await register(formData.email, formData.password, formData.profileName)
+      await register(formData.email, formData.password, normalizeProfileName(formData.profileName))
       navigate(returnTo)
     } catch (err) {
       console.error('Registration error:', err)
@@ -120,24 +156,27 @@ if (formData.profileName.length < 3) {
             />
           </div>
 
-          {/* Username Input */}
-<div className="form-group">
-  <label htmlFor="profileName" className="form-label">
-    Profile Name
-  </label>
-  <input
-    id="profileName"
-    type="text"
-    name="profileName"
-    value={formData.profileName}
-    onChange={handleChange}
-    placeholder="Your display name"
-    className="form-input"
-    disabled={isLoading}
-  />
-</div>
+          <div className="form-group">
+            <label htmlFor="profileName" className="form-label">
+              {t('auth.username')}
+            </label>
+            <input
+              id="profileName"
+              type="text"
+              name="profileName"
+              value={formData.profileName}
+              onChange={handleChange}
+              placeholder={t('auth.usernamePlaceholder')}
+              className="form-input"
+              disabled={isLoading}
+              autoComplete="nickname"
+            />
+            <ul className="validation-checklist" aria-label={t('auth.usernameRequirements')}>
+              {requirementItem('required', t('auth.usernameRequired'), profileNameRequirements.required)}
+              {requirementItem('maxLength', t('auth.usernameMax'), profileNameRequirements.maxLength)}
+            </ul>
+          </div>
 
-          {/* Password Input */}
           <div className="form-group">
             <label htmlFor="password" className="form-label">
               {t('auth.password')}
@@ -151,10 +190,18 @@ if (formData.profileName.length < 3) {
               placeholder="••••••••"
               className="form-input"
               disabled={isLoading}
+              autoComplete="new-password"
             />
+            <ul className="validation-checklist" aria-label={t('auth.passwordRequirements')}>
+              {requirementItem('required', t('auth.passwordRequired'), formData.password.length > 0)}
+              {requirementItem('minLength', t('auth.passwordMin'), passwordRequirements.minLength)}
+              {requirementItem('uppercase', t('auth.passwordUppercase'), passwordRequirements.uppercase)}
+              {requirementItem('lowercase', t('auth.passwordLowercase'), passwordRequirements.lowercase)}
+              {requirementItem('number', t('auth.passwordNumber'), passwordRequirements.number)}
+              {requirementItem('maxLength', t('auth.passwordMax'), passwordRequirements.maxLength)}
+            </ul>
           </div>
 
-          {/* Confirm Password Input */}
           <div className="form-group">
             <label htmlFor="confirmPassword" className="form-label">
               {t('auth.confirmPassword')}
@@ -168,10 +215,10 @@ if (formData.profileName.length < 3) {
               placeholder="••••••••"
               className="form-input"
               disabled={isLoading}
+              autoComplete="new-password"
             />
           </div>
 
-          {/* Submit Button */}
           <button
             type="submit"
             className="auth-button"
@@ -181,7 +228,6 @@ if (formData.profileName.length < 3) {
           </button>
         </form>
 
-        {/* Login Link */}
         <div className="auth-footer">
           <p>
             {t('auth.alreadyAccount')}{' '}

@@ -183,6 +183,23 @@ export const fetchExhibitionsByCountryAndCategory = async (
   }
 }
 
+export const fetchPublicExhibitionCountByCountry = async (country: Country): Promise<number> => {
+  const { count, error } = await supabase
+    .from('exhibition_spaces')
+    .select('id', { count: 'exact', head: true })
+    .eq('country', country)
+    .eq('is_public', true)
+
+  if (error) {
+    throw error
+  }
+  if (count === null) {
+    throw new Error(`Could not count public exhibitions for ${country}`)
+  }
+
+  return count
+}
+
 /**
  * フィーチャー済み展示を取得（TopPage用）
  */

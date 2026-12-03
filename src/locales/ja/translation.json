@@ -26,13 +26,17 @@
     "australia": "オーストラリア",
     "france": "フランス",
     "italy": "イタリア",
-    "netherlands": "オランダ"
+    "netherlands": "オランダ",
+    "spain": "スペイン",
+    "canada": "カナダ"
   },
   "regions": {
     "kicker": "国・地域から巡る",
     "title": "国・地域から探す",
     "worldTitle": "WORLD / INTERNATIONAL",
-    "worldExplore": "世界の展示を探す"
+    "worldExplore": "世界の展示を探す",
+    "previousCountry": "前の国へ",
+    "nextCountry": "次の国へ"
   },
   "discover": {
     "kicker": "展示スタイル",
@@ -57,6 +61,12 @@
     "description": "8Mで、あなたの3D写真展をつくりましょう。",
     "button": "写真展をつくる"
   },
+  "countryAvailability": {
+    "notice": "{{country}}の展示は近日公開です。最初の展示者になりませんか？",
+    "empty": "この国の展示は近日公開です",
+    "chooseAgain": "国を選び直す",
+    "loadError": "展示情報を読み込めませんでした。時間をおいてもう一度お試しください。"
+  },
   "footer": {
     "tagline": "写真は、無限の瞬間。"
   },
@@ -70,7 +80,9 @@
       "australia": "雄大な自然と海辺の風景",
       "france": "芸術と日常が息づく風景",
       "italy": "歴史的建築と豊かな光",
-      "netherlands": "運河と街並みが織りなす風景"
+      "netherlands": "運河と街並みが織りなす風景",
+      "spain": "多彩な文化と陽光に彩られた風景",
+      "canada": "広大な自然と多文化の街並み"
     }
   },
   "categories": {
@@ -134,7 +146,7 @@
     "registerSubtitle": "アカウントを作成して展示を巡りましょう",
     "email": "メールアドレス",
     "emailPlaceholder": "you@example.com",
-    "username": "ユーザー名",
+    "username": "プロフィール名",
     "usernamePlaceholder": "表示名",
     "password": "パスワード",
     "confirmPassword": "パスワード（確認）",
@@ -152,11 +164,32 @@
     "registrationSuccess": "登録が完了しました。ログインしてください。",
     "emailRequired": "メールアドレスを入力してください",
     "emailInvalid": "有効なメールアドレスを入力してください",
-    "usernameRequired": "ユーザー名を入力してください",
-    "usernameMin": "ユーザー名は3文字以上で入力してください",
+    "usernameRequired": "プロフィール名を入力してください",
+    "usernameMax": "前後の空白を除いて12文字以内で入力してください",
+    "usernameRequirements": "名前の条件",
     "passwordRequired": "パスワードを入力してください",
-    "passwordMin": "パスワードは6文字以上で入力してください",
+    "passwordMin": "8文字以上",
+    "passwordUppercase": "英大文字を1文字以上含める",
+    "passwordLowercase": "英小文字を1文字以上含める",
+    "passwordNumber": "数字を1文字以上含める",
+    "passwordMax": "72文字以内",
+    "passwordRequirements": "パスワードの条件",
     "passwordMismatch": "パスワードが一致しません"
+  },
+  "profileEdit": {
+    "title": "プロフィール編集",
+    "back": "戻る",
+    "profileName": "プロフィール名",
+    "profileNamePlaceholder": "あなたの表示名",
+    "profileNameRequired": "名前を入力してください",
+    "profileNameMax": "前後の空白を除いて12文字以内で入力してください",
+    "bioLabel": "自己紹介（任意）",
+    "bioPlaceholder": "あなたについて教えてください",
+    "save": "保存",
+    "saving": "保存中…",
+    "cancel": "キャンセル",
+    "updateSuccess": "プロフィールを更新しました。",
+    "updateError": "プロフィールを更新できませんでした。"
   },
   "profilePage": {
     "eyebrow": "PROFILE",

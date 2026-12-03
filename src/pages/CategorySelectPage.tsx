@@ -1,11 +1,38 @@
+import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { fetchPublicExhibitionCountByCountry } from '../lib/supabase'
+import type { Country } from '../types'
 import '../styles/pages/categorySelectPage.css'
 
 export default function CategorySelectPage() {
   const navigate = useNavigate()
   const { t } = useTranslation()
   const { country } = useParams<{ country: string }>()
+  const selectedCountry = (country ?? '').toUpperCase() as Country
+  const [availability, setAvailability] = useState<{
+    country: Country
+    status: 'success' | 'error'
+    count?: number
+  } | null>(null)
+
+  useEffect(() => {
+    let active = true
+
+    fetchPublicExhibitionCountByCountry(selectedCountry)
+      .then((count) => {
+        if (active) setAvailability({ country: selectedCountry, status: 'success', count })
+      })
+      .catch((error: unknown) => {
+        console.error('Country exhibition count fetch error:', error)
+        if (active) setAvailability({ country: selectedCountry, status: 'error' })
+      })
+
+    return () => {
+      active = false
+    }
+  }, [selectedCountry])
+  const currentAvailability = availability?.country === selectedCountry ? availability : null
 
   const handleCategorySelect = (category: 'Gallery' | 'Dream') => {
     navigate(`/country/${country}/category/${category}`)
@@ -31,6 +58,23 @@ export default function CategorySelectPage() {
       </header>
 
       <main className="category-content">
+        {!currentAvailability ? (
+          <p role="status">{t('common.loading')}</p>
+        ) : currentAvailability.status === 'error' ? (
+          <p role="alert">{t('countryAvailability.loadError')}</p>
+        ) : currentAvailability.count === 0 ? (
+          <section className="category-empty-state" aria-labelledby="category-empty-title">
+            <h2 id="category-empty-title">{t('countryAvailability.empty')}</h2>
+            <div className="category-empty-state__actions">
+              <button type="button" className="select-btn" onClick={() => navigate('/create-exhibition')}>
+                {t('create.button')}
+              </button>
+              <button type="button" className="back-btn" onClick={() => navigate('/')}>
+                {t('countryAvailability.chooseAgain')}
+              </button>
+            </div>
+          </section>
+        ) : (
         <div className="category-selector">
           <div
             className="category-option gallery"
@@ -88,6 +132,7 @@ export default function CategorySelectPage() {
             </div>
           </div>
         </div>
+        )}
       </main>
     </div>
   )

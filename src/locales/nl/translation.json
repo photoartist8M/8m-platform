@@ -26,7 +26,9 @@
     "australia": "Australië",
     "france": "Frankrijk",
     "italy": "Italië",
-    "netherlands": "Nederland"
+    "netherlands": "Nederland",
+    "spain": "Spanje",
+    "canada": "Canada"
   },
   "countryPage": {
     "title": "Ontdek per land of regio",
@@ -38,14 +40,18 @@
       "australia": "Indrukwekkende natuur en kustlandschappen",
       "france": "Landschappen waar kunst en dagelijks leven samenkomen",
       "italy": "Historische architectuur en warm licht",
-      "netherlands": "Grachten en karakteristieke stadsgezichten"
+      "netherlands": "Grachten en karakteristieke stadsgezichten",
+      "spain": "Veelzijdige cultuur en zonnige landschappen",
+      "canada": "Uitgestrekte natuur en multiculturele steden"
     }
   },
   "regions": {
     "kicker": "ONTDEK PER LAND / REGIO",
     "title": "Ontdek per land of regio",
     "worldTitle": "WERELD / INTERNATIONAAL",
-    "worldExplore": "Ontdek tentoonstellingen wereldwijd"
+    "worldExplore": "Ontdek tentoonstellingen wereldwijd",
+    "previousCountry": "Vorige landen",
+    "nextCountry": "Volgende landen"
   },
   "discover": {
     "kicker": "TENTOONSTELLINGEN ONTDEKKEN",
@@ -79,6 +85,12 @@
     "title": "Deel je fototentoonstelling met de wereld.",
     "description": "Maak met 8M je eigen 3D-fototentoonstelling.",
     "button": "Tentoonstelling maken"
+  },
+  "countryAvailability": {
+    "notice": "Tentoonstellingen in {{country}} zijn binnenkort beschikbaar. Wil je de eerste exposant zijn?",
+    "empty": "Tentoonstellingen in dit land zijn binnenkort beschikbaar.",
+    "chooseAgain": "Kies een ander land",
+    "loadError": "De tentoonstellingsgegevens konden niet worden geladen. Probeer het later opnieuw."
   },
   "footer": {
     "tagline": "Een foto, een oneindig moment."
@@ -134,7 +146,7 @@
     "registerSubtitle": "Maak een account aan en ontdek de tentoonstellingen",
     "email": "E-mailadres",
     "emailPlaceholder": "jij@voorbeeld.nl",
-    "username": "Gebruikersnaam",
+    "username": "Profielnaam",
     "usernamePlaceholder": "Je weergavenaam",
     "password": "Wachtwoord",
     "confirmPassword": "Wachtwoord bevestigen",
@@ -152,11 +164,32 @@
     "registrationSuccess": "Registratie geslaagd! Log in met je accountgegevens.",
     "emailRequired": "E-mailadres is verplicht",
     "emailInvalid": "Vul een geldig e-mailadres in",
-    "usernameRequired": "Gebruikersnaam is verplicht",
-    "usernameMin": "De gebruikersnaam moet minimaal 3 tekens bevatten",
+    "usernameRequired": "Profielnaam is verplicht",
+    "usernameMax": "Maximaal 12 tekens na het verwijderen van spaties aan begin en einde",
+    "usernameRequirements": "Naamvereisten",
     "passwordRequired": "Wachtwoord is verplicht",
-    "passwordMin": "Het wachtwoord moet minimaal 6 tekens bevatten",
+    "passwordMin": "Minimaal 8 tekens",
+    "passwordUppercase": "Minimaal één hoofdletter",
+    "passwordLowercase": "Minimaal één kleine letter",
+    "passwordNumber": "Minimaal één cijfer",
+    "passwordMax": "Maximaal 72 tekens",
+    "passwordRequirements": "Wachtwoordvereisten",
     "passwordMismatch": "De wachtwoorden komen niet overeen"
+  },
+  "profileEdit": {
+    "title": "Profiel bewerken",
+    "back": "Terug",
+    "profileName": "Profielnaam",
+    "profileNamePlaceholder": "Je weergavenaam",
+    "profileNameRequired": "De naam mag niet leeg zijn",
+    "profileNameMax": "Maximaal 12 tekens na het verwijderen van spaties aan begin en einde",
+    "bioLabel": "Over mij (optioneel)",
+    "bioPlaceholder": "Vertel iets over jezelf",
+    "save": "Opslaan",
+    "saving": "Opslaan…",
+    "cancel": "Annuleren",
+    "updateSuccess": "Profiel bijgewerkt.",
+    "updateError": "Het profiel kon niet worden bijgewerkt."
   },
   "profilePage": {
     "eyebrow": "PROFIEL",

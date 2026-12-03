@@ -1,4 +1,14 @@
-﻿export type Country = 'JAPAN' | 'FRANCE' | 'ITALY' | 'USA' | 'GERMANY' | 'SPAIN' | 'UK' | 'CANADA'
+export type Country =
+  | 'JAPAN'
+  | 'FRANCE'
+  | 'ITALY'
+  | 'USA'
+  | 'GERMANY'
+  | 'SPAIN'
+  | 'UK'
+  | 'CANADA'
+  | 'AUSTRALIA'
+  | 'NETHERLANDS'
 export type Category = 'Gallery' | 'Dream'
 export type BoothType = 'gallery' | 'dream'
 
