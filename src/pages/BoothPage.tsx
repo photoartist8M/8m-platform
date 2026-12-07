@@ -1,8 +1,9 @@
 import { useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { useState, useEffect, lazy, Suspense } from 'react'
+import { useState, useEffect, useMemo, lazy, Suspense } from 'react'
 import { fetchExhibitionById } from '../lib/supabase'
 import type { Exhibition } from '../types'
+import { normalizeLook } from '../three/look/catalog'
 import '../styles/pages/boothPage.css'
 
 // 3D 表示は Gallery のときだけ読み込む（TOP や一覧には three.js を含めない）
@@ -14,6 +15,10 @@ export default function BoothPage() {
   const { exhibitionId } = useParams<{ exhibitionId: string }>()
   const [exhibition, setExhibition] = useState<Exhibition | null>(null)
   const [loading, setLoading] = useState(true)
+  const galleryLook = useMemo(
+    () => exhibition ? normalizeLook(exhibition.look) : undefined,
+    [exhibition],
+  )
 
   useEffect(() => {
     const loadExhibition = async () => {
@@ -83,7 +88,13 @@ export default function BoothPage() {
           {exhibition.boothType === 'gallery' ? (
             <div className="gallery-booth-content">
               <Suspense fallback={<div className="booth-not-found"><p>読み込み中...</p></div>}>
-                <GalleryViewer images={exhibition.images} />
+                <GalleryViewer
+                  images={exhibition.images}
+                  look={galleryLook}
+                  title={exhibition.title}
+                  artist={exhibition.artist}
+                  captions={exhibition.artworkTitles}
+                />
               </Suspense>
               <div className="gallery-info">
                 <h2>{exhibition.title}</h2>

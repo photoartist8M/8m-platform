@@ -274,6 +274,95 @@
       "enterExhibition": "Entra in questa mostra"
     }
   },
+  "lookCatalog": {
+    "frame": {
+      "slimblack": "Nero sottile",
+      "slimwhite": "Bianco sottile",
+      "float": "Flottante",
+      "wood": "Legno",
+      "gold": "Oro",
+      "wide": "Nero largo"
+    },
+    "matSize": {
+      "none": "Nessuno",
+      "slim": "Sottile",
+      "standard": "Standard",
+      "wide": "Largo"
+    },
+    "matColor": {
+      "white": "Bianco",
+      "ivory": "Avorio",
+      "gray": "Grigio",
+      "black": "Nero"
+    },
+    "wall": {
+      "white": "Bianco",
+      "offwhite": "Bianco avorio",
+      "lgrey": "Grigio chiaro",
+      "wgrey": "Grigio caldo",
+      "char": "Antracite",
+      "black": "Nero",
+      "navy": "Blu navy",
+      "sage": "Salvia",
+      "wine": "Bordeaux",
+      "rose": "Rosa antico",
+      "lime": "Intonaco a calce",
+      "conc": "Cemento",
+      "mortar": "Malta",
+      "brickw": "Mattone bianco",
+      "brickr": "Mattone rosso",
+      "marble": "Marmo",
+      "linen": "Lino",
+      "washi": "Carta washi",
+      "stripe": "Righe",
+      "damask": "Damasco"
+    },
+    "space": {
+      "museum": "Cubo bianco",
+      "gallery": "Galleria con pavimento in legno",
+      "loft": "Magazzino ristrutturato",
+      "living": "Soggiorno",
+      "lounge": "Lounge d’hotel",
+      "night": "Galleria notturna",
+      "g8m": "8M GALLERY (chiara)",
+      "d8m": "8M DREAM (scura)",
+      "window": "Spazio con finestra"
+    },
+    "light": {
+      "auto": "Automatico",
+      "soft": "Morbida",
+      "natural": "Naturale",
+      "moody": "Atmosferica",
+      "led": "Linea luminosa indiretta"
+    },
+    "preset": {
+      "whitecube": "Cubo bianco",
+      "woodgallery": "Galleria con pavimento in legno",
+      "concrete": "Magazzino in cemento",
+      "living": "Soggiorno accogliente",
+      "japaneseModern": "Moderno giapponese",
+      "classic": "Salone classico",
+      "night": "Galleria notturna",
+      "gallery8m": "8M GALLERY (chiara)",
+      "dream8m": "8M DREAM (scura)",
+      "brightWindow": "Spazio luminoso con finestra"
+    },
+    "legacyWall": {
+      "ivory": "Avorio",
+      "white": "Bianco puro",
+      "warmGray": "Grigio caldo",
+      "coolGray": "Grigio freddo",
+      "charcoal": "Antracite",
+      "black": "Nero",
+      "navy": "Blu navy profondo",
+      "burgundy": "Bordeaux scuro"
+    },
+    "legacyFrame": {
+      "white": "Cornice bianca sottile",
+      "black": "Cornice nera sottile",
+      "silver": "Cornice argentata sottile"
+    }
+  },
   "language": {
     "ja": "日本語",
     "en": "English",

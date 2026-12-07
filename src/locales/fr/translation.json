@@ -274,6 +274,95 @@
       "enterExhibition": "Entrer dans cette exposition"
     }
   },
+  "lookCatalog": {
+    "frame": {
+      "slimblack": "Noir fin",
+      "slimwhite": "Blanc fin",
+      "float": "Flottant",
+      "wood": "Bois",
+      "gold": "Or",
+      "wide": "Noir large"
+    },
+    "matSize": {
+      "none": "Aucun",
+      "slim": "Fin",
+      "standard": "Standard",
+      "wide": "Large"
+    },
+    "matColor": {
+      "white": "Blanc",
+      "ivory": "Ivoire",
+      "gray": "Gris",
+      "black": "Noir"
+    },
+    "wall": {
+      "white": "Blanc",
+      "offwhite": "Blanc cassé",
+      "lgrey": "Gris clair",
+      "wgrey": "Gris chaud",
+      "char": "Charbon",
+      "black": "Noir",
+      "navy": "Bleu marine",
+      "sage": "Sauge",
+      "wine": "Vin",
+      "rose": "Rose poudré",
+      "lime": "Enduit à la chaux",
+      "conc": "Béton",
+      "mortar": "Mortier",
+      "brickw": "Brique blanche",
+      "brickr": "Brique rouge",
+      "marble": "Marbre",
+      "linen": "Lin",
+      "washi": "Papier washi",
+      "stripe": "Rayures",
+      "damask": "Damas"
+    },
+    "space": {
+      "museum": "Cube blanc",
+      "gallery": "Galerie au parquet",
+      "loft": "Entrepôt réaménagé",
+      "living": "Salon",
+      "lounge": "Salon d’hôtel",
+      "night": "Galerie nocturne",
+      "g8m": "8M GALLERY (clair)",
+      "d8m": "8M DREAM (sombre)",
+      "window": "Espace avec fenêtre"
+    },
+    "light": {
+      "auto": "Automatique",
+      "soft": "Douce",
+      "natural": "Naturelle",
+      "moody": "Ambiance sombre",
+      "led": "Ligne lumineuse indirecte"
+    },
+    "preset": {
+      "whitecube": "Cube blanc",
+      "woodgallery": "Galerie au parquet",
+      "concrete": "Entrepôt en béton",
+      "living": "Salon chaleureux",
+      "japaneseModern": "Moderne japonais",
+      "classic": "Salon classique",
+      "night": "Galerie nocturne",
+      "gallery8m": "8M GALLERY (clair)",
+      "dream8m": "8M DREAM (sombre)",
+      "brightWindow": "Espace lumineux avec fenêtre"
+    },
+    "legacyWall": {
+      "ivory": "Ivoire",
+      "white": "Blanc pur",
+      "warmGray": "Gris chaud",
+      "coolGray": "Gris froid",
+      "charcoal": "Charbon",
+      "black": "Noir",
+      "navy": "Bleu marine profond",
+      "burgundy": "Bordeaux profond"
+    },
+    "legacyFrame": {
+      "white": "Cadre blanc fin",
+      "black": "Cadre noir fin",
+      "silver": "Cadre argent fin"
+    }
+  },
   "language": {
     "ja": "日本語",
     "en": "English",

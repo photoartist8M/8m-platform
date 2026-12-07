@@ -274,6 +274,95 @@
       "enterExhibition": "Diese Ausstellung betreten"
     }
   },
+  "lookCatalog": {
+    "frame": {
+      "slimblack": "Schmaler schwarzer Rahmen",
+      "slimwhite": "Schmaler weißer Rahmen",
+      "float": "Schwebend",
+      "wood": "Holz",
+      "gold": "Gold",
+      "wide": "Breiter schwarzer Rahmen"
+    },
+    "matSize": {
+      "none": "Keiner",
+      "slim": "Schmal",
+      "standard": "Standard",
+      "wide": "Breit"
+    },
+    "matColor": {
+      "white": "Weiß",
+      "ivory": "Elfenbein",
+      "gray": "Grau",
+      "black": "Schwarz"
+    },
+    "wall": {
+      "white": "Weiß",
+      "offwhite": "Cremeweiß",
+      "lgrey": "Hellgrau",
+      "wgrey": "Warmgrau",
+      "char": "Anthrazit",
+      "black": "Schwarz",
+      "navy": "Marineblau",
+      "sage": "Salbeigrün",
+      "wine": "Weinrot",
+      "rose": "Altrosa",
+      "lime": "Kalkputz",
+      "conc": "Beton",
+      "mortar": "Mörtel",
+      "brickw": "Weißer Backstein",
+      "brickr": "Roter Backstein",
+      "marble": "Marmor",
+      "linen": "Leinen",
+      "washi": "Washi-Papier",
+      "stripe": "Streifen",
+      "damask": "Damast"
+    },
+    "space": {
+      "museum": "Weißer Kubus",
+      "gallery": "Galerie mit Holzboden",
+      "loft": "Umgebautes Lagerhaus",
+      "living": "Wohnzimmer",
+      "lounge": "Hotel-Lounge",
+      "night": "Nachtgalerie",
+      "g8m": "8M GALLERY (hell)",
+      "d8m": "8M DREAM (dunkel)",
+      "window": "Raum mit Fenster"
+    },
+    "light": {
+      "auto": "Automatisch",
+      "soft": "Sanft",
+      "natural": "Natürlich",
+      "moody": "Stimmungsvoll",
+      "led": "Indirekte Lichtleiste"
+    },
+    "preset": {
+      "whitecube": "Weißer Kubus",
+      "woodgallery": "Galerie mit Holzboden",
+      "concrete": "Betonlager",
+      "living": "Gemütliches Wohnzimmer",
+      "japaneseModern": "Japanisch-modern",
+      "classic": "Klassischer Salon",
+      "night": "Nachtgalerie",
+      "gallery8m": "8M GALLERY (hell)",
+      "dream8m": "8M DREAM (dunkel)",
+      "brightWindow": "Heller Raum mit Fenster"
+    },
+    "legacyWall": {
+      "ivory": "Elfenbein",
+      "white": "Reinweiß",
+      "warmGray": "Warmgrau",
+      "coolGray": "Kaltgrau",
+      "charcoal": "Anthrazit",
+      "black": "Schwarz",
+      "navy": "Dunkles Marineblau",
+      "burgundy": "Dunkles Burgunderrot"
+    },
+    "legacyFrame": {
+      "white": "Schmaler weißer Rahmen",
+      "black": "Schmaler schwarzer Rahmen",
+      "silver": "Schmaler silberner Rahmen"
+    }
+  },
   "language": {
     "ja": "日本語",
     "en": "English",

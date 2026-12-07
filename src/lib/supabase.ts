@@ -93,6 +93,7 @@ export const fetchExhibitionById = async (id: string): Promise<Exhibition | null
       viewingTime: exhibition.viewing_time || 0,
       thumbnailImage: mediaItems.length > 0 ? mediaItems[0].image_url : '',
       images: mediaItems.map((item) => item.image_url),
+      artworkTitles: mediaItems.map((item) => item.title),
       description: exhibition.description || '',
       descriptionEn: exhibition.description, // 別カラムなければ同じものを使う
       boothType: exhibition.category === 'Dream' ? 'dream' : 'gallery',
@@ -100,6 +101,7 @@ export const fetchExhibitionById = async (id: string): Promise<Exhibition | null
       createdAt: exhibition.created_at,
       updatedAt: exhibition.updated_at,
       isPublic: exhibition.is_public,
+      look: exhibition.look,
     }
 
     return result

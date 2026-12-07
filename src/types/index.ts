@@ -1,3 +1,5 @@
+import type { LookV1 } from '../three/look/catalog'
+
 export type Country =
   | 'JAPAN'
   | 'FRANCE'
@@ -32,6 +34,8 @@ export interface Exhibition {
   createdAt?: string
   updatedAt?: string
   isPublic?: boolean
+  look?: LookV1 | null
+  artworkTitles?: string[]
 }
 
 export interface CountryData {

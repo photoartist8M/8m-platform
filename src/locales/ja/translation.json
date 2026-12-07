@@ -274,6 +274,95 @@
       "enterExhibition": "この展示に入る"
     }
   },
+  "lookCatalog": {
+    "frame": {
+      "slimblack": "細い黒",
+      "slimwhite": "細い白",
+      "float": "フロート",
+      "wood": "木",
+      "gold": "金",
+      "wide": "太い黒"
+    },
+    "matSize": {
+      "none": "なし",
+      "slim": "細",
+      "standard": "標準",
+      "wide": "太"
+    },
+    "matColor": {
+      "white": "ホワイト",
+      "ivory": "アイボリー",
+      "gray": "グレー",
+      "black": "ブラック"
+    },
+    "wall": {
+      "white": "白",
+      "offwhite": "オフホワイト",
+      "lgrey": "ライトグレー",
+      "wgrey": "ウォームグレー",
+      "char": "チャコール",
+      "black": "ブラック",
+      "navy": "ネイビー",
+      "sage": "セージ",
+      "wine": "ワイン",
+      "rose": "ダスティローズ",
+      "lime": "漆喰",
+      "conc": "コンクリート",
+      "mortar": "モルタル",
+      "brickw": "白レンガ",
+      "brickr": "赤レンガ",
+      "marble": "大理石",
+      "linen": "リネン",
+      "washi": "和紙",
+      "stripe": "ストライプ",
+      "damask": "ダマスク"
+    },
+    "space": {
+      "museum": "ホワイトキューブ",
+      "gallery": "木床のギャラリー",
+      "loft": "倉庫リノベ",
+      "living": "リビング",
+      "lounge": "ホテルラウンジ",
+      "night": "夜のギャラリー",
+      "g8m": "8M GALLERY（明るい）",
+      "d8m": "8M DREAM（暗い）",
+      "window": "窓のある空間"
+    },
+    "light": {
+      "auto": "おまかせ",
+      "soft": "ソフト",
+      "natural": "ナチュラル",
+      "moody": "ムーディー",
+      "led": "間接ライン"
+    },
+    "preset": {
+      "whitecube": "ホワイトキューブ",
+      "woodgallery": "木床のギャラリー",
+      "concrete": "コンクリートの倉庫",
+      "living": "温かいリビング",
+      "japaneseModern": "和モダン",
+      "classic": "クラシックサロン",
+      "night": "夜のギャラリー",
+      "gallery8m": "8M GALLERY（明るい）",
+      "dream8m": "8M DREAM（暗い）",
+      "brightWindow": "窓のある明るい空間"
+    },
+    "legacyWall": {
+      "ivory": "アイボリー",
+      "white": "ピュアホワイト",
+      "warmGray": "ウォームグレー",
+      "coolGray": "クールグレー",
+      "charcoal": "チャコール",
+      "black": "ブラック",
+      "navy": "ディープネイビー",
+      "burgundy": "ディープバーガンディ"
+    },
+    "legacyFrame": {
+      "white": "細い白枠",
+      "black": "細い黒枠",
+      "silver": "細い銀枠"
+    }
+  },
   "language": {
     "ja": "日本語",
     "en": "English",

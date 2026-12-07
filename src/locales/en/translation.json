@@ -274,6 +274,95 @@
       "enterExhibition": "Enter this exhibition"
     }
   },
+  "lookCatalog": {
+    "frame": {
+      "slimblack": "Slim black",
+      "slimwhite": "Slim white",
+      "float": "Floating",
+      "wood": "Wood",
+      "gold": "Gold",
+      "wide": "Wide black"
+    },
+    "matSize": {
+      "none": "None",
+      "slim": "Slim",
+      "standard": "Standard",
+      "wide": "Wide"
+    },
+    "matColor": {
+      "white": "White",
+      "ivory": "Ivory",
+      "gray": "Gray",
+      "black": "Black"
+    },
+    "wall": {
+      "white": "White",
+      "offwhite": "Off-white",
+      "lgrey": "Light gray",
+      "wgrey": "Warm gray",
+      "char": "Charcoal",
+      "black": "Black",
+      "navy": "Navy",
+      "sage": "Sage",
+      "wine": "Wine",
+      "rose": "Dusty rose",
+      "lime": "Limewash",
+      "conc": "Concrete",
+      "mortar": "Mortar",
+      "brickw": "White brick",
+      "brickr": "Red brick",
+      "marble": "Marble",
+      "linen": "Linen",
+      "washi": "Washi paper",
+      "stripe": "Stripes",
+      "damask": "Damask"
+    },
+    "space": {
+      "museum": "White cube",
+      "gallery": "Wood-floor gallery",
+      "loft": "Converted warehouse",
+      "living": "Living room",
+      "lounge": "Hotel lounge",
+      "night": "Night gallery",
+      "g8m": "8M GALLERY (bright)",
+      "d8m": "8M DREAM (dark)",
+      "window": "Room with a window"
+    },
+    "light": {
+      "auto": "Automatic",
+      "soft": "Soft",
+      "natural": "Natural",
+      "moody": "Moody",
+      "led": "Indirect light strip"
+    },
+    "preset": {
+      "whitecube": "White cube",
+      "woodgallery": "Wood-floor gallery",
+      "concrete": "Concrete warehouse",
+      "living": "Warm living room",
+      "japaneseModern": "Japanese modern",
+      "classic": "Classic salon",
+      "night": "Night gallery",
+      "gallery8m": "8M GALLERY (bright)",
+      "dream8m": "8M DREAM (dark)",
+      "brightWindow": "Bright room with a window"
+    },
+    "legacyWall": {
+      "ivory": "Ivory",
+      "white": "Pure white",
+      "warmGray": "Warm gray",
+      "coolGray": "Cool gray",
+      "charcoal": "Charcoal",
+      "black": "Black",
+      "navy": "Deep navy",
+      "burgundy": "Deep burgundy"
+    },
+    "legacyFrame": {
+      "white": "Slim white frame",
+      "black": "Slim black frame",
+      "silver": "Slim silver frame"
+    }
+  },
   "language": {
     "ja": "日本語",
     "en": "English",

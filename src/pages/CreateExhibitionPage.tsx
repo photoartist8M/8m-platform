@@ -1,12 +1,12 @@
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useAuth } from '../hooks/useAuth'
 import { useEntitlements } from '../hooks/useEntitlements'
 import { supabase } from '../lib/supabase'
 import GalleryViewer from '../three/gallery/GalleryViewer'
 import GalleryLookPanel from '../three/gallery/GalleryLookPanel'
-import { DEFAULT_LOOK, type GalleryLook } from '../three/gallery/galleryLook'
+import { DEFAULT_LOOK, toLookV1, type GalleryLook } from '../three/gallery/galleryLook'
 import '../styles/pages/createExhibitionPage.css'
 
 interface ExhibitionFormData {
@@ -45,6 +45,11 @@ export default function CreateExhibitionPage() {
 
   // 空間の見た目（壁・額縁・マット・照明）。3Dプレビューに即時反映される
   const [look, setLook] = useState<GalleryLook>(DEFAULT_LOOK)
+  const previewLook = useMemo(() => toLookV1(look), [look])
+  const previewArtworkTitles = useMemo(
+    () => formData.images.map((image) => image.name.replace(/\.[^.]+$/, '')),
+    [formData.images],
+  )
 
   useEffect(() => {
     let cancelled = false
@@ -432,7 +437,13 @@ export default function CreateExhibitionPage() {
                 <div className="form-group">
                   <h3>空間の見た目</h3>
                   <GalleryLookPanel look={look} onChange={setLook} />
-                  <GalleryViewer images={previews} look={look} />
+                  <GalleryViewer
+                    images={previews}
+                    look={previewLook}
+                    title={formData.title}
+                    artist={user?.profile_name ?? ''}
+                    captions={previewArtworkTitles}
+                  />
                 </div>
               )}
 

@@ -1,51 +1,40 @@
-// src/three/gallery/galleryLook.ts
-// ユーザーが制作画面で選ぶ「見た目」の設定。Three.js に依存しない純粋なデータ定義。
+import {
+  GALLERY_COMPATIBILITY,
+  LIGHTS,
+  type FrameId as CatalogFrameId,
+  type LookV1,
+  type WallId as CatalogWallId,
+} from '../look/catalog'
 
 export const LOOK_VERSION = 1 as const
 
-// 壁の色：固定パレット8色（アイボリーが初期値）
 export const WALL_TONES = {
-  ivory: { label: 'アイボリー', css: '#F2F0E9' },
-  white: { label: 'ピュアホワイト', css: '#FAFAF8' },
-  warmGray: { label: 'ウォームグレー', css: '#D6D2CB' },
-  coolGray: { label: 'クールグレー', css: '#C8CDD2' },
-  charcoal: { label: 'チャコール', css: '#383A3D' },
-  black: { label: 'ブラック', css: '#202124' },
-  navy: { label: 'ディープネイビー', css: '#263342' },
-  burgundy: { label: 'ディープバーガンディ', css: '#493238' },
+  ivory: { nameKey: GALLERY_COMPATIBILITY.wallTones.ivory.nameKey, css: GALLERY_COMPATIBILITY.wallTones.ivory.params.baseColor },
+  white: { nameKey: GALLERY_COMPATIBILITY.wallTones.white.nameKey, css: GALLERY_COMPATIBILITY.wallTones.white.params.baseColor },
+  warmGray: { nameKey: GALLERY_COMPATIBILITY.wallTones.warmGray.nameKey, css: GALLERY_COMPATIBILITY.wallTones.warmGray.params.baseColor },
+  coolGray: { nameKey: GALLERY_COMPATIBILITY.wallTones.coolGray.nameKey, css: GALLERY_COMPATIBILITY.wallTones.coolGray.params.baseColor },
+  charcoal: { nameKey: GALLERY_COMPATIBILITY.wallTones.charcoal.nameKey, css: GALLERY_COMPATIBILITY.wallTones.charcoal.params.baseColor },
+  black: { nameKey: GALLERY_COMPATIBILITY.wallTones.black.nameKey, css: GALLERY_COMPATIBILITY.wallTones.black.params.baseColor },
+  navy: { nameKey: GALLERY_COMPATIBILITY.wallTones.navy.nameKey, css: GALLERY_COMPATIBILITY.wallTones.navy.params.baseColor },
+  burgundy: { nameKey: GALLERY_COMPATIBILITY.wallTones.burgundy.nameKey, css: GALLERY_COMPATIBILITY.wallTones.burgundy.params.baseColor },
 } as const
 export type WallTone = keyof typeof WALL_TONES
 
-// 額縁の細い枠の色（3択）
 export const FRAME_LINES = {
-  white: { label: '細い白枠', css: '#FFFFFF', roughness: 0.5 },
-  black: { label: '細い黒枠', css: '#1F1F1F', roughness: 0.35 },
-  silver: { label: '細い銀枠', css: '#C4C8CD', roughness: 0.3 },
+  white: { nameKey: GALLERY_COMPATIBILITY.frameLines.white.nameKey, css: GALLERY_COMPATIBILITY.frameLines.white.params.color, roughness: GALLERY_COMPATIBILITY.frameLines.white.params.roughness },
+  black: { nameKey: GALLERY_COMPATIBILITY.frameLines.black.nameKey, css: GALLERY_COMPATIBILITY.frameLines.black.params.color, roughness: GALLERY_COMPATIBILITY.frameLines.black.params.roughness },
+  silver: { nameKey: GALLERY_COMPATIBILITY.frameLines.silver.nameKey, css: GALLERY_COMPATIBILITY.frameLines.silver.params.color, roughness: GALLERY_COMPATIBILITY.frameLines.silver.params.roughness },
 } as const
 export type FrameLine = keyof typeof FRAME_LINES
 
-// 照明（3種類）。数値は初期推定値で、実際の表示を見て調整する。
 export const LIGHTING = {
-  soft: {
-    label: 'ソフト',
-    ambient: 0.5, hemisphere: 0.9, key: 0.25,
-    spot: 4, spotAngle: 0.8, spotPenumbra: 1.0,
-    tint: '#FFF8F0',
-  },
-  natural: {
-    label: 'ナチュラル',
-    ambient: 0.35, hemisphere: 0.7, key: 0.25,
-    spot: 6, spotAngle: 0.7, spotPenumbra: 1.0,
-    tint: '#FFFFFF',
-  },
-  moody: {
-    label: 'ムーディー',
-    ambient: 0.15, hemisphere: 0.35, key: 0.1,
-    spot: 9, spotAngle: 0.45, spotPenumbra: 0.9,
-    tint: '#FFF7EE',
-  },
+  soft: { nameKey: LIGHTS.soft.nameKey, ...LIGHTS.soft.params.gallery },
+  natural: { nameKey: LIGHTS.natural.nameKey, ...LIGHTS.natural.params.gallery },
+  moody: { nameKey: LIGHTS.moody.nameKey, ...LIGHTS.moody.params.gallery },
 } as const
 export type Lighting = keyof typeof LIGHTING
+
+export const GALLERY_MAT_SIZES = { withoutMat: 0, withMat: 2 } as const
 
 export type GalleryLook = {
   templateVersion: typeof LOOK_VERSION
@@ -61,6 +50,34 @@ export const DEFAULT_LOOK: GalleryLook = {
   frameLine: 'black',
   mat: true,
   lighting: 'soft',
+}
+
+const LEGACY_FRAME_IDS: Record<FrameLine, CatalogFrameId> = {
+  white: 'legacy-white-frame',
+  black: 'legacy-black-frame',
+  silver: 'legacy-silver-frame',
+}
+
+const LEGACY_WALL_IDS: Record<WallTone, CatalogWallId> = {
+  ivory: 'legacy-ivory',
+  white: 'legacy-white',
+  warmGray: 'legacy-warm-gray',
+  coolGray: 'legacy-cool-gray',
+  charcoal: 'legacy-charcoal',
+  black: 'legacy-black',
+  navy: 'legacy-navy',
+  burgundy: 'legacy-burgundy',
+}
+
+export function toLookV1(look: GalleryLook): LookV1 {
+  return {
+    v: 1,
+    frame: LEGACY_FRAME_IDS[look.frameLine],
+    mat: { size: look.mat ? GALLERY_MAT_SIZES.withMat : GALLERY_MAT_SIZES.withoutMat, color: 'white' },
+    wall: LEGACY_WALL_IDS[look.wallTone],
+    space: 'museum',
+    light: look.lighting,
+  }
 }
 
 const hasOwn = (obj: object, key: string) => Object.prototype.hasOwnProperty.call(obj, key)

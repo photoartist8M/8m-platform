@@ -1,19 +1,22 @@
 // src/three/gallery/GalleryViewer.tsx
 // Gallery テンプレートの3D表示（React 側の窓口）。
-// 画像が変わったときだけ部屋を組み直し、見た目の設定が変わったときは値だけ反映する。
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { computeGalleryLayout } from './layoutEngine'
 import { buildGalleryScene, type GalleryScene } from './galleryScene'
-import { DEFAULT_LOOK, type GalleryLook } from './galleryLook'
+import { DEFAULT_LOOK, type LookV1 } from '../look/catalog'
 import './GalleryViewer.css'
 
 type Props = {
   images: string[]
-  look?: GalleryLook
+  look?: LookV1
+  title?: string
+  artist?: string
+  captions?: string[]
 }
 
 const MAX_TEXTURE_SIZE = 2048
+const EMPTY_CAPTIONS: string[] = []
 
 function loadImage(url: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -35,7 +38,9 @@ function toTexture(img: HTMLImageElement): THREE.Texture {
     const canvas = document.createElement('canvas')
     canvas.width = Math.round(img.naturalWidth * scale)
     canvas.height = Math.round(img.naturalHeight * scale)
-    canvas.getContext('2d')?.drawImage(img, 0, 0, canvas.width, canvas.height)
+    const context = canvas.getContext('2d')
+    if (!context) throw new Error('Canvas 2D context is unavailable')
+    context.drawImage(img, 0, 0, canvas.width, canvas.height)
     texture = new THREE.CanvasTexture(canvas)
   }
   texture.colorSpace = THREE.SRGBColorSpace
@@ -43,11 +48,17 @@ function toTexture(img: HTMLImageElement): THREE.Texture {
   return texture
 }
 
-export default function GalleryViewer({ images, look = DEFAULT_LOOK }: Props) {
+export default function GalleryViewer({
+  images,
+  look = DEFAULT_LOOK,
+  title = '',
+  artist = '',
+  captions = EMPTY_CAPTIONS,
+}: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const sceneRef = useRef<GalleryScene | null>(null)
   const lookRef = useRef(look)
-  lookRef.current = look
+  const metadataRef = useRef({ title, artist, captions })
 
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
   const [message, setMessage] = useState('')
@@ -55,6 +66,11 @@ export default function GalleryViewer({ images, look = DEFAULT_LOOK }: Props) {
   const [isTouch] = useState(
     () => typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches === true,
   )
+
+  useEffect(() => {
+    lookRef.current = look
+    metadataRef.current = { title, artist, captions }
+  }, [look, title, artist, captions])
 
   // 画像が変わったときだけ部屋を組み直す
   useEffect(() => {
@@ -68,7 +84,8 @@ export default function GalleryViewer({ images, look = DEFAULT_LOOK }: Props) {
     }
 
     let cancelled = false
-    let dispose: (() => void) | null = null
+    let builtScene: GalleryScene | null = null
+    let textures: THREE.Texture[] = []
 
     const run = async () => {
       setStatus('loading')
@@ -97,33 +114,55 @@ export default function GalleryViewer({ images, look = DEFAULT_LOOK }: Props) {
         return
       }
 
-      const textures = loaded.map(toTexture)
-      const built = buildGalleryScene({
-        container,
-        textures,
-        layout,
-        look: lookRef.current,
-        onInteract: () => setShowHint(false),
-      })
-      sceneRef.current = built
-      dispose = built.dispose
-      setStatus('ready')
+      try {
+        for (const image of loaded) textures.push(toTexture(image))
+        builtScene = buildGalleryScene({
+          container,
+          textures,
+          layout,
+          look: lookRef.current,
+          metadata: metadataRef.current,
+          onInteract: () => setShowHint(false),
+        })
+        if (cancelled) {
+          builtScene.dispose()
+          return
+        }
+        sceneRef.current = builtScene
+        setStatus('ready')
+      } catch (sceneError) {
+        for (const texture of textures) texture.dispose()
+        textures = []
+        if (!cancelled) {
+          setStatus('error')
+          setMessage(sceneError instanceof Error ? sceneError.message : '3D空間を作成できませんでした')
+        }
+      }
     }
 
     run()
 
     return () => {
       cancelled = true
-      dispose?.()
-      dispose = null
-      sceneRef.current = null
+      builtScene?.dispose()
+      if (!builtScene) {
+        for (const texture of textures) texture.dispose()
+      }
+      if (sceneRef.current === builtScene) sceneRef.current = null
     }
   }, [images])
 
-  // 見た目の設定が変わったときは、3D の値だけを更新する（再読み込みしない）
+  // 空間の構造が変わる設定もあるため、生成済みリソースを破棄して空間を再構築する
   useEffect(() => {
-    sceneRef.current?.applyLook(look)
-  }, [look])
+    try {
+      sceneRef.current?.update(look, { title, artist, captions })
+    } catch (sceneError) {
+      sceneRef.current?.dispose()
+      sceneRef.current = null
+      setStatus('error')
+      setMessage(sceneError instanceof Error ? sceneError.message : '3D空間を更新できませんでした')
+    }
+  }, [look, title, artist, captions])
 
   return (
     <div className="gallery-viewer-wrap">

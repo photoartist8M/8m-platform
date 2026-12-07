@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { FRAME_LINES, LIGHTING, WALL_TONES, withLook, type FrameLine, type GalleryLook, type Lighting, type WallTone } from './galleryLook'
 import './GalleryLookPanel.css'
 
@@ -11,6 +12,7 @@ const frameKeys = Object.keys(FRAME_LINES) as FrameLine[]
 const lightingKeys = Object.keys(LIGHTING) as Lighting[]
 
 export default function GalleryLookPanel({ look, onChange }: Props) {
+  const { t } = useTranslation()
   const update = (patch: Partial<Omit<GalleryLook, 'templateVersion'>>) => onChange(withLook(look, patch))
 
   return (
@@ -30,7 +32,7 @@ export default function GalleryLookPanel({ look, onChange }: Props) {
                 onClick={() => update({ wallTone: key })}
               >
                 <span className="glp-chip" style={{ background: tone.css }} aria-hidden="true" />
-                <span className="glp-text">{tone.label}</span>
+                <span className="glp-text">{t(tone.nameKey)}</span>
               </button>
             )
           })}
@@ -48,7 +50,7 @@ export default function GalleryLookPanel({ look, onChange }: Props) {
               aria-pressed={look.frameLine === key}
               onClick={() => update({ frameLine: key })}
             >
-              {FRAME_LINES[key].label}
+              {t(FRAME_LINES[key].nameKey)}
             </button>
           ))}
         </div>
@@ -87,7 +89,7 @@ export default function GalleryLookPanel({ look, onChange }: Props) {
               aria-pressed={look.lighting === key}
               onClick={() => update({ lighting: key })}
             >
-              {LIGHTING[key].label}
+              {t(LIGHTING[key].nameKey)}
             </button>
           ))}
         </div>

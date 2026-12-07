@@ -274,6 +274,95 @@
       "enterExhibition": "Deze tentoonstelling openen"
     }
   },
+  "lookCatalog": {
+    "frame": {
+      "slimblack": "Smalle zwarte lijst",
+      "slimwhite": "Smalle witte lijst",
+      "float": "Zwevend",
+      "wood": "Hout",
+      "gold": "Goud",
+      "wide": "Brede zwarte lijst"
+    },
+    "matSize": {
+      "none": "Geen",
+      "slim": "Smal",
+      "standard": "Standaard",
+      "wide": "Breed"
+    },
+    "matColor": {
+      "white": "Wit",
+      "ivory": "Ivoor",
+      "gray": "Grijs",
+      "black": "Zwart"
+    },
+    "wall": {
+      "white": "Wit",
+      "offwhite": "Gebroken wit",
+      "lgrey": "Lichtgrijs",
+      "wgrey": "Warmgrijs",
+      "char": "Antraciet",
+      "black": "Zwart",
+      "navy": "Marineblauw",
+      "sage": "Saliegroen",
+      "wine": "Wijnrood",
+      "rose": "Oudroze",
+      "lime": "Kalkpleister",
+      "conc": "Beton",
+      "mortar": "Mortel",
+      "brickw": "Witte baksteen",
+      "brickr": "Rode baksteen",
+      "marble": "Marmer",
+      "linen": "Linnen",
+      "washi": "Washi-papier",
+      "stripe": "Strepen",
+      "damask": "Damast"
+    },
+    "space": {
+      "museum": "Witte kubus",
+      "gallery": "Galerie met houten vloer",
+      "loft": "Verbouwde loods",
+      "living": "Woonkamer",
+      "lounge": "Hotel-lounge",
+      "night": "Nachtgalerie",
+      "g8m": "8M GALLERY (licht)",
+      "d8m": "8M DREAM (donker)",
+      "window": "Ruimte met raam"
+    },
+    "light": {
+      "auto": "Automatisch",
+      "soft": "Zacht",
+      "natural": "Natuurlijk",
+      "moody": "Sfeervol",
+      "led": "Indirecte lichtlijn"
+    },
+    "preset": {
+      "whitecube": "Witte kubus",
+      "woodgallery": "Galerie met houten vloer",
+      "concrete": "Betonnen loods",
+      "living": "Warme woonkamer",
+      "japaneseModern": "Japans modern",
+      "classic": "Klassieke salon",
+      "night": "Nachtgalerie",
+      "gallery8m": "8M GALLERY (licht)",
+      "dream8m": "8M DREAM (donker)",
+      "brightWindow": "Lichte ruimte met raam"
+    },
+    "legacyWall": {
+      "ivory": "Ivoor",
+      "white": "Zuiver wit",
+      "warmGray": "Warmgrijs",
+      "coolGray": "Koelgrijs",
+      "charcoal": "Antraciet",
+      "black": "Zwart",
+      "navy": "Diep marineblauw",
+      "burgundy": "Diep bordeaux"
+    },
+    "legacyFrame": {
+      "white": "Smalle witte lijst",
+      "black": "Smalle zwarte lijst",
+      "silver": "Smalle zilveren lijst"
+    }
+  },
   "language": {
     "ja": "日本語",
     "en": "English",

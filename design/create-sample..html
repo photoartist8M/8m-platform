@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>8M∞ ― 展示をつくる（スタイル選択 見本）</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500&family=Shippori+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@300;400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#02050f;--ink:#eaf0ff;--mute:#8d9cc4;--line:rgba(130,170,255,.22);--acc:#6aa5ff;--acc2:#a6d4ff;--noise:none;--grain:none;--stars:none;--lat:"Cormorant Garamond","Shippori Mincho",serif;--ser:"Shippori Mincho",serif;--sans:"Inter","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;--pad:clamp(14px,3vw,28px);--glass:linear-gradient(155deg,rgba(70,110,210,.2),rgba(6,12,32,.8))}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{color:var(--ink);font:300 14px/1.7 var(--sans);background:var(--stars),radial-gradient(120% 70% at 50% 0,#0b1b47,#04091c 55%,#02050f) fixed;overflow:hidden}
+body::after{content:"";position:fixed;inset:0;background:var(--noise);opacity:.07;mix-blend-mode:screen;pointer-events:none;z-index:90}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}:focus-visible{outline:1px solid var(--acc2);outline-offset:2px}
+h3{font:500 15px var(--ser);margin:0 0 8px;letter-spacing:.06em}
+.gl{background:var(--glass),var(--grain);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 12px 40px #0008,inset 0 1px 0 #ffffff14}
+.btn{border:1px solid var(--line);border-radius:99px;padding:8px 22px;font-size:12px;letter-spacing:.16em;background:#ffffff08;transition:.25s;white-space:nowrap}.btn:hover{border-color:var(--acc2);box-shadow:0 0 18px #5a90ff55}.btn.p{background:linear-gradient(180deg,#5b98ff,#2f5fd8);border-color:#8bb8ff;color:#fff}.btn.on{border-color:var(--acc2);background:#ffffff1c}
+.top{position:fixed;inset:0 0 auto;z-index:40;height:calc(60px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) var(--pad) 0;display:flex;align-items:center;gap:18px;background:#02050fe6;border-bottom:1px solid var(--line)}
+.lg{line-height:1.1;margin-right:auto}.lg span{font:400 30px var(--lat);text-shadow:0 0 18px #6aa5ff66}.lg em{font-style:normal;font-size:.8em}.lg small{display:block;font:400 10px var(--lat);letter-spacing:.16em;color:var(--mute)}
+.stp{display:flex;gap:clamp(10px,3vw,30px);list-style:none;padding:0;margin:0;font:400 11px var(--lat);letter-spacing:.28em;color:var(--mute)}.stp li{padding-bottom:4px;border-bottom:1px solid transparent}.stp li.on{color:#fff;border-color:var(--acc2);text-shadow:0 0 12px var(--acc)}
+.pl{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;font-size:11px;letter-spacing:.14em}.pl span{padding:5px 10px;color:var(--mute)}.pl button{padding:5px 14px;color:var(--mute)}.pl button.on{background:#fff;color:#000}
+.app{position:fixed;inset:calc(60px + env(safe-area-inset-top,0px)) 0 0 0;display:grid;grid-template-columns:1fr 410px}
+.stage{position:relative;min-width:0;min-height:0}#cv{width:100%;height:100%;display:block;touch-action:none}
+.stage::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,#0000 55%,#0000009e);pointer-events:none}.vw{z-index:2;position:absolute;left:14px;bottom:14px;display:flex;gap:8px}.hint{position:absolute;right:14px;bottom:16px;font-size:11px;letter-spacing:.14em;color:var(--mute)}
+aside{overflow:auto;padding:18px 18px 110px;border-width:0 0 0 1px;border-radius:0}
+.sec{margin-bottom:22px}.mu{color:var(--mute);font-size:12px;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr 1fr}
+.opt{display:flex;flex-direction:column;gap:6px;align-items:center;padding:8px 4px 6px;border:1px solid var(--line);border-radius:10px;background:#ffffff06;font-size:11px;transition:.2s;text-align:center;line-height:1.3}
+.opt:hover{border-color:var(--acc2)}.opt.on{border-color:#8bb8ff;box-shadow:0 0 18px #5a90ff77;background:#6aa5ff14}.opt.lk{opacity:.55}
+.pv{display:grid;place-items:center;width:100%;height:54px;border-radius:6px;position:relative}.pv b{display:block;width:26px;height:34px;border:3px solid;background:linear-gradient(160deg,#6aa5ff,#2a2a52)}
+.ft{display:block;width:34px;height:46px;background:linear-gradient(160deg,#6aa5ff,#2a2a52)}.fw{display:grid;place-items:center;width:100%;height:60px;background:#1a1d27;border-radius:6px}
+.ws{display:block;width:100%;height:44px;border-radius:6px;background-size:cover;border:1px solid #ffffff22}
+.chip{width:26px;height:26px;border-radius:50%;border:2px solid #ffffff33;display:inline-block}.chips{display:flex;gap:10px;margin-top:8px}.chips button.on .chip{border-color:#fff;box-shadow:0 0 12px #5a90ffaa}
+.seg{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}.seg button{flex:1;padding:6px 0;font-size:12px;color:var(--mute)}.seg button.on{background:#ffffff22;color:#fff}
+.ph{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.ph img{width:46px;height:34px;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
+pre{margin:8px 0 0;padding:10px;background:#00000066;border:1px solid var(--line);border-radius:8px;font-size:11px;line-height:1.5;color:#b9c8ee;white-space:pre-wrap;display:none}pre.on{display:block}
+.next{position:absolute;right:0;bottom:0;width:410px;padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;background:linear-gradient(#02050f00,#02050fee 40%);z-index:5}
+#tt{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:#eaf0ff;color:#050a1e;padding:8px 18px;border-radius:99px;z-index:95;display:none;font-size:13px}
+@media(max-width:860px){.app{grid-template-columns:1fr;grid-template-rows:44vh 1fr}aside{border-width:1px 0 0}.next{width:100%}.stp{display:none}.hint{display:none}}
+.md{position:fixed;inset:0;background:#000b;z-index:80;display:none;align-items:center;justify-content:center;padding:16px}.md.on{display:flex}.card{width:min(460px,100%);max-height:92vh;overflow:auto;padding:26px;border-radius:12px}.mh{font-size:20px!important;margin-bottom:6px!important}
+.fi{width:100%;padding:9px 12px;border:1px solid var(--line);background:#ffffff0a;border-radius:10px;color:var(--ink);font:inherit}label.l{display:block;font:400 11px var(--lat);letter-spacing:.3em;color:var(--mute);margin:12px 0 4px}.ck{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mute);margin:12px 0}
+.pf{padding-left:1.2em;margin:8px 0;font-size:13px}.pr{font:400 34px var(--lat);margin:8px 0 2px}.pr small{font-size:14px;color:var(--mute)}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+</style></head>
+<body>
+<header class="top"><div class="lg"><span>8M<em>∞</em></span><small>infinity moment</small></div>
+<ol class="stp"><li class="on">01 PHOTOS &amp; STYLE</li><li>02 DETAILS</li><li>03 PUBLISH</li></ol>
+<div class="pl"><span>PREVIEW</span><button class="on" data-g="plan" data-k="free">FREE</button><button data-g="plan" data-k="pro">PRO</button></div></header>
+<div class="app">
+ <div class="stage"><canvas id="cv"></canvas><div class="vw"><button class="btn on" data-g="view" data-k="room">空間全体</button><button class="btn" data-g="view" data-k="close">額装を見る</button></div><div class="hint">DRAG / MOVE MOUSE</div></div>
+ <aside class="gl" id="pn">
+  <div class="sec"><h3>写真</h3><p class="mu">最大7枚まで。JPEG・PNG・WebPに対応しています。</p><div class="row"><label class="btn p" style="cursor:pointer">写真を選ぶ<input type="file" id="fi" accept="image/*" multiple hidden></label><button class="btn" data-g="sample">サンプルで試す</button></div><div class="ph" id="ph"></div></div>
+  <div class="sec"><h3>おまかせスタイル</h3><p class="mu">1回押すだけで、額・背景・空間がそろいます。</p><div class="grid g2" id="pre"></div></div>
+  <div class="sec"><h3>額</h3><div class="grid" id="frm"></div>
+   <p class="mu" style="margin-top:12px">マット（作品のまわりの余白）</p><div class="seg" id="matw"></div><div class="chips" id="matc"></div></div>
+  <div class="sec"><h3>背景（壁）</h3><div id="wal"></div></div>
+  <div class="sec"><h3>空間（シチュエーション）</h3><p class="mu">床・天井・照明の雰囲気が変わります。</p><div class="grid g2" id="sit"></div></div>
+  <div class="sec"><h3>照明</h3><p class="mu">空間に合わせる、または好みの雰囲気に変えられます。</p><div class="grid" id="lit"></div></div>
+  
+  <div class="sec"><button class="btn" data-g="json">DBに保存される設定を見る</button><pre id="js"></pre></div>
+  <div class="next"><button class="btn" data-g="toast" data-k="戻る（デモ）">‹ 戻る</button><button class="btn p" data-g="toast" data-k="展示の内容へ（デモ）">次へ：展示の内容 ›</button></div>
+ </aside>
+</div>
+<div class="md" id="md" role="dialog" aria-modal="true"><div class="gl card" id="mc"></div></div><div id="tt" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+(function(){const c=cv(160,160),x=c.getContext('2d');for(let i=0;i<5000;i++){x.fillStyle='rgba(255,255,255,'+Math.random()*.5+')';x.fillRect(Math.random()*160,Math.random()*160,1,1)}document.documentElement.style.setProperty('--noise','url('+c.toDataURL()+')');
+const g=cv(160,160),y=g.getContext('2d');for(let i=0;i<5000;i++){y.fillStyle='rgba(255,255,255,'+Math.random()*.07+')';y.fillRect(Math.random()*160,Math.random()*160,1,1)}document.documentElement.style.setProperty('--grain','url('+g.toDataURL()+')');
+const s=cv(600,600),z=s.getContext('2d');for(let i=0;i<170;i++){z.fillStyle='rgba(190,215,255,'+(.2+Math.random()*.6)+')';z.beginPath();z.arc(Math.random()*600,Math.random()*600,Math.random()*1.3,0,7);z.fill()}document.documentElement.style.setProperty('--stars','url('+s.toDataURL()+')')})();
+/* ===== 選択肢のデータ（実アプリでは設定として持つ）===== */
+const FR={slimblack:{n:'細い黒',w:.03,d:.04,c:'#101012',sp:'#777',pro:0,css:'#101012',bw:3},slimwhite:{n:'細い白',w:.03,d:.04,c:'#f3f1eb',sp:'#aaa',pro:0,css:'#f3f1eb',bw:3},float:{n:'フロート',w:0,d:.03,pro:0,css:'#00000000',bw:0},wood:{n:'木',w:.05,d:.05,wood:1,pro:1,css:'#8a5a33',bw:5},gold:{n:'金',w:.07,d:.06,c:'#b8923a',sp:'#ffe9a0',pro:1,css:'#c9a24a',bw:7},wide:{n:'太い黒',w:.09,d:.06,c:'#0c0c0e',sp:'#555',pro:1,css:'#0c0c0e',bw:8}};
+const MW=[{n:'なし',w:0},{n:'細',w:.05},{n:'標準',w:.1},{n:'太',w:.16}],MC={white:['ホワイト','#f7f6f2'],ivory:['アイボリー','#efe7d6'],gray:['グレー','#bdbdbd'],black:['ブラック','#141416']};
+const WL={white:{n:'白',g:0,k:'plaster',b:'#f3f3f1',pro:0},offwhite:{n:'オフホワイト',g:0,k:'plaster',b:'#ebe7de',pro:0},lgrey:{n:'ライトグレー',g:0,k:'plaster',b:'#c9cacd',pro:0},wgrey:{n:'ウォームグレー',g:0,k:'plaster',b:'#a8a39c',pro:1},char:{n:'チャコール',g:0,k:'plaster',b:'#3a3b40',pro:0},black:{n:'ブラック',g:0,k:'plaster',b:'#151517',pro:1},navy:{n:'ネイビー',g:0,k:'plaster',b:'#1c2a4e',pro:1},sage:{n:'セージ',g:0,k:'plaster',b:'#8f9d89',pro:1},wine:{n:'ワイン',g:0,k:'plaster',b:'#4a1f2a',pro:1},rose:{n:'ダスティローズ',g:0,k:'plaster',b:'#c6a199',pro:1},
+lime:{n:'漆喰',g:1,k:'limewash',b:'#e3ddd0',pro:0},conc:{n:'コンクリート',g:1,k:'concrete',b:'#9b9a97',pro:1},mortar:{n:'モルタル',g:1,k:'mortar',b:'#b9b4aa',pro:1},brickw:{n:'白レンガ',g:1,k:'brickw',b:'#e8e5de',pro:1,rep:4},brickr:{n:'赤レンガ',g:1,k:'brickr',b:'#8a4a3a',pro:1,rep:4},marble:{n:'大理石',g:1,k:'marble',b:'#e9e7e4',pro:1},
+linen:{n:'リネン',g:2,k:'linen',b:'#d8cdb6',pro:1,rep:2},washi:{n:'和紙',g:2,k:'washi',b:'#ece6d8',pro:1,rep:1.5},stripe:{n:'ストライプ',g:2,k:'stripe',b:'#d6d2c8',pro:1,rep:2},damask:{n:'ダマスク',g:2,k:'damask',b:'#6a2a36',pro:1,rep:2}},WG=['塗装','質感のある壁','壁紙'];
+const LT={soft:{amb:.95,hemi:.5,spot:.55},natural:{amb:.65,hemi:.4,spot:1.0},moody:{amb:.2,hemi:.12,spot:1.8}};
+const SIT={museum:{n:'ホワイトキューブ',floor:'slab',fb:'#c4c4c2',ceil:'#f4f4f2',light:'soft',tint:'#ffffff',bg:'#0a0a0c',rf:.4,pro:0},gallery:{n:'木床のギャラリー',floor:'wood',fb:'#c9a373',ceil:'#f4f4f2',light:'natural',tint:'#fffaf0',bg:'#0a0a0c',rf:.28,pro:1},loft:{n:'倉庫リノベ',floor:'slab',fb:'#707070',ceil:'#2a2a2c',light:'natural',tint:'#ffffff',bg:'#060607',rf:.38,pro:1},living:{n:'リビング',floor:'wood',fb:'#a88458',ceil:'#f1ebe0',light:'natural',tint:'#fff0dd',bg:'#0a0a0c',rf:.28,pro:1},lounge:{n:'ホテルラウンジ',floor:'wood',fb:'#4e3624',ceil:'#d8cfc2',light:'soft',tint:'#ffe6c4',bg:'#080706',rf:.32,pro:1},night:{n:'夜のギャラリー',floor:'dark',fb:'#26262b',ceil:'#141417',light:'moody',tint:'#ffe9c8',bg:'#050507',rf:.45,pro:1},
+g8m:{n:'8M GALLERY（明るい）',floor:'slab',fb:'#b4b4b1',ceil:'#f8f8f6',light:'soft',tint:'#ffffff',bg:'#0a0a0c',rf:.55,gloss:1,panel:0,pname:'GALLERY',many:1,pro:1},d8m:{n:'8M DREAM（暗い）',floor:'marble',fb:'#2a2c33',ceil:'#14151a',light:'moody',tint:'#cfd8ff',bg:'#040508',rf:.6,gloss:1,panel:1,pname:'DREAM',cove:'#6f8dff',down:1,pro:1},window:{n:'窓のある空間',floor:'slab',fb:'#8e8f92',ceil:'#f5f5f3',light:'natural',tint:'#f4f7ff',bg:'#0a0a0c',rf:.35,window:1,pro:1}};
+const LI={auto:{n:'おまかせ',pro:0,sw:'linear-gradient(135deg,#e8e8ea,#3a3b40)'},soft:{n:'ソフト',pro:0,sw:'#e8e8ea'},natural:{n:'ナチュラル',pro:1,sw:'linear-gradient(#fff,#cfd6e3)'},moody:{n:'ムーディー',pro:1,sw:'#1a1a22'},led:{n:'間接ライン',pro:1,sw:'linear-gradient(#0b0e1a,#4f6fff)'}};
+const PRE=[{n:'ホワイトキューブ',f:'slimblack',mw:2,mc:'white',w:'white',s:'museum'},{n:'木床のギャラリー',f:'slimblack',mw:2,mc:'white',w:'offwhite',s:'gallery'},{n:'コンクリートの倉庫',f:'slimwhite',mw:2,mc:'white',w:'conc',s:'loft'},{n:'温かいリビング',f:'wood',mw:2,mc:'ivory',w:'linen',s:'living'},{n:'和モダン',f:'slimblack',mw:3,mc:'ivory',w:'washi',s:'lounge'},{n:'クラシックサロン',f:'gold',mw:2,mc:'ivory',w:'damask',s:'lounge'},{n:'夜のギャラリー',f:'gold',mw:2,mc:'black',w:'char',s:'night'},{n:'8M GALLERY（明るい）',f:'slimwhite',mw:3,mc:'white',w:'white',s:'g8m'},{n:'8M DREAM（暗い）',f:'slimblack',mw:2,mc:'white',w:'char',s:'d8m'},{n:'窓のある明るい空間',f:'slimblack',mw:2,mc:'white',w:'white',s:'window'}];
+const S={acct:false,lit:'auto',plan:'free',view:'room',pre:0,frame:'slimblack',matw:2,matc:'white',wall:'white',sit:'museum'};
+const lk=o=>S.plan==='free'&&o.pro,toast=m=>{const t=$('#tt');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2200)};
+/* ===== テクスチャ ===== */
+function wallCanvas(kind,base,sz){const c=cv(sz,sz),x=c.getContext('2d'),k=sz/512,rnd=Math.random;x.fillStyle=base;x.fillRect(0,0,sz,sz);
+const blot=(n,r,a)=>{for(let i=0;i<n;i++){const X=rnd()*sz,Y=rnd()*sz,g=x.createRadialGradient(X,Y,0,X,Y,r*k);g.addColorStop(0,rnd()<.5?'rgba(0,0,0,'+a+')':'rgba(255,255,255,'+a*.8+')');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,sz,sz)}},
+spk=(n,a,m)=>{for(let i=0;i<n*k*k;i++){x.fillStyle='rgba('+(rnd()<.5?'0,0,0':'255,255,255')+','+rnd()*a+')';x.fillRect(rnd()*sz,rnd()*sz,m*k,m*k)}};
+if(kind==='concrete'||kind==='slab'){blot(28,90,.1);for(let i=0;i<3500*k*k;i++){x.fillStyle='rgba(0,0,0,'+rnd()*.16+')';x.fillRect(rnd()*sz,rnd()*sz,(1+rnd()*2)*k,(1+rnd()*2)*k)}
+ if(kind==='concrete'){x.fillStyle='rgba(0,0,0,.22)';x.fillRect(sz/2-1,0,2,sz);x.fillRect(0,sz/2-1,sz,2);[[.25,.25],[.75,.25],[.25,.75],[.75,.75]].forEach(a=>{x.fillStyle='rgba(0,0,0,.4)';x.beginPath();x.arc(a[0]*sz,a[1]*sz,4*k,0,7);x.fill()})}else{x.fillStyle='rgba(0,0,0,.12)';x.fillRect(0,sz/2-1,sz,2)}}
+else if(kind==='plaster'){spk(6000,.05,1.5)}
+else if(kind==='limewash'){blot(46,120,.07);spk(3000,.04,2)}
+else if(kind==='mortar'){spk(9000,.2,2.5);blot(18,70,.06)}
+else if(kind==='linen'){for(let i=0;i<sz;i+=2){x.fillStyle='rgba(0,0,0,'+rnd()*.06+')';x.fillRect(i,0,1,sz);x.fillStyle='rgba(255,255,255,'+rnd()*.06+')';x.fillRect(0,i,sz,1)}}
+else if(kind==='washi'){blot(24,100,.05);for(let i=0;i<700;i++){x.strokeStyle='rgba('+(rnd()<.5?'0,0,0':'255,255,255')+','+rnd()*.12+')';x.lineWidth=k;x.beginPath();const X=rnd()*sz,Y=rnd()*sz,a=rnd()*6.3,l=(8+rnd()*34)*k;x.moveTo(X,Y);x.lineTo(X+Math.cos(a)*l,Y+Math.sin(a)*l);x.stroke()}}
+else if(kind==='brickw'||kind==='brickr'){const bh=sz/8,bw=sz/4;x.fillStyle=kind==='brickw'?'rgba(0,0,0,.2)':'rgba(225,220,210,.6)';x.fillRect(0,0,sz,sz);for(let r=0;r<8;r++)for(let q=-1;q<5;q++){const X=q*bw+(r%2?bw/2:0),g=kind==='brickw'?232-rnd()*14|0:0;x.fillStyle=kind==='brickw'?'rgb('+g+','+(g-3)+','+(g-8)+')':'hsl('+(8+rnd()*10)+','+(38+rnd()*10)+'%,'+(30+rnd()*10)+'%)';x.fillRect(X+2*k,r*bh+2*k,bw-4*k,bh-4*k)}spk(2500,.08,1.5)}
+else if(kind==='stripe'){const sw=sz/16;for(let i=0;i<16;i++){x.fillStyle=i%2?'rgba(255,255,255,.08)':'rgba(0,0,0,.05)';x.fillRect(i*sw,0,sw,sz);x.fillStyle='rgba(0,0,0,.14)';x.fillRect(i*sw,0,Math.max(1,1.2*k),sz)}spk(2500,.04,1.5)}
+else if(kind==='damask'){const m=(cx,cy,s,a)=>{x.fillStyle='rgba(255,230,210,'+a+')';x.beginPath();x.moveTo(cx,cy-s);x.bezierCurveTo(cx+s*.9,cy-s*.4,cx+s*.7,cy+s*.5,cx,cy+s);x.bezierCurveTo(cx-s*.7,cy+s*.5,cx-s*.9,cy-s*.4,cx,cy-s);x.fill();[[-.85,0],[.85,0],[0,-1.25],[0,1.25]].forEach(o=>{x.beginPath();x.arc(cx+o[0]*s,cy+o[1]*s,s*.13,0,7);x.fill()});x.strokeStyle='rgba(255,230,210,'+a*.8+')';x.lineWidth=1.4*k;x.beginPath();x.arc(cx,cy,s*.5,0,7);x.stroke()},cs=sz/4;for(let j=-1;j<5;j++)for(let i=-1;i<5;i++){m(i*cs+(j%2?cs/2:0)+cs/2,j*cs+cs/2,cs*.34,.13)}spk(2500,.05,1.5)}
+else if(kind==='marble'){blot(30,110,.07);const dk=(parseInt(base.slice(1,3),16)+parseInt(base.slice(3,5),16)+parseInt(base.slice(5,7),16))/3<110;for(let i=0;i<16;i++){x.strokeStyle=(dk?'rgba(170,182,215,':'rgba(70,72,80,')+(dk?.08+rnd()*.12:.1+rnd()*.14)+')';x.lineWidth=(.6+rnd()*2)*k;if(0)x.strokeStyle='rgba(70,72,80,'+(.1+rnd()*.14)+')';x.lineWidth=(.6+rnd()*2)*k;x.beginPath();let X=rnd()*sz,Y=rnd()*sz;x.moveTo(X,Y);for(let t=0;t<14;t++){X+=(rnd()-.35)*70*k;Y+=(rnd()-.5)*50*k;x.lineTo(X,Y)}x.stroke()}}
+else if(kind==='wood'){const pw=sz/6;for(let p=0;p<6;p++){x.fillStyle='rgba(0,0,0,'+rnd()*.16+')';x.fillRect(p*pw,0,pw,sz);x.fillStyle='rgba(0,0,0,.28)';x.fillRect(p*pw,0,Math.max(1,1.5*k),sz);for(let i=0;i<40;i++){x.strokeStyle='rgba(0,0,0,'+rnd()*.12+')';x.beginPath();const X=p*pw+rnd()*pw;x.moveTo(X,0);for(let y=0;y<=sz;y+=16*k)x.lineTo(X+Math.sin(y/(50*k)+p+i)*3*k,y);x.stroke()}}}
+return c}
+const TC={};function wt(kind,base,rx,ry){const key=kind+base;if(!TC[key]){const t=new THREE.CanvasTexture(wallCanvas(kind,base,512));t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;t.anisotropy=4;TC[key]=t}const t=TC[key].clone();t.needsUpdate=true;t.repeat.set(rx,ry);return t}
+const P=[["#0d1633","#d98a52","#ffd9a0","#2a2a52","#1b1b3a","#0a0a1c"],["#16313f","#9dc3c9","#f4f1de","#35606a","#244652","#102a33"],["#3a1a24","#e57c4e","#ffd070","#552432","#3a1824","#1f0d14"],["#aeb9c2","#eee9e0","#fff","#818f99","#5e6d78","#38454f"],["#1f3c33","#a9cf90","#f1f6c4","#2f5d44","#1f4130","#0f2519"],["#2b2057","#d97aa6","#ffd9ea","#4a3278","#33225a","#1b1236"],["#e7b25a","#fff0c7","#fffdf0","#c88a3a","#9a6228","#5f3a18"]];
+function photoCanvas(w,h,s){const p=P[s%P.length],c=cv(w,h),x=c.getContext('2d');let g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,p[0]);g.addColorStop(.66,p[1]);x.fillStyle=g;x.fillRect(0,0,w,h);x.fillStyle=p[2];x.beginPath();x.arc(w*(.2+(s*.37)%.6),h*.34,Math.min(w,h)*.09,0,7);x.fill();
+[3,4,5].forEach((k,j)=>{x.fillStyle=p[k];x.beginPath();x.moveTo(0,h);for(let u=0;u<=w;u+=6)x.lineTo(u,h*(.56+j*.14)+Math.sin(u/(w*.12)+j*2+s)*h*(.07-j*.015));x.lineTo(w,h);x.fill()});return c}
+let PH=[];const sample=()=>{PH=[[480,320,0],[320,480,3],[400,400,5],[480,320,1],[320,480,2],[480,320,4],[400,400,6]].map((a,i)=>({c:photoCanvas(a[0],a[1],a[2]),asp:a[0]/a[1],title:['薄明の稜線','凪の入江','赤い午後','霧の尾根','深緑の谷','紫紺の砂丘','琥珀の朝'][i]}))};sample();
+const ptex=p=>p.t||(p.t=Object.assign(new THREE.CanvasTexture(p.c),{encoding:THREE.sRGBEncoding}));
+const sg=cv(128,128),sx=sg.getContext('2d'),sr=sx.createRadialGradient(64,64,10,64,64,64);sr.addColorStop(0,'rgba(0,0,0,.9)');sr.addColorStop(1,'rgba(0,0,0,0)');sx.fillStyle=sr;sx.fillRect(0,0,128,128);const SHT=new THREE.CanvasTexture(sg);
+const TT=['薄明の稜線','凪の入江','赤い午後','霧の尾根','深緑の谷','紫紺の砂丘','琥珀の朝'];
+const AOT=(()=>{const c=cv(64,64),x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,64);g.addColorStop(0,'rgba(0,0,0,.5)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+const POOL=(()=>{return(()=>{const c=cv(256,256),x=c.getContext('2d'),g=x.createRadialGradient(128,128,0,128,128,128),e=Math.exp(-1/.2025);for(let i=0;i<=24;i++){const r=i/24,a=Math.max(0,(Math.exp(-(r*r)/.2025)-e)/(1-e));g.addColorStop(r,'rgba(255,244,224,'+(a*.9).toFixed(4)+')')}x.fillStyle=g;x.fillRect(0,0,256,256);return new THREE.CanvasTexture(c)})()})();const MIS=(()=>{const c=cv(128,128),x=c.getContext('2d'),e=14;[[0,0,0,e],[0,128,0,128-e],[0,0,e,0],[128,0,128-e,0]].forEach(a=>{const g=x.createLinearGradient(a[0],a[1],a[2],a[3]);g.addColorStop(0,'rgba(0,0,0,.42)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128)});return new THREE.CanvasTexture(c)})();
+const capTex=t=>{const c=cv(256,100),x=c.getContext('2d');x.fillStyle='#f6f5f1';x.fillRect(0,0,256,100);x.strokeStyle='#d2d0c8';x.strokeRect(.5,.5,255,99);x.fillStyle='#222';x.font='600 22px "Zen Kaku Gothic New",Inter,sans-serif';x.fillText(t,14,36);x.fillStyle='#666';x.font='300 17px Inter,sans-serif';x.fillText('Mizuno Rin　2026',14,62);x.fillText('Photograph',14,84);const k=new THREE.CanvasTexture(c);k.encoding=THREE.sRGBEncoding;return k};
+const gc=cv(128,128),gx=gc.getContext('2d'),gr=gx.createLinearGradient(0,0,128,128);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.35,'rgba(255,255,255,.22)');gr.addColorStop(.48,'rgba(255,255,255,0)');gr.addColorStop(.62,'rgba(255,255,255,.1)');gr.addColorStop(.7,'rgba(255,255,255,0)');gx.fillStyle=gr;gx.fillRect(0,0,128,128);const GLS=new THREE.CanvasTexture(gc);
+/* ===== 3D ===== */
+const R=new THREE.WebGLRenderer({canvas:$('#cv'),antialias:true});R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.0;R.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.1,50),VW={room:{p:[0,1.62,2.85],t:[0,1.5,-3]},close:{p:[0,1.55,-.7],t:[0,1.55,-3]}},cur={p:[...VW.room.p],t:[...VW.room.t]},ms={x:0,y:0};
+const SL=[[0,-3,0,1.3],[-2.3,-3,0,1.05],[2.3,-3,0,1.05],[-4,-.8,Math.PI/2,1.05],[4,-.8,-Math.PI/2,1.05],[-4,1.2,Math.PI/2,1.05],[4,1.2,-Math.PI/2,1.05]];
+const UC={};function underTex(c,gl){const key=c+gl;if(UC[key])return UC[key];const n=128,k=cv(n,n),x=k.getContext('2d'),im=x.createImageData(n,n),col=new THREE.Color(c),r=col.r*255|0,g=col.g*255|0,b=col.b*255|0,fd=gl?7:4.5,mx=gl?.45:.8;for(let j=0;j<n;j++)for(let i=0;i<n;i++){const d=Math.min(1,Math.min(j/n*6,i/n*8,(n-1-i)/n*8)/fd),o=(j*n+i)*4;im.data[o]=r;im.data[o+1]=g;im.data[o+2]=b;im.data[o+3]=d*d*(3-2*d)*mx*255}x.putImageData(im,0,0);const t=new THREE.CanvasTexture(k);t.encoding=THREE.sRGBEncoding;return UC[key]=t}
+const SKY=(()=>{const c=cv(1024,512),x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,512);g.addColorStop(0,'#b9d4f0');g.addColorStop(.55,'#e6f0fa');g.addColorStop(1,'#dfe8ee');x.fillStyle=g;x.fillRect(0,0,1024,512);
+for(let i=0;i<46;i++){const X=300+Math.random()*724,Y=330+Math.random()*180,r=40+Math.random()*90,q=x.createRadialGradient(X,Y,0,X,Y,r);q.addColorStop(0,'rgba(86,122,86,.55)');q.addColorStop(1,'rgba(86,122,86,0)');x.fillStyle=q;x.fillRect(X-r,Y-r,2*r,2*r)}
+for(let i=0;i<10;i++){x.fillStyle='rgba(150,165,185,.28)';x.fillRect(Math.random()*700,512-60-(100+Math.random()*160),40+Math.random()*80,100+Math.random()*160)}const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t})();
+const STR=(()=>{const c=cv(8,64),x=c.getContext('2d'),g=x.createLinearGradient(0,64,0,0);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,8,64);return new THREE.CanvasTexture(c)})();
+const PNC={};function panelTex(dark,name){const key=dark+name;if(PNC[key])return PNC[key];const c=cv(512,960),x=c.getContext('2d'),fg=dark?'#f1efe9':'#2b2b2e',mu=dark?'#bfc3cf':'#6a6a70';x.fillStyle=dark?'#1b1c21':'#f5f4f0';x.fillRect(0,0,512,960);x.fillStyle=fg;
+x.font='400 150px "Cormorant Garamond",serif';x.fillText('8M',60,230);x.font='400 40px "Cormorant Garamond",serif';let px=62;[...name].forEach(ch=>{x.fillText(ch,px,300);px+=36});
+x.font='400 36px "Zen Kaku Gothic New",sans-serif';['その瞬間、','世界はやさしく','色づいた。'].forEach((t,i)=>x.fillText(t,62,430+i*58));x.fillStyle=mu;x.font='300 26px Inter,sans-serif';x.fillText('Photography Exhibition',62,640);x.fillRect(62,672,56,2);x.fillText('by Mizuno Rin',62,730);
+const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return PNC[key]=t}
+const SLW=[[0,-3,0,1.3],[-2.3,-3,0,1.05],[2.3,-3,0,1.05],[-4,-.8,Math.PI/2,1.05],[-4,1.2,Math.PI/2,1.05],[-4,-2.4,Math.PI/2,1.05],[-4,2.5,Math.PI/2,1.05]];
+function build(){while(scene.children.length)scene.remove(scene.children[0]);
+const W=8,D=6,H=3.5,sit=SIT[S.sit],_v=VW.room.t=[sit.window?1.6:(sit.pname?-1.6:0),1.5,-3],wl=WL[S.wall],fr=FR[S.frame],lk2=S.lit==='auto'?sit.light:(S.lit==='led'?'soft':S.lit),lt=LT[lk2],mw=MW[S.matw].w,pa={soft:.2,natural:.38,moody:.85}[lk2],rp=wl.rep||1,cove=S.lit==='led'?(sit.cove||'#cfe0ff'):(S.lit==='auto'?sit.cove:null),SLs=sit.window?SLW:SL,ADD=THREE.AdditiveBlending;scene.background=new THREE.Color(sit.bg);scene.fog=new THREE.Fog(sit.bg,9,18);
+const rough=/^(concrete|mortar|brick)/.test(wl.k),wmat=()=>{const t=wt(wl.k,wl.b,W/3*rp,H/3*rp);return new THREE.MeshStandardMaterial(Object.assign({map:t,roughness:.95},rough?{bumpMap:t,bumpScale:1.2}:{}))},aoM=()=>new THREE.MeshBasicMaterial({map:AOT,transparent:true,depthWrite:false,opacity:lk2==='moody'?.95:.8}),STRM=(c,o)=>new THREE.MeshBasicMaterial({map:STR,color:c,transparent:true,blending:ADD,depthWrite:false,opacity:o});
+function wall(w,x,z,ry){const g=new THREE.Group(),m=new THREE.Mesh(new THREE.PlaneGeometry(w,H),wmat());m.position.y=H/2;g.add(m);
+const a=(gw,gh,px,py,rz)=>{const q=new THREE.Mesh(new THREE.PlaneGeometry(gw,gh),aoM());q.position.set(px,py,.004);q.rotation.z=rz;g.add(q)};a(w,.6,0,.3,Math.PI);a(w,.5,0,H-.25,0);a(H,.8,-w/2+.4,H/2,Math.PI/2);a(H,.8,w/2-.4,H/2,-Math.PI/2);
+const bl=new THREE.Mesh(new THREE.BoxGeometry(w,.07,.02),new THREE.MeshStandardMaterial({color:'#222226',roughness:.7}));bl.position.set(0,.035,.01);g.add(bl);
+const cl=new THREE.Mesh(new THREE.BoxGeometry(w,.025,.02),new THREE.MeshStandardMaterial({color:'#18181b'}));cl.position.set(0,H-.012,.01);g.add(cl);
+if(cove){const cb=new THREE.Mesh(new THREE.BoxGeometry(w-.3,.025,.02),new THREE.MeshBasicMaterial({color:cove}));cb.position.set(0,.14,.025);g.add(cb);const gw=new THREE.Mesh(new THREE.PlaneGeometry(w,1),STRM(cove,.5));gw.position.set(0,.5,.006);g.add(gw);const gf=new THREE.Mesh(new THREE.PlaneGeometry(w,1.1),STRM(cove,.38));gf.rotation.set(-Math.PI/2,0,Math.PI);gf.position.set(0,.005,.55);g.add(gf)}
+g.position.set(x,0,z);g.rotation.y=ry;scene.add(g)}
+function winWall(){const g=new THREE.Group(),v=new THREE.Mesh(new THREE.PlaneGeometry(D,H),new THREE.MeshBasicMaterial({map:SKY,toneMapped:false}));v.position.set(0,H/2,-.1);g.add(v);const fm=new THREE.MeshStandardMaterial({color:'#2b2c30',roughness:.5,metalness:.4}),bx=(w,h,d,x,y)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),fm);b.position.set(x,y,0);g.add(b)};
+for(let i=0;i<=4;i++)bx(.07,H,.12,-D/2+.04+i*(D-.08)/4,H/2);bx(D,.1,.12,0,H-.05);bx(D,.08,.12,0,.04);bx(D,.05,.1,0,2.6);g.position.set(W/2,0,0);g.rotation.y=-Math.PI/2;scene.add(g)}
+wall(W,0,-D/2,0);wall(D,-W/2,0,Math.PI/2);if(sit.window)winWall();else wall(D,W/2,0,-Math.PI/2);
+if(sit.window){const dl=new THREE.DirectionalLight(0xfff8ea,.55);dl.position.set(6,4,.5);scene.add(dl);[-2.4,-.8,.8,2.4].forEach(z=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(3.6,1.3),new THREE.MeshBasicMaterial({map:POOL,color:'#fffaf0',transparent:true,blending:ADD,depthWrite:false,opacity:.42}));m.rotation.set(-Math.PI/2,0,.15);m.position.set(W/2-2,.004,z);scene.add(m)})}
+/* 床：追加の描画パスなしの簡易反射（壁と額を床下に鏡写しにして、半透明の床から透かす） */
+const fk=sit.floor==='dark'?'plaster':sit.floor,fs=fk==='wood'?1.2:3,fl=new THREE.Mesh(new THREE.PlaneGeometry(W,D),new THREE.MeshStandardMaterial({map:wt(fk,sit.fb,W/fs,D/fs),roughness:sit.gloss?.25:.38,transparent:true,opacity:1-sit.rf}));fl.rotation.x=-Math.PI/2;fl.renderOrder=2;scene.add(fl);
+const un=new THREE.Mesh(new THREE.PlaneGeometry(W,D),new THREE.MeshBasicMaterial({map:underTex(sit.fb,sit.gloss?1:0),transparent:true,depthWrite:false}));un.rotation.x=-Math.PI/2;un.position.y=-.004;un.renderOrder=1;scene.add(un);
+const mg=new THREE.Group(),mb=c=>new THREE.MeshBasicMaterial({color:c}),mwc=new THREE.Color(wl.b).multiplyScalar(Math.min(1,.4+.5*lt.amb));
+[[W,0,-D/2,0],[D,-W/2,0,Math.PI/2],[D,W/2,0,-Math.PI/2]].forEach(a=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(a[0],H),mb(sit.window&&a[1]===W/2?new THREE.Color('#d6e4f4'):mwc));m.position.set(a[1],H/2,a[2]);m.rotation.y=a[3];mg.add(m)});
+const pl=(w,h,mat,x,y,z,rx,ry)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,0);scene.add(m)};
+pl(W,D,new THREE.MeshStandardMaterial({color:sit.ceil,roughness:1}),0,H,0,Math.PI/2);
+const bk=new THREE.MeshStandardMaterial({color:'#18181b',roughness:.45,metalness:.5});
+[[0,H-.04,-D/2+1.6,W-.6,.04,.05],[-W/2+1.6,H-.04,0,.05,.04,D-1.2],[W/2-1.6,H-.04,0,.05,.04,D-1.2]].forEach(r=>{const b=new THREE.Mesh(new THREE.BoxGeometry(r[3],r[4],r[5]),bk);b.position.set(r[0],r[1],r[2]);scene.add(b)});
+const can=(px,pz,tx,ty,tz)=>{const cn=new THREE.Object3D(),cy=new THREE.CylinderGeometry(.055,.07,.2,14);cy.rotateX(Math.PI/2);const bd=new THREE.Mesh(cy,bk);bd.position.z=.08;cn.add(bd);const ln=new THREE.Mesh(new THREE.CircleGeometry(.05,14),new THREE.MeshBasicMaterial({color:'#fff2d8'}));ln.position.z=.181;cn.add(ln);cn.position.set(px,H-.17,pz);cn.lookAt(tx,ty,tz);scene.add(cn);const st=new THREE.Mesh(new THREE.BoxGeometry(.02,.09,.02),bk);st.position.set(px,H-.09,pz);scene.add(st)};
+if(sit.many)for(let i=0;i<9;i++){const z=-2.4+i*.6;[-1,1].forEach(sg=>can(sg*(W/2-1.6),z,sg*(W/2),1.7,z))}
+if(sit.down)[-2.6,0,2.6].forEach(x=>[-2.2,0,2.2].forEach(z=>{const d=new THREE.Mesh(new THREE.CircleGeometry(.07,16),mb('#ffffff'));d.rotation.x=Math.PI/2;d.position.set(x,H-.006,z);scene.add(d);const h=new THREE.Mesh(new THREE.PlaneGeometry(.6,.6),new THREE.MeshBasicMaterial({map:POOL,transparent:true,blending:ADD,depthWrite:false,opacity:.5}));h.rotation.x=Math.PI/2;h.position.set(x,H-.01,z);scene.add(h)}));
+if(sit.panel!=null){const dk=sit.panel,pn=new THREE.Mesh(new THREE.PlaneGeometry(.8,1.5),new THREE.MeshBasicMaterial({map:panelTex(dk,sit.pname),toneMapped:false}));pn.position.set(-3.55,1.55,-D/2+.012);scene.add(pn);
+const pg=new THREE.Group(),pb=new THREE.Mesh(new THREE.BoxGeometry(.36,1,.36),new THREE.MeshStandardMaterial({color:dk?'#17181c':'#f1f0ec',roughness:.6}));pb.position.y=.5;pg.add(pb);const ob=new THREE.Mesh(new THREE.SphereGeometry(.13,24,16),new THREE.MeshPhongMaterial({color:'#dfe9ff',transparent:true,opacity:.35,shininess:120,specular:'#ffffff'}));ob.position.y=1.13;pg.add(ob);
+const og=new THREE.Mesh(new THREE.PlaneGeometry(.8,.8),new THREE.MeshBasicMaterial({map:POOL,color:dk?'#8fb0ff':'#ffffff',transparent:true,blending:ADD,depthWrite:false,opacity:.6}));og.position.set(0,1.13,.1);pg.add(og);const ps=new THREE.Mesh(new THREE.PlaneGeometry(.9,.9),new THREE.MeshBasicMaterial({map:SHT,transparent:true,opacity:.6,depthWrite:false}));ps.rotation.x=-Math.PI/2;ps.position.y=.004;pg.add(ps);pg.position.set(3.5,0,-2.25);scene.add(pg)}
+scene.add(new THREE.AmbientLight(sit.tint,lt.amb),new THREE.HemisphereLight(0xffffff,0x222222,lt.hemi));
+PH.slice(0,7).forEach((p,i)=>{const s=SLs[i],L=s[3],w=p.asp>=1?L:L*p.asp,h=p.asp>=1?L/p.asp:L,fw=fr.w,d=fr.d,ow=w+2*mw,oh=h+2*mw,g=new THREE.Group();
+const po=new THREE.Mesh(new THREE.PlaneGeometry((ow+2*fw)*3,(oh+2*fw)*2.8),new THREE.MeshBasicMaterial({map:POOL,transparent:true,blending:ADD,depthWrite:false,opacity:pa}));po.position.set(0,.15,.001);g.add(po);
+const sh=new THREE.Mesh(new THREE.PlaneGeometry((ow+2*fw)*1.35,(oh+2*fw)*1.35),new THREE.MeshBasicMaterial({map:SHT,transparent:true,opacity:fw?.5:.7,depthWrite:false}));sh.position.set(0,-.06,.002);g.add(sh);
+if(fw===0){const b2=new THREE.Mesh(new THREE.BoxGeometry(ow,oh,.022),new THREE.MeshStandardMaterial({color:'#f2f2f0'}));b2.position.z=.012;g.add(b2)}
+if(mw>0){const mt=new THREE.Mesh(new THREE.PlaneGeometry(ow,oh),new THREE.MeshStandardMaterial({color:MC[S.matc][1],roughness:1}));mt.position.z=fw?.012:.026;g.add(mt)}
+const ph=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:ptex(p),toneMapped:false}));ph.position.z=fw?.016:.03;g.add(ph);
+if(mw>0){const ms=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:MIS,transparent:true,depthWrite:false}));ms.position.z=(fw?.016:.03)+.0006;g.add(ms)}
+if(fw>0){const fm=fr.wood?new THREE.MeshPhongMaterial({map:wt('wood','#8a5a33',2,.4),shininess:20}):new THREE.MeshPhongMaterial({color:fr.c,specular:fr.sp,shininess:70}),bar=(bw,bh,x,y)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(bw,bh,d),fm);b.position.set(x,y,d/2);g.add(b)};
+bar(ow+2*fw,fw,0,oh/2+fw/2);bar(ow+2*fw,fw,0,-oh/2-fw/2);bar(fw,oh,-ow/2-fw/2,0);bar(fw,oh,ow/2+fw/2,0);
+const gl=new THREE.Mesh(new THREE.PlaneGeometry(ow,oh),new THREE.MeshBasicMaterial({map:GLS,transparent:true,blending:ADD,depthWrite:false}));gl.position.z=.02;g.add(gl)}
+const cp=new THREE.Mesh(new THREE.PlaneGeometry(.25,.098),new THREE.MeshBasicMaterial({map:capTex(p.title||'無題'),toneMapped:false}));cp.position.set(ow/2+fw+.2,-oh/2+.08,.006);g.add(cp);
+g.position.set(s[0],1.55,s[1]);g.rotation.y=s[2];scene.add(g);
+const mr=new THREE.Group(),mp=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:ptex(p),toneMapped:false}));mp.position.z=.03;mr.add(mp);
+if(mw>0){const mm=new THREE.Mesh(new THREE.PlaneGeometry(ow,oh),mb(MC[S.matc][1]));mm.position.z=.02;mr.add(mm)}
+if(fw>0){const fc=fr.wood?'#8a5a33':fr.c,br=(bw,bh,x,y)=>{const b=new THREE.Mesh(new THREE.PlaneGeometry(bw,bh),mb(fc));b.position.set(x,y,.04);mr.add(b)};br(ow+2*fw,fw,0,oh/2+fw/2);br(ow+2*fw,fw,0,-oh/2-fw/2);br(fw,oh,-ow/2-fw/2,0);br(fw,oh,ow/2+fw/2,0)}
+mr.position.set(s[0],1.55,s[1]);mr.rotation.y=s[2];mg.add(mr);
+const nx=Math.sin(s[2]),nz=Math.cos(s[2]),px=s[0]+nx*1.6,pz=s[1]+nz*1.6,sp=new THREE.SpotLight(0xfff4e0,lt.spot,8,.6,.7,1);sp.position.set(px,H-.2,pz);sp.target.position.set(s[0],1.55,s[1]);scene.add(sp,sp.target);can(px,pz,s[0],1.75,s[1])});
+const mcl=new THREE.Mesh(new THREE.PlaneGeometry(W,D),mb(new THREE.Color(sit.ceil).multiplyScalar(.75)));mcl.rotation.x=Math.PI/2;mcl.position.y=H;mg.add(mcl);mg.scale.y=-1;scene.add(mg)}
+function size(){const c=$('.stage'),w=c.clientWidth,h=c.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',size);$('.stage').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();ms.x=(e.clientX-r.left)/r.width-.5;ms.y=(e.clientY-r.top)/r.height-.5});
+(function loop(t){requestAnimationFrame(loop);const v=VW[S.view];for(let i=0;i<3;i++){cur.p[i]+=(v.p[i]-cur.p[i])*.06;cur.t[i]+=(v.t[i]-cur.t[i])*.06}
+cam.position.set(cur.p[0]+ms.x*.5,cur.p[1]-ms.y*.15,cur.p[2]);cam.lookAt(cur.t[0]+ms.x*1.4,cur.t[1]-ms.y*.6,cur.t[2]);R.render(scene,cam)})(0);
+/* ===== UI ===== */
+const wsCache={},wsu=k=>wsCache[k]||(wsCache[k]=wallCanvas(WL[k].k,WL[k].b,96).toDataURL());
+const opt=(g,k,inner,on,l,label)=>'<button class="opt'+(on?' on':'')+(l?' lk':'')+'" data-g="'+g+'" data-k="'+k+'">'+inner+'<span>'+label+(l?' 🔒':'')+'</span></button>';
+function ui(){
+$('#pre').innerHTML=PRE.map((p,i)=>{const f=FR[p.f],l=lk(f)||lk(WL[p.w])||lk(SIT[p.s]);return opt('pre',i,'<i class="pv" style="background:'+WL[p.w].b+'"><b style="border-color:'+(f.css)+';box-shadow:inset 0 0 0 4px '+MC[p.mc][1]+'"></b></i>',S.pre===i,l,p.n)}).join('');
+$('#frm').innerHTML=Object.keys(FR).map(k=>{const f=FR[k];return opt('frame',k,'<i class="fw"><i class="ft" style="border:'+f.bw+'px solid '+f.css+';box-shadow:inset 0 0 0 5px '+MC[S.matc][1]+(f.bw?'':',0 4px 8px #0008')+'"></i></i>',S.frame===k,lk(f),f.n)}).join('');
+$('#matw').innerHTML=MW.map((m,i)=>'<button class="'+(S.matw===i?'on':'')+'" data-g="matw" data-k="'+i+'">'+m.n+'</button>').join('');
+$('#matc').innerHTML=Object.keys(MC).map(k=>'<button class="'+(S.matc===k?'on':'')+'" data-g="matc" data-k="'+k+'" aria-label="'+MC[k][0]+'" title="'+MC[k][0]+'"><i class="chip" style="background:'+MC[k][1]+'"></i></button>').join('');
+$('#wal').innerHTML=WG.map((t,g)=>'<p class="mu" style="margin:10px 0 6px">'+t+'</p><div class="grid g4">'+Object.keys(WL).filter(k=>WL[k].g===g).map(k=>opt('wall',k,'<i class="ws" style="background-image:url('+wsu(k)+')"></i>',S.wall===k,lk(WL[k]),WL[k].n)).join('')+'</div>').join('');
+$('#sit').innerHTML=Object.keys(SIT).map(k=>{const s=SIT[k];return opt('sit',k,'<i class="pv" style="background:'+(s.soon?'linear-gradient(#021a3c,#0a5ea8)':s.fb)+'"></i>',S.sit===k,lk(s),s.n+(s.soon?'（準備中）':''))}).join('');
+$('#lit').innerHTML=Object.keys(LI).map(k=>opt('lit',k,'<i class="pv" style="background:'+LI[k].sw+'"></i>',S.lit===k,lk(LI[k]),LI[k].n)).join('');$$('.pl button').forEach(b=>b.classList.toggle('on',b.dataset.k===S.plan));$$('.vw button').forEach(b=>b.classList.toggle('on',b.dataset.k===S.view));
+$('#ph').innerHTML=PH.map(p=>'<img alt="" src="'+p.c.toDataURL('image/jpeg',.5)+'">').join('');
+$('#js').textContent=JSON.stringify({template:'gallery_8x6',frame:S.frame,mat:{size:S.matw,color:S.matc},wall:S.wall,situation:S.sit,lighting:S.lit,light:S.lit==='auto'?SIT[S.sit].light:S.lit},null,1)}
+let pend=null;const nm=(g,k)=>g==='pre'?PRE[k].n:g==='frame'?FR[k].n:g==='wall'?WL[k].n:g==='lit'?LI[k].n:SIT[k].n,mdl=h=>{$('#mc').innerHTML=h;$('#md').classList.add('on')},cls=()=>$('#md').classList.remove('on');
+function st1(){mdl('<h3 class="mh">Proプランで使えます</h3><p class="mu">「'+nm(pend.g,pend.k)+'」はProプランの機能です。登録すると、いまの編集内容のまま、すぐ使えます。</p><ul class="pf"><li>すべての額・壁・空間・照明</li><li>展示ブース3つ、画像100枚</li><li>展示期間30日（自動更新）</li></ul><div class="pr">¥980<small> / 月</small></div><p class="mu">海外のお客様には、現地の通貨で表示されます。いつでも解約できます。</p><div class="row"><button class="btn p" data-g="m1">Proに登録する</button><button class="btn" data-g="mx">今はやめる</button></div><p class="mu" style="margin-top:12px">実際のアプリ：未登録の方はアカウント作成へ、登録ずみの方はStripeの決済画面へ進みます。</p>')}
+function st2(){mdl('<h3 class="mh">アカウントを作成</h3><p class="mu">登録すると、いまの編集内容のまま、Proの登録に進めます。</p><label class="l" for="em">メール</label><input class="fi" id="em" type="email" autocomplete="email"><label class="l" for="pw">パスワード（8文字以上）</label><input class="fi" id="pw" type="password" autocomplete="new-password"><label class="ck"><input type="checkbox" id="tm"> 利用規約とプライバシーポリシーに同意します</label><div class="row"><button class="btn p" data-g="m2">登録して次へ</button><button class="btn" data-g="mx">やめる</button></div>')}
+function st3(){mdl('<h3 class="mh">Proプランのお支払い</h3><p class="mu">¥980 / 月（デモ：実際の請求はありません）。いつでも解約できます。</p><div class="row"><button class="btn" data-g="m3">Link</button><button class="btn" data-g="m3">Apple Pay</button><button class="btn" data-g="m3">Google Pay</button></div><p class="mu" style="margin:12px 0 4px">またはカードで</p><input class="fi" placeholder="4242 4242 4242 4242" aria-label="カード番号"><div class="row" style="margin-top:8px;flex-wrap:nowrap"><input class="fi" placeholder="MM / YY" aria-label="有効期限"><input class="fi" placeholder="CVC" aria-label="CVC"></div><div class="row" style="margin-top:14px"><button class="btn p" data-g="m3">¥980で登録する</button><button class="btn" data-g="mx">やめる</button></div>')}
+function act(g,k){
+if(g==='mx')return cls();if(g==='m1')return S.acct?st3():st2();
+if(g==='m2'){if(!/^\S+@\S+\.\S+$/.test($('#em').value)||$('#pw').value.length<8||!$('#tm').checked)return toast('メール・パスワード（8文字以上）・規約への同意を確認してください');S.acct=true;return st3()}
+if(g==='m3'){S.plan='pro';cls();toast('Proプランを開始しました（デモ）');if(pend){const q=pend;pend=null;return act(q.g,q.k)}build();ui();return}
+if(g==='plan'){S.plan=k;if(S.plan==='free'){if(lk(FR[S.frame]))S.frame='slimblack';if(lk(WL[S.wall]))S.wall='white';if(lk(SIT[S.sit])||SIT[S.sit].soon)S.sit='museum';if(lk(LI[S.lit]))S.lit='auto';S.pre=0}}
+else if(g==='view')S.view=k;
+else if(g==='toast')return toast(k);
+else if(g==='json'){$('#js').classList.toggle('on');return}
+else if(g==='sample'){sample();}
+else if(g==='pre'){const p=PRE[k];if(lk(FR[p.f])||lk(WL[p.w])||lk(SIT[p.s])){pend={g,k};return st1()}Object.assign(S,{pre:+k,frame:p.f,matw:p.mw,matc:p.mc,wall:p.w,sit:p.s,lit:'auto'})}
+else{const tb={frame:FR,wall:WL,sit:SIT,lit:LI}[g];if(tb&&tb[k].soon)return toast('準備中です');if(tb&&lk(tb[k])){pend={g,k};return st1()}if(g==='frame')S.frame=k;if(g==='wall')S.wall=k;if(g==='sit')S.sit=k;if(g==='lit')S.lit=k;if(g==='matw')S.matw=+k;if(g==='matc')S.matc=k;S.pre=-1}
+build();ui()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)act(b.dataset.g,b.dataset.k);else if(e.target.id==='md')cls()});
+addEventListener('keydown',e=>{if(e.key==='Escape')cls()});
+const loadImg=f=>createImageBitmap(f).catch(()=>new Promise((ok,ng)=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{URL.revokeObjectURL(u);ok(im)};im.onerror=()=>ng(new Error('decode'));im.src=u}));
+$('#fi').onchange=async e=>{const fs=[...e.target.files].slice(0,7);e.target.value='';if(!fs.length)return;toast('読み込み中…');const out=[];let bad=0;
+for(const f of fs){try{const im=await loadImg(f),k=Math.min(1,1024/Math.max(im.width,im.height)),c=cv(Math.max(1,Math.round(im.width*k)),Math.max(1,Math.round(im.height*k)));c.getContext('2d').drawImage(im,0,0,c.width,c.height);out.push({c,asp:c.width/c.height,title:f.name.replace(/\.\w+$/,'').slice(0,14)||'無題'})}catch(err){bad++}}
+if(out.length){PH=out;build();ui();toast(out.length+'枚を読み込みました'+(bad?'（'+bad+'枚は読み込めませんでした）':''))}else toast('読み込めませんでした。JPEG・PNG・WebPの写真を選んでください（HEICは未対応）')};
+size();build();ui();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{for(const k in PNC)delete PNC[k];build()});
+</script></body></html>
