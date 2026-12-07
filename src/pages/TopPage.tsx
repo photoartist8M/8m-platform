@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import type { SupportedLanguage } from '../i18n'
@@ -23,9 +23,12 @@ export default function TopPage() {
   const [comingSoonCountry, setComingSoonCountry] = useState<Country | null>(null)
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const navigationTimerRef = useRef<number | null>(null)
-  const selectEarthCountry = useEarthGlobe(canvasRef)
+  const countriesWithExhibitions = useMemo(
+    () => new Set(mockExhibitions.map((exhibition) => exhibition.country)),
+    [],
+  )
+  const selectEarthCountry = useEarthGlobe(canvasRef, countriesWithExhibitions)
   const featuredExhibitions = getFeaturedExhibitions()
-  const countriesWithExhibitions = new Set(mockExhibitions.map((exhibition) => exhibition.country))
 
   useEffect(() => () => {
     if (navigationTimerRef.current !== null) {

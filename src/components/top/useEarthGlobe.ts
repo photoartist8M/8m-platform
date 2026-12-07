@@ -1,4 +1,4 @@
-import { useEffect, useRef, type RefObject } from 'react'
+import { useCallback, useEffect, useRef, type RefObject } from 'react'
 import * as THREE from 'three'
 import { gsap } from 'gsap'
 import type { Country } from '../../types'
@@ -29,15 +29,122 @@ const COUNTRY_GEOJSON_NAMES: Record<Country, string> = {
   NETHERLANDS: 'Netherlands',
 }
 
-let geojsonCache: Record<string, any> = {}
+type GeoJsonRing = number[][]
+type GeoJsonPolygon = GeoJsonRing[]
+type GeoJsonGeometry =
+  | { type: 'Polygon'; coordinates: GeoJsonPolygon }
+  | { type: 'MultiPolygon'; coordinates: GeoJsonPolygon[] }
+type GeoJsonCountryFeature = {
+  geometry: GeoJsonGeometry
+  properties: { ADMIN?: string; NAME?: string }
+}
+type GeoJsonFeatureCollection = { features: GeoJsonCountryFeature[] }
 
-export default function useEarthGlobe(canvasRef: RefObject<HTMLCanvasElement | null>) {
-  const earthRef = useRef<THREE.Mesh | null>(null)
+const geojsonCache: Record<string, GeoJsonCountryFeature> = {}
+let geojsonCollectionPromise: Promise<GeoJsonFeatureCollection> | null = null
+
+const loadCountryFeature = async (countryId: Country): Promise<GeoJsonCountryFeature> => {
+  const countryName = COUNTRY_GEOJSON_NAMES[countryId]
+  const cachedFeature = geojsonCache[countryName]
+  if (cachedFeature) return cachedFeature
+
+  if (!geojsonCollectionPromise) {
+    geojsonCollectionPromise = fetch(
+      'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson'
+    )
+      .then((response) => {
+        if (!response.ok) throw new Error(`Failed to load country boundaries: ${response.status}`)
+        return response.json() as Promise<GeoJsonFeatureCollection>
+      })
+      .catch((error: unknown) => {
+        geojsonCollectionPromise = null
+        throw error
+      })
+  }
+
+  const data = await geojsonCollectionPromise
+  const feature = data.features.find((item) =>
+    item.properties.ADMIN === countryName || item.properties.NAME === countryName
+  )
+  if (!feature) throw new Error(`Country boundary not found: ${countryName}`)
+
+  geojsonCache[countryName] = feature
+  return feature
+}
+
+const drawCountryGlow = (
+  context: CanvasRenderingContext2D,
+  feature: GeoJsonCountryFeature,
+  ambient: boolean,
+) => {
+  const polygons = feature.geometry.type === 'Polygon'
+    ? [feature.geometry.coordinates]
+    : feature.geometry.coordinates
+  const fillAlpha = ambient ? 0.035 : 0.35
+  const strokes = ambient
+    ? [
+        { width: 16, alpha: 0.01, blur: 20 },
+        { width: 8, alpha: 0.025, blur: 10 },
+        { width: 3, alpha: 0.06, blur: 4 },
+      ]
+    : [
+        { width: 16, alpha: 0.12, blur: 20 },
+        { width: 8, alpha: 0.25, blur: 10 },
+        { width: 3, alpha: 0.6, blur: 4 },
+      ]
+
+  context.save()
+  context.lineJoin = 'round'
+  context.lineCap = 'round'
+
+  for (const polygon of polygons) {
+    context.beginPath()
+    for (const ring of polygon) {
+      ring.forEach((point, index) => {
+        if (point.length < 2) return
+        const x = ((point[0] + 180) / 360) * context.canvas.width
+        const y = ((90 - point[1]) / 180) * context.canvas.height
+        if (index === 0) context.moveTo(x, y)
+        else context.lineTo(x, y)
+      })
+      context.closePath()
+    }
+
+    context.fillStyle = `rgba(130,185,255,${fillAlpha})`
+    context.fill('evenodd')
+    for (const stroke of strokes) {
+      context.shadowColor = `rgba(130,185,255,${stroke.alpha})`
+      context.shadowBlur = stroke.blur
+      context.lineWidth = stroke.width
+      context.strokeStyle = `rgba(130,185,255,${stroke.alpha})`
+      context.stroke()
+    }
+  }
+
+  context.restore()
+}
+
+export default function useEarthGlobe(
+  canvasRef: RefObject<HTMLCanvasElement | null>,
+  countriesWithExhibitions: ReadonlySet<Country>,
+) {
+  const earthRef = useRef<THREE.Group | null>(null)
   const cloudsRef = useRef<THREE.Mesh | null>(null)
   const countryOutlineGroupRef = useRef<THREE.Group | null>(null)
   const sceneRef = useRef<THREE.Scene | null>(null)
+  const selectedGlowMaterialRef = useRef<THREE.MeshBasicMaterial | null>(null)
+  const ambientGlowMaterialRef = useRef<THREE.MeshBasicMaterial | null>(null)
+  const selectedGlowTextureRef = useRef<THREE.CanvasTexture | null>(null)
+  const ambientGlowTextureRef = useRef<THREE.CanvasTexture | null>(null)
+  const selectedGlowContextRef = useRef<CanvasRenderingContext2D | null>(null)
+  const ambientGlowContextRef = useRef<CanvasRenderingContext2D | null>(null)
+  const selectedGlowOpacityRef = useRef({ value: 0 })
+  const glowRevealTweenRef = useRef<gsap.core.Tween | null>(null)
+  const glowSequenceRef = useRef(0)
+  const outlineSequenceRef = useRef(0)
+  const lowPerformanceRef = useRef(false)
 
-  const createCountryOutline = (geojsonFeature: any): THREE.Group => {
+  const createCountryOutline = (geojsonFeature: GeoJsonCountryFeature): THREE.Group => {
     const group = new THREE.Group()
     if (!geojsonFeature || !geojsonFeature.geometry) return group
 
@@ -76,17 +183,11 @@ export default function useEarthGlobe(canvasRef: RefObject<HTMLCanvasElement | n
 
     let lineCount = 0
 
-    const processPolygon = (coordinates: any[][], depth: number = 0) => {
-      if (!Array.isArray(coordinates) || coordinates.length === 0) return
-
-      if (depth === 0 && geometry.type === 'MultiPolygon') {
-        for (const polygon of coordinates) {
-          processPolygon(polygon, depth + 1)
-        }
-        return
-      }
-
-      for (const ring of coordinates) {
+    const polygons = geometry.type === 'Polygon'
+      ? [geometry.coordinates]
+      : geometry.coordinates
+    for (const polygon of polygons) {
+      for (const ring of polygon) {
         if (!Array.isArray(ring) || ring.length < 2) continue
 
         const points: THREE.Vector3[] = []
@@ -125,12 +226,6 @@ export default function useEarthGlobe(canvasRef: RefObject<HTMLCanvasElement | n
       }
     }
 
-    if (geometry.type === 'Polygon') {
-      processPolygon(geometry.coordinates, 0)
-    } else if (geometry.type === 'MultiPolygon') {
-      processPolygon(geometry.coordinates, 0)
-    }
-
     group.children.forEach((line, idx) => {
       const mat = (line as THREE.Line).material as THREE.LineBasicMaterial
       const layerType = idx % 3
@@ -151,41 +246,80 @@ export default function useEarthGlobe(canvasRef: RefObject<HTMLCanvasElement | n
   }
 
   const updateCountryOutline = async (countryId: Country) => {
-    if (!sceneRef.current || !countryOutlineGroupRef.current) return
+    const outlineGroup = countryOutlineGroupRef.current
+    if (!sceneRef.current || !outlineGroup) return
 
-    countryOutlineGroupRef.current.clear()
-
-    const geojsonCountryName = COUNTRY_GEOJSON_NAMES[countryId]
-    if (!geojsonCountryName) return
+    const sequence = ++outlineSequenceRef.current
+    outlineGroup.clear()
 
     try {
-      let countryFeature = geojsonCache[geojsonCountryName]
-
-      if (!countryFeature) {
-        const response = await fetch(
-          'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson'
-        )
-
-        if (!response.ok) return
-
-        const data = await response.json()
-
-        countryFeature = data.features.find((f: any) =>
-          f.properties.ADMIN === geojsonCountryName ||
-          f.properties.NAME === geojsonCountryName
-        )
-
-        if (!countryFeature) return
-
-        geojsonCache[geojsonCountryName] = countryFeature
-      }
-
-      const outlineGroup = createCountryOutline(countryFeature)
-      countryOutlineGroupRef.current.add(outlineGroup)
+      const countryFeature = await loadCountryFeature(countryId)
+      if (sequence !== outlineSequenceRef.current || countryOutlineGroupRef.current !== outlineGroup) return
+      outlineGroup.add(createCountryOutline(countryFeature))
     } catch (error) {
       console.error('Error updating country outline:', error)
     }
   }
+
+  const updateCountryGlow = useCallback((countryId: Country, rotationDuration = 1.8) => {
+    const selectedContext = selectedGlowContextRef.current
+    const ambientContext = ambientGlowContextRef.current
+    const selectedTexture = selectedGlowTextureRef.current
+    const ambientTexture = ambientGlowTextureRef.current
+    if (!selectedContext || !ambientContext || !selectedTexture || !ambientTexture) return
+
+    const sequence = ++glowSequenceRef.current
+    gsap.killTweensOf(selectedGlowOpacityRef.current)
+    glowRevealTweenRef.current?.kill()
+    gsap.to(selectedGlowOpacityRef.current, {
+      value: 0,
+      duration: 0.4,
+      ease: 'power1.out',
+    })
+
+    let textureReady = false
+    let rotationReady = false
+    const revealWhenReady = () => {
+      if (
+        !textureReady ||
+        !rotationReady ||
+        sequence !== glowSequenceRef.current ||
+        !sceneRef.current
+      ) return
+      gsap.to(selectedGlowOpacityRef.current, {
+        value: 0.35,
+        duration: 0.4,
+        ease: 'power1.out',
+      })
+    }
+
+    glowRevealTweenRef.current = gsap.delayedCall(Math.max(0, rotationDuration - 0.4), () => {
+      rotationReady = true
+      revealWhenReady()
+    })
+
+    void Promise.all([
+      loadCountryFeature(countryId),
+      ...Array.from(countriesWithExhibitions)
+        .filter((country) => country !== countryId)
+        .map(loadCountryFeature),
+    ])
+      .then(([selectedFeature, ...ambientFeatures]) => {
+        if (sequence !== glowSequenceRef.current || !sceneRef.current) return
+
+        selectedContext.clearRect(0, 0, selectedContext.canvas.width, selectedContext.canvas.height)
+        drawCountryGlow(selectedContext, selectedFeature, false)
+        ambientContext.clearRect(0, 0, ambientContext.canvas.width, ambientContext.canvas.height)
+        ambientFeatures.forEach((feature) => drawCountryGlow(ambientContext, feature, true))
+        selectedTexture.needsUpdate = true
+        ambientTexture.needsUpdate = true
+        textureReady = true
+        revealWhenReady()
+      })
+      .catch((error: unknown) => {
+        console.error('Error updating country glow:', error)
+      })
+  }, [countriesWithExhibitions])
 
   function rotateEarthTo(lat: number, lng: number, duration = 1.8) {
     if (!earthRef.current) return
@@ -220,28 +354,46 @@ export default function useEarthGlobe(canvasRef: RefObject<HTMLCanvasElement | n
         ease: 'power2.inOut',
       })
     }
+
   }
 
   useEffect(() => {
     if (!canvasRef.current) return
 
     const canvas = canvasRef.current
+    const selectedGlowOpacity = selectedGlowOpacityRef.current
     const scene = new THREE.Scene()
     sceneRef.current = scene
 
     const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 1000)
-    camera.position.z = 2.8
+    const baseCameraDistance = 2.8
 
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true })
+    renderer.setClearColor(0x000000, 0)
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+    const deviceMemory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory
+    const quality = typeof deviceMemory === 'number' && deviceMemory <= 4 ? 'low' : 'high'
+    lowPerformanceRef.current = quality === 'low'
+    let updateStarDistribution: (() => void) | null = null
 
     const resizeCanvas = () => {
       const bounds = canvas.getBoundingClientRect()
       const width = Math.max(1, Math.round(bounds.width))
       const height = Math.max(1, Math.round(bounds.height))
+      const minDimension = Math.min(width, height)
+      const legacyCanvasScale = Math.min(
+        1040 / minDimension,
+        (window.innerHeight * 1.18) / minDimension,
+        (window.innerWidth * 1.5) / minDimension,
+      )
+      const legacyCanvasSize = minDimension * legacyCanvasScale
+      const heightScale = height / legacyCanvasSize
+      camera.position.z = Math.sqrt(1 + heightScale ** 2 * (baseCameraDistance ** 2 - 1))
       camera.aspect = width / height
       camera.updateProjectionMatrix()
       renderer.setSize(width, height, false)
+      scene.position.y = camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 0.06
+      updateStarDistribution?.()
     }
     resizeCanvas()
 
@@ -261,8 +413,11 @@ export default function useEarthGlobe(canvasRef: RefObject<HTMLCanvasElement | n
       emissiveIntensity: 0.22,
     })
 
-    earthRef.current = new THREE.Mesh(earthGeo, earthMat)
-    scene.add(earthRef.current)
+    const earthMesh = new THREE.Mesh(earthGeo, earthMat)
+    const earthGroup = new THREE.Group()
+    earthRef.current = earthGroup
+    earthGroup.add(earthMesh)
+    scene.add(earthGroup)
 
     const cloudsGeo = new THREE.SphereGeometry(1.008, 64, 64)
     const cloudsMat = new THREE.MeshStandardMaterial({
@@ -273,7 +428,7 @@ export default function useEarthGlobe(canvasRef: RefObject<HTMLCanvasElement | n
     })
 
     cloudsRef.current = new THREE.Mesh(cloudsGeo, cloudsMat)
-    earthRef.current.add(cloudsRef.current)
+    earthMesh.add(cloudsRef.current)
 
     const starsGeo = new THREE.BufferGeometry()
     const starsMat = new THREE.PointsMaterial({
@@ -283,15 +438,19 @@ export default function useEarthGlobe(canvasRef: RefObject<HTMLCanvasElement | n
       opacity: 0.6,
     })
 
-    const starsVertices = []
-    for (let i = 0; i < 10000; i++) {
-      const x = (Math.random() - 0.5) * 100
-      const y = (Math.random() - 0.5) * 100
-      const z = (Math.random() - 0.5) * 100
-      starsVertices.push(x, y, z)
+    updateStarDistribution = () => {
+      const { width, height } = canvas.getBoundingClientRect()
+      const starWidth = 100 * (width / Math.max(1, height))
+      const starsVertices = []
+      for (let i = 0; i < 10000; i++) {
+        const x = (Math.random() - 0.5) * starWidth
+        const y = (Math.random() - 0.5) * 100
+        const z = (Math.random() - 0.5) * 100
+        starsVertices.push(x, y, z)
+      }
+      starsGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(starsVertices), 3))
     }
-
-    starsGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(starsVertices), 3))
+    updateStarDistribution()
     const stars = new THREE.Points(starsGeo, starsMat)
     scene.add(stars)
 
@@ -358,15 +517,77 @@ export default function useEarthGlobe(canvasRef: RefObject<HTMLCanvasElement | n
     countryOutlineGroupRef.current = countryOutlineGroup
     scene.add(countryOutlineGroup)
 
+    const selectedGlowCanvas = document.createElement('canvas')
+    selectedGlowCanvas.width = 2048
+    selectedGlowCanvas.height = 1024
+    selectedGlowContextRef.current = selectedGlowCanvas.getContext('2d')
+
+    const ambientGlowCanvas = document.createElement('canvas')
+    ambientGlowCanvas.width = 2048
+    ambientGlowCanvas.height = 1024
+    ambientGlowContextRef.current = ambientGlowCanvas.getContext('2d')
+
+    const selectedGlowTexture = new THREE.CanvasTexture(selectedGlowCanvas)
+    selectedGlowTexture.colorSpace = THREE.SRGBColorSpace
+    selectedGlowTextureRef.current = selectedGlowTexture
+    const ambientGlowTexture = new THREE.CanvasTexture(ambientGlowCanvas)
+    ambientGlowTexture.colorSpace = THREE.SRGBColorSpace
+    ambientGlowTextureRef.current = ambientGlowTexture
+
+    const glowGeometry = new THREE.SphereGeometry(1.009, 64, 64)
+    const countryGlowGroup = new THREE.Group()
+
+    const selectedGlowMaterial = new THREE.MeshBasicMaterial({
+      map: selectedGlowTexture,
+      transparent: true,
+      opacity: 0,
+      blending: THREE.AdditiveBlending,
+      depthTest: true,
+      depthWrite: false,
+      side: THREE.FrontSide,
+    })
+    selectedGlowMaterialRef.current = selectedGlowMaterial
+    const selectedGlow = new THREE.Mesh(glowGeometry, selectedGlowMaterial)
+    selectedGlow.renderOrder = 1
+    countryGlowGroup.add(selectedGlow)
+
+    const ambientGlowMaterial = new THREE.MeshBasicMaterial({
+      map: ambientGlowTexture,
+      transparent: true,
+      opacity: 0,
+      blending: THREE.AdditiveBlending,
+      depthTest: true,
+      depthWrite: false,
+      side: THREE.FrontSide,
+    })
+    ambientGlowMaterialRef.current = ambientGlowMaterial
+    const ambientGlow = new THREE.Mesh(glowGeometry, ambientGlowMaterial)
+    ambientGlow.renderOrder = 1
+    countryGlowGroup.add(ambientGlow)
+    earthGroup.add(countryGlowGroup)
+
+    selectedGlowOpacity.value = 0
     rotateEarthTo(37.0902, -95.7129, 0)
     updateCountryOutline('USA')
+    updateCountryGlow('USA', 0)
 
     let animationFrameId: number
+    const pulseStartTime = performance.now()
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate)
 
       if (cloudsRef.current) {
         cloudsRef.current.rotation.y += 0.0003
+      }
+
+      const pulse = lowPerformanceRef.current
+        ? 1
+        : 0.85 - Math.cos(((performance.now() - pulseStartTime) / 2500) * Math.PI * 2) * 0.15
+      if (selectedGlowMaterialRef.current) {
+        selectedGlowMaterialRef.current.opacity = selectedGlowOpacity.value * pulse
+      }
+      if (ambientGlowMaterialRef.current) {
+        ambientGlowMaterialRef.current.opacity = lowPerformanceRef.current ? 0 : pulse
       }
 
       renderer.render(scene, camera)
@@ -378,9 +599,23 @@ export default function useEarthGlobe(canvasRef: RefObject<HTMLCanvasElement | n
     return () => {
       cancelAnimationFrame(animationFrameId)
       window.removeEventListener('resize', resizeCanvas)
+      gsap.killTweensOf(selectedGlowOpacity)
+      selectedGlowTexture.dispose()
+      ambientGlowTexture.dispose()
+      glowGeometry.dispose()
+      selectedGlowMaterial.dispose()
+      ambientGlowMaterial.dispose()
+      selectedGlowContextRef.current = null
+      ambientGlowContextRef.current = null
+      selectedGlowTextureRef.current = null
+      ambientGlowTextureRef.current = null
+      selectedGlowMaterialRef.current = null
+      ambientGlowMaterialRef.current = null
+      countryOutlineGroupRef.current = null
+      sceneRef.current = null
       renderer.dispose()
     }
-  }, [canvasRef])
+  }, [canvasRef, countriesWithExhibitions, updateCountryGlow])
 
   const selectCountry = (countryId: Country) => {
     const coords = COUNTRY_COORDS[countryId]
@@ -388,6 +623,7 @@ export default function useEarthGlobe(canvasRef: RefObject<HTMLCanvasElement | n
 
     rotateEarthTo(coords.lat, coords.lng)
     updateCountryOutline(countryId)
+    updateCountryGlow(countryId)
     return true
   }
 
